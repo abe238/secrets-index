@@ -3,6 +3,8 @@
 > secretsindex note: this is the harness README as written during development, lightly sanitized. Links to `../v03/*`,
 > `RIVALS.md` and `SELFTEST.md` point to workspace notes that are not published (GAPS.md). For running it today use
 > RERUN.md; `<bench-host-dir>` and `<round-1 image>` below stand for a host directory and the base image of that time.
+> The sentence below saying nothing here ran the real benchmark predates the v0.3 runs: `coord.py`, `stats.py` and
+> `gen_cases.py` in this directory are the files that produced the published sessions (pinned in `verify.py`).
 
 Implements `../PROTOCOL.md` (v0.2, frozen 2026-12-01). Dummy data only. Nothing here was used to run the
 real benchmark; the only runs so far are the self-tests in `SELFTEST.md`.

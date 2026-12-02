@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Turn claims_m5.json and claims_air.json into markdown tables (printed to stdout). Run with python3 -I -B.
-secretsindex packaging change: optional arguments  claims_report.py [DIR [MACHINE ...]]  (default: this file's
-directory, machines m5 air, exactly as published). The session count in each header now comes from the
-claims file (it was a literal 15, which is the m5 and air count, so their output is unchanged)."""
+secretsindex packaging change: optional arguments  claims_report.py [DIR [MACHINE ...]]  (default: the repo's
+expected/ directory, which holds the published claims files, machines m5 air, exactly as published). The session
+count in each header now comes from the claims file (it was a literal 15, which is the m5 and air count, so their
+output is unchanged)."""
 import json, os, sys
 
-HERE = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
+HERE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "expected")
 MACHINES = sys.argv[2:] or ["m5", "air"]
 RANK = {"LOSS": 0, "UNRESOLVED": 1, "unresolved": 1, "tie": 2, "no paired comparison": 3, "win": 4}
 

@@ -20,10 +20,18 @@ Read this before quoting a number. Ordered by how much it limits a peer. "Verifi
    (against a throwaway local git repo) and `build.sh` was syntax-checked (`sh -n`); `docker buildx build --check`
    could not run because no Docker daemon was running on the packaging machine. Expect at least one fix on first
    build. `base/runner.py` is byte-identical to the copy in the VPS bench archive. Images are x86_64 only.
+   `base/entrypoint.sh` (inherited by the r2 image) still runs the round-1 `gen_adapters.py`, whose `ours-fast-*`
+   rows point at the removed `/opt/ours/secrets-fast`: in a round-1 style run they fail and report version
+   `unknown`, as far as reading the code shows. v0.3 rows come from `coord.py` and do not read that file. Not run,
+   since no image was built.
 3. **The Linux base image downloads its tools at build time** (17 recorded downloads, plus the crates for the r2 stage). Upstream may have
-   moved or deleted assets; `install/lib.sh` stops on a checksum mismatch where the upstream publishes a checksum.
-   For age, rage, passage, fnox, fnox-lite, rbw, psst and bw there is no upstream checksum: only the sha256 we
-   recorded (`rerun/linux/base/tools.lock.json`), and the install scripts do not compare against it.
+   moved or deleted assets. Since packaging, `install/lib.sh` compares every download with the sha256 recorded for
+   its URL in `rerun/linux/base/tools.lock.json` (copied into the image) and stops on a mismatch or an unlisted URL;
+   where the upstream also publishes a checksum file, that must match too. For age, rage, passage, fnox, fnox-lite,
+   rbw, psst and bw the recorded sha256 is the only check. `bash rerun/linux/test_lib.sh` exercises this on the host
+   with dummy files; it has not run inside a real image build. psst is installed with `bun install -g psst-cli@0.7.1`
+   from the npm registry: the checked tarball is the same version, but bun fetches its own copy, so the recorded
+   sha256 does not cover what is installed (nor its dependencies).
 4. **macOS rival staging works, with unpinned npm dependencies.** `rerun/mac/fetch_rivals.py` downloaded all 17
    recorded artifacts on 2026-12-02 (508 MB), each matched its recorded sha256, and `harness/stage_rivals.sh` then
    staged them into a temp run root: `rerun/check_staged.py` found all 13 rival binaries byte-identical to the ones
@@ -83,6 +91,10 @@ Read this before quoting a number. Ordered by how much it limits a peer. "Verifi
   string).
 - Parameterized, logic unchanged: `analysis/claims.py`, `claims_report.py`, `recompute_m5.py`, `recompute_air.py`
   (paths became arguments; `verify.py` shows their outputs still match the published ones byte for byte).
+  `claims.py` now requires the session directory (the shipped data is gzipped, so the old default could not work)
+  and `claims_report.py` defaults to `expected/`, which holds the published claims files.
+- Added after the first review: the download check in `rerun/linux/base/install/lib.sh` and the `COPY` of
+  `tools.lock.json` in `rerun/linux/base/Dockerfile` (item 3); a second note at the top of `harness/README.md`.
 - Byte-identical to what ran: `harness/coord.py`, `gen_cases.py`, `stats.py`, `test_stats.py`, `drive-idle.sh`
   (VPS version), `overlay_cases.py`, `native/`, `selftest/`, and every cases file and attempts file.
 - `harness/gen_cases.py` (hash-pinned, so left as is) says "the owner's" in four comments and one row note,

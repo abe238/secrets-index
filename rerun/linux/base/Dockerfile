@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       keepassxc libfuse2t64 file procps \
     && rm -rf /var/lib/apt/lists/*
 COPY install/lib.sh /opt/fasb/install/lib.sh
+COPY tools.lock.json /opt/fasb/install/tools.lock.json
 COPY install/age.sh /opt/fasb/install/
 RUN bash /opt/fasb/install/age.sh
 COPY install/sops.sh /opt/fasb/install/

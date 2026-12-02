@@ -3,7 +3,7 @@
 
 Primary numbers: harness/stats.py compare() (imported, sessions loaded once).
 Cross-check: an independent pairing + block bootstrap written here (different seed), never importing stats.py internals.
-Run: python3 -I -B claims.py MACHINE [SESSION_PARENT_DIR [OUT_JSON]]
+Run: python3 -I -B claims.py MACHINE SESSION_PARENT_DIR [OUT_JSON]
   MACHINE is m5, air or vps (the label inside the session dir names). SESSION_PARENT_DIR holds the session-* dirs
   with plain attempts.jsonl files (verify.py decompresses the shipped .gz into a temp dir and passes it).
   Default OUT_JSON: claims_<MACHINE>.json next to this file.
@@ -129,8 +129,11 @@ def to_wtl(v):
 
 
 def main():
+    if len(sys.argv) < 3:  # data/v03 ships only attempts.jsonl.gz, so there is no usable default
+        sys.exit("usage: python3 -I -B claims.py MACHINE SESSION_PARENT_DIR [OUT_JSON]\n"
+                 "SESSION_PARENT_DIR needs plain attempts.jsonl files: python3 verify.py --quick --keep DIR, then use DIR/data/<machine dir>")
     mach = sys.argv[1]
-    parent = sys.argv[2] if len(sys.argv) > 2 else f"{ROOT}/data/v03/{mach}"
+    parent = sys.argv[2]
     out_json = sys.argv[3] if len(sys.argv) > 3 else f"{OUT}/claims_{mach}.json"
     dirs = sorted(glob.glob(f"{parent}/session-*-{mach}-v03-*"))
     assert len(dirs) == {"vps": 21}.get(mach, 15), dirs  # vps: 11 main (load rule waived), 5 par20, 5 cold

@@ -14,7 +14,9 @@ What it checks, in order:
   3. stats tables: harness/stats.py (byte-identical to the one that made the published tables) on the data,
      compared byte for byte with expected/stats_*.txt (and stats_vps.json)
   4. independent recomputes (analysis/recompute_m5.py, recompute_air.py; they do not import stats.py)
-  5. VPS waiver: analysis/vps_waiver_diff.py (only load_rule.discard and the waiver note differ)
+  5. VPS waiver: analysis/vps_waiver_diff.py (only load_rule.discard and the waiver note differ), and
+     analysis/vps-steal/loadcheck.py and paired.py on data/v03/vps-raw against loadcheck_11main.out and
+     paired_11main.txt (the numbers in PROTOCOL.md v0.3.1)
   6. harness/test_stats.py
   7. claims: analysis/claims.py per machine (stats.compare plus an independent bootstrap), compared byte for
      byte with expected/claims_*.json, then analysis/claims_report.py and analysis/headline.py outputs
@@ -176,6 +178,16 @@ def waiver(tmp):
     check("vps vs vps-raw: only the load-rule waiver differs", rc == 0, last[:160])
 
 
+def vps_steal(tmp):
+    """The two v0.3.1 waiver inputs in analysis/vps-steal, regenerated from data/v03/vps-raw (the unwaived data)."""
+    for script, exp in (("loadcheck.py", "loadcheck_11main.out"), ("paired.py", "paired_11main.txt")):
+        rc, so, se = run([os.path.join(REPO, "analysis/vps-steal", script), os.path.join(tmp, "vps-raw")])
+        if rc != 0:
+            check(f"vps-strict: vps-steal/{script}", False, se.decode()[-300:])
+            continue
+        same_file(f"vps-strict: vps-steal/{script} -> {exp}", so, os.path.join(REPO, "analysis/vps-steal", exp))
+
+
 def test_stats():
     rc, so, se = run([os.path.join(REPO, "harness/test_stats.py")], cwd=os.path.join(REPO, "harness"))
     check("harness/test_stats.py", rc == 0, (so + se).decode().strip().splitlines()[-1][:120] if (so + se).strip() else "")
@@ -266,6 +278,8 @@ def main():
             recomputes(tmp, out, which)
             if "vps" in which and "vps-strict" in which:
                 waiver(tmp)
+            if "vps-strict" in which:
+                vps_steal(tmp)
             test_stats()
             if not a.quick:
                 claims(tmp, out, which)
@@ -278,7 +292,10 @@ def main():
     if failed:
         print("FAILED: " + "; ".join(failed))
         sys.exit(1)
-    print("OK: every published number recomputed from the raw data matches.")
+    if a.quick or set(which) != set(MACH):
+        print("OK: every check that ran matches. Not a full verify: run python3 verify.py with no options for that.")
+    else:
+        print("OK: every published number recomputed from the raw data matches.")
 
 
 if __name__ == "__main__":

@@ -95,12 +95,16 @@ host for any other bench process in any container: the driver only sees its own 
 
 - `python3 -I harness/test_stats.py` (stats unit tests, seconds).
 - `harness/selftest/selftest.py` with `harness/selftest/fake.sh`: fake entrants through the real harness. It needs the
-  native helpers and a secrets-fast binary and runs for several minutes; see `harness/SELFTEST.md`. Not run by the
-  packager for this release.
+  native helpers and a secrets-fast binary and runs for several minutes. Its development record (`harness/SELFTEST.md`)
+  is not published (GAPS.md). Not run by the packager for this release.
+- `bash rerun/linux/test_lib.sh`: the download check in `rerun/linux/base/install/lib.sh`, on the host with dummy
+  files (no Docker, no network).
 
 ## Adding a tool
 
-1. Add its install to `rerun/linux/base/install/` (pinned version, sha256 recorded by `install/lib.sh`) and, on
+1. Add its install to `rerun/linux/base/install/` (pinned version) and its URL and sha256 to the `artifacts` list
+   of `rerun/linux/base/tools.lock.json` (`install/lib.sh` refuses any download whose URL is not listed there or
+   whose sha256 differs) and, on
    macOS, an artifact to `rerun/mac/tools.lock.json` plus a copy line in `harness/stage_rivals.sh`.
 2. Add its entrant and rows in `harness/gen_cases.py`: documented default mode, exact argv, key at rest, resident
    process, version. A non-default mode is an extra row labeled with its setting (PROTOCOL.md "Eligibility").
