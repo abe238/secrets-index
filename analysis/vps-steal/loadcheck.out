@@ -1,0 +1,30 @@
+== par20 sessions: probe readings at night on this host
+20261202T031132-seed20-vps-v03 seed20 outside probes min/med/max 0.23/0.47/1.71 n=31 judged over=0/300 load1 over (not judged)=160
+20261202T034511-seed21-vps-v03 seed21 outside probes min/med/max 0.23/0.48/1.09 n=31 judged over=0/300 load1 over (not judged)=106
+20261202T042315-seed22-vps-v03 seed22 outside probes min/med/max 0.34/1.46/3.87 n=31 judged over=0/300 load1 over (not judged)=77
+20261202T050824-seed23-vps-v03 seed23 outside probes min/med/max 0.28/0.68/2.96 n=31 judged over=0/300 load1 over (not judged)=161
+20261202T054752-seed24-vps-v03 seed24 outside probes min/med/max 0.32/0.56/3.03 n=31 judged over=0/300 load1 over (not judged)=130
+
+== main sessions: per-case median, rounds with pre-round load > 4 vs <= 4 (timed, ok only)
+seed20 discard=True over=20/360 hi-rounds/case<= 18 | hi/lo ratio median 1.054 p10 1.010 p90 1.108 cases=82 | even/odd noise median 0.998 p10 0.980 p90 1.019
+seed21 discard=False over=8/360 hi-rounds/case<= 5 | hi/lo ratio median 1.070 p10 1.046 p90 1.105 cases=13 | even/odd noise median 0.998 p10 0.981 p90 1.019
+seed22 discard=False over=12/360 hi-rounds/case<= 12 | hi/lo ratio median 0.974 p10 0.930 p90 1.015 cases=82 | even/odd noise median 1.000 p10 0.982 p90 1.021
+seed23 discard=True over=34/360 hi-rounds/case<= 31 | hi/lo ratio median 1.038 p10 1.006 p90 1.092 cases=82 | even/odd noise median 1.002 p10 0.982 p90 1.032
+seed24 discard=True over=29/360 hi-rounds/case<= 26 | hi/lo ratio median 0.991 p10 0.952 p90 1.031 cases=82 | even/odd noise median 0.993 p10 0.961 p90 1.016
+seed25 discard=True over=38/360 hi-rounds/case<= 38 | hi/lo ratio median 1.010 p10 0.974 p90 1.061 cases=82 | even/odd noise median 0.998 p10 0.974 p90 1.020
+seed26 discard=True over=80/360 hi-rounds/case<= 77 | hi/lo ratio median 1.047 p10 1.002 p90 1.081 cases=82 | even/odd noise median 0.995 p10 0.972 p90 1.022
+seed27 discard=True over=189/360 hi-rounds/case<= 179 | hi/lo ratio median 1.061 p10 1.029 p90 1.160 cases=94 | even/odd noise median 0.998 p10 0.962 p90 1.021
+seed28 discard=True over=100/360 hi-rounds/case<= 97 | hi/lo ratio median 0.983 p10 0.955 p90 1.012 cases=86 | even/odd noise median 1.011 p10 0.982 p90 1.036
+seed29 discard=True over=58/360 hi-rounds/case<= 43 | hi/lo ratio median 1.052 p10 1.000 p90 1.131 cases=95 | even/odd noise median 1.008 p10 0.980 p90 1.030
+
+== per-case median vs seeds 21+22 (kept) baseline: median ratio over cases
+seed20: median 0.976 p10 0.957 p90 0.990
+seed21: median 1.014 p10 1.002 p90 1.023
+seed22: median 0.986 p10 0.977 p90 0.998
+seed23: median 1.071 p10 1.036 p90 1.108
+seed24: median 1.096 p10 1.064 p90 1.126
+seed25: median 1.118 p10 1.067 p90 1.166
+seed26: median 1.090 p10 1.050 p90 1.135
+seed27: median 1.131 p10 1.074 p90 1.235
+seed28: median 1.196 p10 1.105 p90 1.270
+seed29: median 1.158 p10 1.079 p90 1.214
