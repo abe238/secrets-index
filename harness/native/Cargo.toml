@@ -1,0 +1,15 @@
+[package]
+name = "sbnative"
+version = "0.2.0"
+edition = "2021"
+description = "agent-secrets-bench v0.2 native parts: per-entrant spawner helper and the shared child program. No dependencies."
+publish = false
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
