@@ -1,0 +1,205 @@
+{
+ "note": "Every artifact downloaded at image build time. 'checksum' says whether the sha256 was matched against a checksum file published by the project.",
+ "base_images": [
+  {
+   "image": "ubuntu:24.04",
+   "digest": "sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b"
+  },
+  {
+   "image": "vaultwarden/server:1.37.5-alpine",
+   "digest": "sha256:bbe684a02d6b0db54256ff88eac9754f4519284a7b26314afc241fd7d0918191",
+   "use": "only /vaultwarden (static binary) is copied; Vaultwarden publishes no release binaries",
+   "binary_sha256": "cdf139bd7275671404f564450f711de077d0e82eeb7704b4abc2e2d3f69b99c4"
+  }
+ ],
+ "ours": [
+  {
+   "tool": "secrets-fast",
+   "version": "0.1.0",
+   "source": "the author's musl build copied from the VPS (path removed at packaging)",
+   "sha256": "1bb16817a8d14cdbe740a8a37e5d1b7d99c5796449e1a54d8bb2d09cefadca19"
+  },
+  {
+   "tool": "secrets (bash CLI)",
+   "version": "2.0.0",
+   "source": "git archive HEAD bin VERSION of the author's product repo",
+   "git_commit": "b2d458019b4f6da57371651e226605b8ee7d6d77"
+  }
+ ],
+ "artifacts": [
+  {
+   "tool": "age",
+   "version": "1.4.0",
+   "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz",
+   "sha256": "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd",
+   "checksum": "no published checksum file used",
+   "artifact": "age-v1.4.0-linux-amd64.tar.gz"
+  },
+  {
+   "tool": "rage",
+   "version": "0.13.0",
+   "url": "https://github.com/str4d/rage/releases/download/v0.13.0/rage-v0.13.0-x86_64-linux.tar.gz",
+   "sha256": "b1b17f1be957953f92540527cbf1deca282a58cba780221d5762483580d4a7af",
+   "checksum": "no published checksum file used",
+   "artifact": "rage-v0.13.0-x86_64-linux.tar.gz"
+  },
+  {
+   "tool": "sops",
+   "version": "3.13.3",
+   "url": "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.amd64",
+   "sha256": "e5bec3346a873ae91d871550f3e698c1aad962aff462a080e40f25fde17fef6b",
+   "checksum": "sha256 matched published https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.checksums.txt",
+   "artifact": "sops-v3.13.3.linux.amd64"
+  },
+  {
+   "tool": "gopass",
+   "version": "1.17.5",
+   "url": "https://github.com/gopasspw/gopass/releases/download/v1.17.5/gopass-1.17.5-linux-amd64.tar.gz",
+   "sha256": "956a8492d154245f29df481aa3cc6439789a047e1d942aeccc2daf2a6a94daa4",
+   "checksum": "sha256 matched published https://github.com/gopasspw/gopass/releases/download/v1.17.5/gopass_1.17.5_SHA256SUMS",
+   "artifact": "gopass-1.17.5-linux-amd64.tar.gz"
+  },
+  {
+   "tool": "passage",
+   "version": "1.7.4a0",
+   "url": "https://github.com/FiloSottile/passage/archive/refs/tags/1.7.4a0.tar.gz",
+   "sha256": "f3ab71234aef106954ccda7832322fe14f98395153c5fa690d0fe1d4e47807e4",
+   "checksum": "no published checksum file used",
+   "artifact": "1.7.4a0.tar.gz"
+  },
+  {
+   "tool": "openbao",
+   "version": "2.7.3",
+   "url": "https://github.com/openbao/openbao/releases/download/v2.7.3/openbao_2.7.3_linux_amd64.tar.gz",
+   "sha256": "131df9a21cf3dd2dff47107110b369c9974cbdaa482bcbc723b81b3403c68ecd",
+   "checksum": "sha256 matched published https://github.com/openbao/openbao/releases/download/v2.7.3/checksums.txt",
+   "artifact": "openbao_2.7.3_linux_amd64.tar.gz"
+  },
+  {
+   "tool": "vault",
+   "version": "2.2.2",
+   "url": "https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_linux_amd64.zip",
+   "sha256": "5700edf139113609962fe371af7d2a53de8ecb720d545dc39b43de204515d3c4",
+   "checksum": "sha256 matched published https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_SHA256SUMS",
+   "artifact": "vault_2.2.2_linux_amd64.zip"
+  },
+  {
+   "tool": "fnox",
+   "version": "1.50.0",
+   "url": "https://github.com/jdx/fnox/releases/download/v1.50.0/fnox-x86_64-unknown-linux-gnu.tar.gz",
+   "sha256": "f08da606e120c676fc3a4f3def970a4ade82e3857841a3961afbdd337a88e30b",
+   "checksum": "no published checksum file used",
+   "artifact": "fnox-x86_64-unknown-linux-gnu.tar.gz"
+  },
+  {
+   "tool": "secretspec",
+   "version": "0.21.1",
+   "url": "https://github.com/cachix/secretspec/releases/download/v0.21.1/secretspec-x86_64-unknown-linux-gnu.tar.xz",
+   "sha256": "a4c4682edc873b4f75872e66f0753492e87eab0ea02e898b8f9405f7151a37c6",
+   "checksum": "sha256 matched published https://github.com/cachix/secretspec/releases/download/v0.21.1/secretspec-x86_64-unknown-linux-gnu.tar.xz.sha256",
+   "artifact": "secretspec-x86_64-unknown-linux-gnu.tar.xz"
+  },
+  {
+   "tool": "rbw",
+   "version": "1.15.0",
+   "url": "https://github.com/doy/rbw/releases/download/1.15.0/rbw_1.15.0_linux_amd64.tar.gz",
+   "sha256": "d8174b0aeaccbcd80322ca41fb48bf2dbad8fc4d5d9c509c42bbb46d5e195395",
+   "checksum": "no published checksum file used",
+   "artifact": "rbw_1.15.0_linux_amd64.tar.gz"
+  },
+  {
+   "tool": "dotenvx",
+   "version": "2.38.2",
+   "url": "https://github.com/dotenvx/dotenvx/releases/download/v2.38.2/dotenvx-2.38.2-linux-x86_64.tar.gz",
+   "sha256": "18196e97e94124de756cc728a1472bc242c81d9760733880522471f81484454e",
+   "checksum": "sha256 matched published https://github.com/dotenvx/dotenvx/releases/download/v2.38.2/checksums.txt",
+   "artifact": "dotenvx-2.38.2-linux-x86_64.tar.gz"
+  },
+  {
+   "tool": "varlock",
+   "version": "1.25.0",
+   "url": "https://github.com/dmno-dev/varlock/releases/download/varlock%401.25.0/varlock-linux-x64.tar.gz",
+   "sha256": "46c8bc6bce98878afe70ec3bfe16c8b56cd48a41687ea5418c8ec88844c0d073",
+   "checksum": "sha256 matched published https://github.com/dmno-dev/varlock/releases/download/varlock%401.25.0/checksums.txt",
+   "artifact": "varlock-linux-x64.tar.gz"
+  },
+  {
+   "tool": "bun",
+   "version": "1.4.5",
+   "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64.zip",
+   "sha256": "94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb",
+   "checksum": "sha256 matched published https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/SHASUMS256.txt",
+   "artifact": "bun-linux-x64.zip"
+  },
+  {
+   "tool": "psst",
+   "version": "0.7.1",
+   "url": "https://registry.npmjs.org/psst-cli/-/psst-cli-0.7.1.tgz",
+   "sha256": "449c2504860e0c34ce8bca8aff0893cf1842cea9a05538209aaacbe2357e7d97",
+   "checksum": "no published checksum file used",
+   "artifact": "psst-cli-0.7.1.tgz"
+  },
+  {
+   "tool": "keepassxc",
+   "version": "2.8.0",
+   "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-x86_64.AppImage",
+   "sha256": "3ab1bfbb422272334b48057e6bfc984c839375d9a1cd9350c4ea62ca0b55ca5f",
+   "checksum": "sha256 matched published https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-x86_64.AppImage.DIGEST",
+   "artifact": "KeePassXC-2.8.0-1-x86_64.AppImage"
+  },
+  {
+   "tool": "fnox-lite",
+   "version": "1.50.0",
+   "url": "https://github.com/jdx/fnox/releases/download/v1.50.0/fnox-lite-x86_64-unknown-linux-gnu.tar.gz",
+   "sha256": "533ad3f981c21c3d2cdd1f336c2e488261de4ed18d56d13d9ff2f039f42f011f",
+   "checksum": "no published checksum file used",
+   "artifact": "fnox-lite-x86_64-unknown-linux-gnu.tar.gz"
+  },
+  {
+   "tool": "bw",
+   "version": "2026.11.1",
+   "url": "https://github.com/bitwarden/clients/releases/download/cli-v2026.11.1/bw-oss-linux-2026.11.1.zip",
+   "sha256": "242d77fa741230cbc2f4972eecfc709c73e431cb46adfbd6dade1f367e5a5262",
+   "checksum": "no published checksum file used",
+   "artifact": "bw-oss-linux-2026.11.1.zip"
+  }
+ ],
+ "npm": [
+  {
+   "tool": "psst-cli",
+   "version": "0.7.1",
+   "installed_with": "bun install -g --ignore-scripts psst-cli@0.7.1 (dependencies resolved by bun at build time; the registry tarball sha256 is in artifacts)"
+  }
+ ],
+ "distro_packages": {
+  "pass": "1.7.4-6",
+  "gnupg": "2.4.4-2ubuntu17.6",
+  "curl": "8.5.0-2ubuntu10.16",
+  "jq": "1.7.1-3ubuntu0.24.04.3",
+  "python3": "3.12.3-0ubuntu2.1",
+  "bash": "5.2.21-2ubuntu4",
+  "perl": "5.38.2-3.2ubuntu0.7",
+  "keepassxc": "2.7.6+dfsg.1-1build3",
+  "strace": "6.8-0ubuntu2",
+  "openssl": "3.0.13-0ubuntu3.17"
+ },
+ "distro_note": "pass, gnupg, curl, jq, perl and bash are Ubuntu 24.04 builds. The apt keepassxc 2.7.6 is installed but NOT benchmarked; keepassxc-cli rows use the official 2.8.0 AppImage.",
+ "built_binaries_sha256": {
+  "age": "6626cb0c408c915ed7a0142e07a372407b7026acc851ae9850bdfed17f5707af",
+  "age-keygen": "bcc001aa922dd062ebc8a83385abac101737e3cab7e7efc316097c374fabb7e3",
+  "rage": "714e9ab572d811e797c7da57ff1087b6aa4df30f72c603c877f6730ec9480f61",
+  "sops": "e5bec3346a873ae91d871550f3e698c1aad962aff462a080e40f25fde17fef6b",
+  "gopass": "7795ef60655917f2a07b4355b93771dc7f11ad6cced0ce6fd7696bc01111a01a",
+  "passage": "1b62dd38b5487089b0737f91f1378e44613f4c3ffe23b6074d1a02db96a29647",
+  "bao": "3bc86bbae4adaa1c79bb84670a09d4add3a4a4533d8f7eae95e23127a64a6ff8",
+  "vault": "f3f8b5129b96afc950049acb78a650c340ccbc5212201e2ec69b072f270843a6",
+  "fnox": "efffac129a6c79ccd678fc904df56d0896923dab0f974a07a88ec69c46e7cc8e",
+  "fnox-lite": "90653d89a25e9a4631823dcf17fdf46513afa91f1855b51cd3996616805e005b",
+  "secretspec": "74d91fe0f47b4252b52590806a179ede01f5931d5842978a8fb3cf1998d15c5d",
+  "rbw": "a2f3c2dcfcb8d39c5a493e5530a8206374722a80e87e3b24d4b6f7733bae498a",
+  "rbw-agent": "dd100b68897428829eefbe3191137ce4f899ee63c758d09730136a3442cd464d",
+  "dotenvx": "e04c6c15f6b395c4bb05a2a6f614c303072b0a6d2100e341ceba7ce5179c65ba",
+  "bun": "f05d28a3862f4b84395c7fa32480b835dd47482e80b7e7a49a115227f0c06083",
+  "bw": "4034cc54886b20f15a4657800b0c29b089c317d01ae9773ff2b8d60f3fa3549b"
+ }
+}

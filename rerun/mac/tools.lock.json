@@ -1,0 +1,221 @@
+{
+ "artifacts": [
+  {
+   "name": "sops",
+   "version": "3.13.3",
+   "url": "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.darwin.arm64",
+   "file": "sops-v3.13.3.darwin.arm64",
+   "sha256": "b97c0d434aab577dc40310e8d22ff9e45eef4c80638ab978daae9b4681c59286",
+   "checksum": "sha256 matches published https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.checksums.txt"
+  },
+  {
+   "name": "rage",
+   "version": "0.13.0",
+   "url": "https://github.com/str4d/rage/releases/download/v0.13.0/rage-v0.13.0-arm64-darwin.tar.gz",
+   "file": "rage-v0.13.0-arm64-darwin.tar.gz",
+   "sha256": "d2a49d2b30ad8827a0e6f0d8f6932d7bc9126462fdfb214ad7a73758be524a7a",
+   "checksum": "no published checksum"
+  },
+  {
+   "name": "gopass",
+   "version": "1.17.5",
+   "url": "https://github.com/gopasspw/gopass/releases/download/v1.17.5/gopass-1.17.5-darwin-arm64.tar.gz",
+   "file": "gopass-1.17.5-darwin-arm64.tar.gz",
+   "sha256": "a96c8aed3d32c8768b2f2b690c3d1f0f5aeb4445fd0877e9d4c5c105adb209ce",
+   "checksum": "sha256 matches published https://github.com/gopasspw/gopass/releases/download/v1.17.5/gopass_1.17.5_SHA256SUMS"
+  },
+  {
+   "name": "passage",
+   "version": "1.7.4a0",
+   "url": "https://github.com/FiloSottile/passage/archive/refs/tags/1.7.4a0.tar.gz",
+   "file": "1.7.4a0.tar.gz",
+   "sha256": "f3ab71234aef106954ccda7832322fe14f98395153c5fa690d0fe1d4e47807e4",
+   "checksum": "no published checksum"
+  },
+  {
+   "name": "pass",
+   "version": "1.7.4",
+   "url": "https://git.zx2c4.com/password-store/snapshot/password-store-1.7.4.tar.xz",
+   "file": "password-store-1.7.4.tar.xz",
+   "sha256": "4c2d0a8b99df8915a87099607a8d912fd05d30651b6f014745c14e4ca8dbbfb7",
+   "checksum": "no published checksum"
+  },
+  {
+   "name": "fnox",
+   "version": "1.50.0",
+   "url": "https://github.com/jdx/fnox/releases/download/v1.50.0/fnox-aarch64-apple-darwin.tar.gz",
+   "file": "fnox-aarch64-apple-darwin.tar.gz",
+   "sha256": "cf8301a5355c3249284b4102c871b0c4b5e5924cd7b61397f7539f4328041eff",
+   "checksum": "no published checksum"
+  },
+  {
+   "name": "dotenvx",
+   "version": "2.38.2",
+   "url": "https://github.com/dotenvx/dotenvx/releases/download/v2.38.2/dotenvx-2.38.2-darwin-arm64.tar.gz",
+   "file": "dotenvx-2.38.2-darwin-arm64.tar.gz",
+   "sha256": "ea9e44fb45aa1726a9ef4be13a553070f634a7487f850e0d88bc5bca10332f86",
+   "checksum": "sha256 matches published https://github.com/dotenvx/dotenvx/releases/download/v2.38.2/checksums.txt"
+  },
+  {
+   "name": "secretspec",
+   "version": "0.21.1",
+   "url": "https://github.com/cachix/secretspec/releases/download/v0.21.1/secretspec-aarch64-apple-darwin.tar.xz",
+   "file": "secretspec-aarch64-apple-darwin.tar.xz",
+   "sha256": "eb37a9eb82965fc87b51dbbcf4c671a29915a34e281785aaeef6bc6db2ba1a52",
+   "checksum": "sha256 matches published https://github.com/cachix/secretspec/releases/download/v0.21.1/secretspec-aarch64-apple-darwin.tar.xz.sha256"
+  },
+  {
+   "name": "openbao",
+   "version": "2.7.3",
+   "url": "https://github.com/openbao/openbao/releases/download/v2.7.3/openbao_2.7.3_darwin_arm64.tar.gz",
+   "file": "openbao_2.7.3_darwin_arm64.tar.gz",
+   "sha256": "1189f85499b36c0134e8e6bf0bffe71dfe1b085ab5d223324a5bccc2a59d62f7",
+   "checksum": "sha256 matches published https://github.com/openbao/openbao/releases/download/v2.7.3/checksums.txt"
+  },
+  {
+   "name": "bun",
+   "version": "1.4.5",
+   "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip",
+   "file": "bun-darwin-aarch64.zip",
+   "sha256": "b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10",
+   "checksum": "sha256 matches published https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/SHASUMS256.txt"
+  },
+  {
+   "name": "mise",
+   "version": "2026.12.0",
+   "url": "https://github.com/jdx/mise/releases/download/v2026.12.0/mise-v2026.12.0-macos-arm64.tar.gz",
+   "file": "mise-v2026.12.0-macos-arm64.tar.gz",
+   "sha256": "95fcb1ef89468590808027cbe5f274b8317c427b730cc0a5a6ccb7defd47674a",
+   "checksum": "sha256 matches published https://github.com/jdx/mise/releases/download/v2026.12.0/SHASUMS256.txt"
+  },
+  {
+   "name": "vault",
+   "version": "2.2.2",
+   "url": "https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_darwin_arm64.zip",
+   "file": "vault_2.2.2_darwin_arm64.zip",
+   "sha256": "75843ff0559dfa4d69bfde073f98caaa22674c27fd80446d092ad2069d7f25f8",
+   "checksum": "sha256 matches published https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_SHA256SUMS"
+  },
+  {
+   "name": "varlock-standalone",
+   "version": "1.25.0",
+   "url": "https://github.com/dmno-dev/varlock/releases/download/varlock%401.25.0/varlock-macos-arm64.tar.gz",
+   "file": "varlock-macos-arm64.tar.gz",
+   "sha256": "7d75d56356537f12f7d52bc5f0a4318936e6d1699df3bc9c733825ad9de00d19",
+   "checksum": "sha256 matches published https://github.com/dmno-dev/varlock/releases/download/varlock%401.25.0/checksums.txt (the release's other file, SHA256SUMS.txt, does not list this asset)"
+  },
+  {
+   "name": "npm:psst-cli",
+   "version": "0.7.1",
+   "url": "https://registry.npmjs.org/psst-cli/-/psst-cli-0.7.1.tgz",
+   "file": "psst-cli-0.7.1.tgz",
+   "sha256": "449c2504860e0c34ce8bca8aff0893cf1842cea9a05538209aaacbe2357e7d97",
+   "checksum": "npm registry integrity sha512-DaGtcXYroh6qYhjXFmqGoq0PK3a2Zz4mT7ddHEjdFcWjdDqtHn/XRE2eQQM3o4Fv05/YvVmoMcl9QZ7154Uz+g== (verified by npm at install; installed with --ignore-scripts; transitive packages are pinned in npm/package-lock.json)"
+  },
+  {
+   "name": "npm:varlock",
+   "version": "1.25.0",
+   "url": "https://registry.npmjs.org/varlock/-/varlock-1.25.0.tgz",
+   "file": "varlock-1.25.0.tgz",
+   "sha256": "cac51a856bb7134e518a8b766ce30d526035caa227b56ea3cc807ea8cc4305c7",
+   "checksum": "npm registry integrity sha512-SBTZzrqQD+er1dPCJLE/BzHsCHKJj6j3HHuJHq4b+erDB06MS3MZ/EUgXwKkCytYiM97BZyLk8Plf6Qs2ezkGg== (verified by npm at install; installed with --ignore-scripts; transitive packages are pinned in npm/package-lock.json)"
+  },
+  {
+   "name": "npm:@dotenvx/dotenvx",
+   "version": "2.38.2",
+   "url": "https://registry.npmjs.org/@dotenvx/dotenvx/-/dotenvx-2.38.2.tgz",
+   "file": "dotenvx-2.38.2.tgz",
+   "sha256": "9e6c6bc9ae67bffe29f9f3519f0f43914b11b2443b3d075da62e5b9c74726b02",
+   "checksum": "npm registry integrity sha512-+tjy8o//H+ZkRfRWLh08UkLHCw/e74uIV27QOZ3RxKwXvGrxjEcQMfUvQJzkvK/qNTk/OsE1MlGiDB6iL+1X0g== (verified by npm at install; installed with --ignore-scripts; transitive packages are pinned in npm/package-lock.json)"
+  },
+  {
+   "name": "gnu-getopt (needed by pass and passage)",
+   "version": "2.42.4",
+   "file": "gnu-getopt-2.42.4.arm64_golden_gate.bottle.tar.gz",
+   "sha256": "0614621d302ea14221955fc85e81812c876ae5439a049ea9815d697b6ba93b2d",
+   "url": "https://ghcr.io/v2/homebrew/core/gnu-getopt/blobs/sha256:0614621d302ea14221955fc85e81812c876ae5439a049ea9815d697b6ba93b2d",
+   "checksum": "sha256 matches the digest in https://formulae.brew.sh/api/formula/gnu-getopt.json (Homebrew bottle, unpacked inside BENCH, not installed)"
+  },
+  {
+   "name": "secrets-fast (ours)",
+   "version": "0.1.0",
+   "file": "bin/secrets-fast",
+   "sha256": "f3ba9d26ad0186a5ed1752e6888be993f2108bbe663144a82de30e540316f51c",
+   "url": "the author's local build (round 1 only; v0.3 rows use the 0.3.1 build, see GAPS.md)",
+   "checksum": "local build"
+  },
+  {
+   "name": "secrets bash (ours): secrets-get",
+   "version": "2.0.0",
+   "file": "ours/bin/secrets-get",
+   "sha256": "d3c07ed9d7e51ce3d869aa37b97732b0d432a4dfd583cd3c9d0b72733c8512d3",
+   "url": "git archive HEAD bin tests VERSION of the tool's repo (code only)",
+   "checksum": "local"
+  },
+  {
+   "name": "secrets bash (ours): secrets-run",
+   "version": "2.0.0",
+   "file": "ours/bin/secrets-run",
+   "sha256": "8abe690ff326f3782a27405fa05498d920fb3e9e94a8acdd16dcffa62ba89e41",
+   "url": "git archive HEAD bin tests VERSION of the tool's repo (code only)",
+   "checksum": "local"
+  },
+  {
+   "name": "secrets bash (ours): _secrets-lib",
+   "version": "2.0.0",
+   "file": "ours/bin/_secrets-lib",
+   "sha256": "cf2a6ff9f3de24fee6f8852385dd214272da6377674c85d08b8b1cd9577f41e8",
+   "url": "git archive HEAD bin tests VERSION of the tool's repo (code only)",
+   "checksum": "local"
+  },
+  {
+   "name": "age (system, Homebrew)",
+   "version": "v1.3.2",
+   "file": "/opt/homebrew/Cellar/age/1.3.2/bin/age",
+   "sha256": "dceadbf3efeda083d24cd03f77fda2ede1aede07721cc8ba43dd3c50ab110d6c",
+   "url": "already installed on this Mac (not downloaded for the benchmark)",
+   "checksum": "n/a"
+  },
+  {
+   "name": "age-plugin-se (system, Homebrew)",
+   "version": "v0.2.1",
+   "file": "/opt/homebrew/Cellar/age-plugin-se/0.2.1/bin/age-plugin-se",
+   "sha256": "3fb6107ee5e6499103207df7a3342e933129fadac378759a44c871efaedcec4e",
+   "url": "already installed on this Mac (not downloaded for the benchmark)",
+   "checksum": "n/a"
+  },
+  {
+   "name": "gpg (system, Homebrew)",
+   "version": "gpg (GnuPG) 2.5.24",
+   "file": "/opt/homebrew/Cellar/gnupg/2.5.24_1/bin/gpg",
+   "sha256": "21cb9adcad96b7be404014ff6e9fb837160a2135455c217dec9efe196cf0661a",
+   "url": "already installed on this Mac (not downloaded for the benchmark)",
+   "checksum": "n/a"
+  },
+  {
+   "name": "node (system, Homebrew)",
+   "version": "v26.13.1",
+   "file": "/opt/homebrew/Cellar/node/26.13.1_2/bin/node",
+   "sha256": "08bfa72a56edb0dc8e04460f79bc5b51bd7948e6d26a4a55370a31d347a0e97b",
+   "url": "already installed on this Mac (not downloaded for the benchmark)",
+   "checksum": "n/a"
+  },
+  {
+   "name": "python3 (system, Homebrew; runs the runner)",
+   "version": "Python 3.15.2",
+   "file": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+   "sha256": "6cc907e4a022fefc843bcd93954eaf5a2cbfc77a095640bfadeeed96154190c5",
+   "url": "already installed on this Mac (not downloaded for the benchmark)",
+   "checksum": "n/a"
+  },
+  {
+   "name": "macOS security CLI (system)",
+   "version": "macOS 27.2.1 (26B131)",
+   "file": "/usr/bin/security",
+   "sha256": "system binary",
+   "url": "part of macOS",
+   "checksum": "n/a"
+  }
+ ],
+ "runner_sha256": "1d444d160f6b893754ca18ea0ad1e57498cd46c7be94950fd5f3ad5cf037d104"
+}
