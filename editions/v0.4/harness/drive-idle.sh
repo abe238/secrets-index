@@ -123,7 +123,8 @@ while todo:
 others = [f"pid {p} {pat.search(c).group(0)}" for p, (_, c) in procs.items() if p not in mine and pat.search(c)]
 lt = time.localtime()
 sec = lt.tm_hour * 3600 + lt.tm_min * 60 + lt.tm_sec
-if not (lt.tm_hour >= 23 or lt.tm_hour < 8):
+# ASB_ANY_HOUR=1 (owner's choice, logged at start and in the edition README): run outside 23:00-08:00.
+if os.environ.get("ASB_ANY_HOUR") != "1" and not (lt.tm_hour >= 23 or lt.tm_hour < 8):
     print(f"WAIT {max(60, 23 * 3600 - sec)} outside 23:00-08:00 (local {time.strftime('%H:%M %Z', lt)})"); sys.exit()
 if others:
     print(f"WAIT {poll} other bench process: {', '.join(others[:4])}"); sys.exit()
@@ -152,7 +153,7 @@ PY
 }
 
 CORES=$($P -I -c 'import os; print(os.cpu_count())')
-echo "$(ts) start v0.4 machine=$M keep=$KEEP cap=$CAP seed0=$SEED0 cores=$CORES load_gate=<cores/2-2 os=$OS cases=$CASES pid=$SELF copy_to=${COPY_TO:-none}" >> "$LOG"
+echo "$(ts) start v0.4 machine=$M keep=$KEEP cap=$CAP seed0=$SEED0 cores=$CORES load_gate=<cores/2-2 idle_min=$IDLE_MIN any_hour=${ASB_ANY_HOUR:-0} os=$OS cases=$CASES pid=$SELF copy_to=${COPY_TO:-none}" >> "$LOG"
 LOCK=/tmp/asb-drive-idle.lock
 if ! mkdir "$LOCK" 2>/dev/null; then
   op=$(cat "$LOCK/pid" 2>/dev/null)
