@@ -1,0 +1,65 @@
+{
+ "edition": "v0.4",
+ "note": "Artifacts added or changed by the v0.4 edition (M5 only). Every rival not listed here is unchanged from rerun/mac/tools.lock.json. Each archive is checked against its sha256 here (and against the publisher's checksum file where one exists), then each staged file against its own sha256. Downloads go to the bench tools area (DL, then RUNROOT/tools); nothing is installed system-wide.",
+ "artifacts": [
+  {
+   "name": "bypass",
+   "version": "0.5.0",
+   "url": "https://github.com/yaroshevych/bypass/releases/download/v0.5.0/bypass_0.5.0_darwin_arm64.tar.gz",
+   "file": "bypass_0.5.0_darwin_arm64.tar.gz",
+   "sha256": "a936dc0c8b191daf4466a49da20d119a9a20fd347d4b3ba96dc5a728472a5a38",
+   "checksum_file": "https://github.com/yaroshevych/bypass/releases/download/v0.5.0/SHA256SUMS",
+   "license": "MIT",
+   "stage": {"bypass/bypass": {"from": "bypass", "sha256": "6b6dfaa15811df0f27494c8bc004ff00681883f88f5641472a88adc9d7d00dee"}}
+  },
+  {
+   "name": "fastsecrets",
+   "version": "0.4.1",
+   "url": "https://github.com/abe238/fastsecrets/releases/download/v0.4.1/fastsecrets-aarch64-apple-darwin.tar.gz",
+   "file": "fastsecrets-aarch64-apple-darwin.tar.gz",
+   "sha256": "ddc32314fdf468dd89cc6d3675c659edeaf6dc80ccfcd32e9bc964281505942a",
+   "checksum_file": "https://github.com/abe238/fastsecrets/releases/download/v0.4.1/SHA256SUMS",
+   "license": "Apache-2.0",
+   "note": "release build (default features: Security.framework and CoreFoundation linked at launch). The --no-default-features build has no release artifact, so its 8 rows are dropped in this edition. get and run are native in the binary; libexec/ is not needed by any row.",
+   "stage": {"fastsecrets/fastsecrets": {"from": "fastsecrets-aarch64-apple-darwin/bin/fastsecrets", "sha256": "43ded65f80b7ecc6cdad08c2d3e70ca5ef6ef8c958fc89cdb80f8a255727731a"}}
+  },
+  {
+   "name": "age 1.4.0 (se-tagv2 rows, RUNROOT/tools/age140)",
+   "version": "1.4.0",
+   "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-darwin-arm64.tar.gz",
+   "file": "age-v1.4.0-darwin-arm64.tar.gz",
+   "sha256": "4df1e454ac5385da12332df159e74c1c834cd59aac80dc084d0dcac3a9ce4876",
+   "checksum_file": null,
+   "note": "v0.3.1 staged this by hand (GAPS.md 5). The age binary below equals the artifact_sha256 recorded for tools/age140/age in the published M5 sessions (07af3c9e...).",
+   "stage": {"age140/age": {"from": "age/age", "sha256": "07af3c9eb6db71ff3a59ab89a08fa7af08bd80bbf4d8295b1c5fe0a61de2dc81"},
+             "age140/age-keygen": {"from": "age/age-keygen", "sha256": "950cb06b5860ead929d6723d71e9aa126ff6a70f49ed3c7084a1e416dd78f152"}}
+  },
+  {
+   "name": "age-plugin-se 0.3.0 (se-tagv2 rows, RUNROOT/tools/age140)",
+   "version": "0.3.0",
+   "url": "https://github.com/remko/age-plugin-se/releases/download/v0.3.0/age-plugin-se-v0.3.0-macos.zip",
+   "file": "age-plugin-se-v0.3.0-macos.zip",
+   "sha256": "c1950c6804d76ba8d7ea28bc935f56dedb6d38c4f99dd57998d3d07027e52df9",
+   "checksum_file": null,
+   "note": "the published sessions record no hash for the plugin; this is the release zip of the version the rows name",
+   "stage": {"age140/age-plugin-se": {"from": "age-plugin-se", "sha256": "7452c47df62ad4c86b25a45a9d68e0aa2fbaa051e839b03eb269a3335486637f"}}
+  }
+ ],
+ "built": [
+  {
+   "name": "mkvault (KDBX vault builder for the Bypass setup step)",
+   "source": "editions/v0.4/bypass/mkvault (go.mod, go.sum pin github.com/tobischo/gokeepasslib/v3 v3.6.0, the library Bypass 0.5.0 vendors)",
+   "build": "CGO_ENABLED=0 go build -trimpath -ldflags=-buildid= (go 1.27.4 darwin/arm64); two builds gave the same hash",
+   "sha256": "d0f61fea14419acb1f306a74ea260ea1acbff59b79e7adb5a4f3fb1bc535d122",
+   "stage": "bypass/mkvault"
+  },
+  {
+   "name": "bench-tui.sh (the Bypass entrant's daemon: TUI start, unlock, session grant)",
+   "source": "editions/v0.4/bypass/bench-tui.sh",
+   "stage": "bypass/bench-tui.sh"
+  }
+ ],
+ "in_place": [
+  {"name": "tmux (Homebrew, used in place by bench-tui.sh; not timed)", "version": "3.8", "path": "/opt/homebrew/bin/tmux"}
+ ]
+}
