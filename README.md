@@ -232,7 +232,7 @@ show an access or password prompt, which a session with no screen cannot answer.
 ## Verify the published numbers
 
 <p align="center">
-  <a href="https://secrets-index.abediaz.ai/#methodology">
+  <a href="PROTOCOL.md">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/benchmark-setup-dark.webp">
       <img src=".github/assets/benchmark-setup-light.webp" width="880" alt="How secrets-index measures. Fixtures of 51 dummy values go by stdin to coord.py, the coordinator and judge, which runs seeded rounds through sb-spawner, one sandboxed helper per entrant, against the pinned entrant tool and the sb-child program that prints names and a digest. On macOS each helper has its own sandbox-exec profile; on Linux each entrant has its own uid in a container with no network. Every attempt goes into the session data of 300 timed rounds; the load rule discards sessions over cores/2. stats.py computes paired, bootstrapped comparisons per op, verdicts are win or tie, and expected/ holds the published tables. verify.py checks the sha256 manifest, recomputes and diffs byte for byte.">

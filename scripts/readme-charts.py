@@ -7,8 +7,9 @@ writes one light and one dark SVG per chart. Standard library only. Rerun it aft
 scripts/build-index-data.py whenever a new edition is published.
 
 Selection rules (stated in each chart, so the picture never hides a row by hand):
-- Only ranked rows with a median are drawn. Unranked or not-measured rows (for example a row
-  with 0 valid sessions) are left out, never drawn as zero.
+- Only ranked rows with a median get a bar. Unranked rows with a median are left out. A row with
+  no median (for example fastsecrets.pwkey.get1, which failed validation) is listed with the text
+  "not measured" and no bar, never drawn as zero.
 - "Fastest N": the N ranked rows with the lowest median in the stated field. Every other row is
   on the leaderboard at https://secrets-index.abediaz.ai.
 - The bar is the median of session medians; the thin line runs to the pooled p90.
@@ -149,7 +150,7 @@ def panel(s, x, y, w, title, rows, groups=None, desc=None, name_fn=None, dim=Non
     t = s.t
     s.text(x, y, title, size=13.5, weight=650, mono=desc is not None)
     if desc:
-        for line in textwrap.wrap(desc, int(w / 6.1)):
+        for line in textwrap.wrap(desc, int(w / 6.9)):
             y += 16
             s.text(x, y, line, size=11.5, fill=t["muted"])
     y += 12
@@ -213,7 +214,8 @@ def panel(s, x, y, w, title, rows, groups=None, desc=None, name_fn=None, dim=Non
 def header(s, title, sub):
     s.text(PAD, 40, title, size=19, weight=700)
     y = 62
-    for line in sub:
+    # wrap for wide fallback fonts too (Verdana is about 7.2 px per character at 12.5 px)
+    for line in [w for para in sub for w in textwrap.wrap(para, int((W - 2 * PAD) / 7.4))]:
         s.text(PAD, y, line, size=12.5, fill=s.t["muted"])
         y += 18
     return y + 14
@@ -253,7 +255,7 @@ def chart_ops(theme, machine, ops, what, n=5):
     m = MACHINES[machine]
     y = header(s, f"{what}: {short(m)}",
                [f"Software key. Per operation, the {n} fastest ranked rows among tools with a plain key file on disk. Each panel has its own scale.",
-                "Milliseconds; shorter is faster. " + NM_NOTE] + waiver(m))
+                "Milliseconds; shorter is faster.", NM_NOTE] + waiver(m))
     for op in ops:
         rows = ranked(machine, op, {"software"})[:n] + not_measured(machine, op)
         if rows:
@@ -268,7 +270,7 @@ def chart_modes(theme, machine="m5", ops=("get1", "par20")):
     m = MACHINES[machine]
     y = header(s, f"Key modes side by side: {mname(m)}",
                ["Software key: the 4 fastest ranked rows. Secure Enclave chip key and OS keychain: every ranked row.",
-                "Milliseconds; shorter is faster. Each panel has its own scale. " + NM_NOTE])
+                "Milliseconds; shorter is faster. Each panel has its own scale.", NM_NOTE])
     for op in ops:
         groups = [
             ("Software key (key file on disk)", ranked(machine, op, {"software"})[:4]),
@@ -288,7 +290,7 @@ def chart_machines(theme, op="get1", machines=("m5", "air", "vps"), n=6):
     s = Svg(THEMES[theme])
     y = header(s, f"Read one secret ({op}) with a software key, on three machines",
                [f"The {n} fastest ranked rows per machine. Each machine has its own scale: the benchmark never compares machines.",
-                "Milliseconds; shorter is faster. " + NM_NOTE] + waiver(MACHINES["vps"]))
+                "Milliseconds; shorter is faster.", NM_NOTE] + waiver(MACHINES["vps"]))
     for mid in machines:
         m = MACHINES[mid]
         rows = ranked(mid, op, {"software"})[:n] + not_measured(mid, op)
