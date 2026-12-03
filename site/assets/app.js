@@ -229,7 +229,7 @@
     var ul = el("ul", { class: "rows", "aria-label": "Rows by median, " + subText() });
     rows.forEach(function (r) { ul.appendChild(rowNode(r, sc)); });
     box.appendChild(ul);
-    box.appendChild(el("p", { class: "axis-cap" }, "milliseconds, " + (log ? "log scale" : "linear scale from 0") + "  ·  dot or bar: median  ·  tall tick: p90  ·  line and short tick: p99"));
+    box.appendChild(el("p", { class: "axis-cap" }, "milliseconds, " + (log ? "log scale" : "linear scale from 0") + "  ·  " + (log ? "dot" : "bar") + ": median  ·  tall tick: p90  ·  line to short tick: p99  ·  hatched with rank \"-\": not ranked"));
     roving(ul, ".crow");
     renderLegend();
   }
@@ -313,7 +313,7 @@
     var t = el("table"), th = el("thead"), tr = el("tr");
     head.forEach(function (h) { tr.appendChild(el("th", { scope: "col" }, h)); }); th.appendChild(tr); t.appendChild(th);
     var tb = el("tbody");
-    rows.forEach(function (r) { var x = el("tr"); r.forEach(function (c) { x.appendChild(el("td", null, c)); }); tb.appendChild(x); });
+    rows.forEach(function (r) { var x = el("tr"); r.forEach(function (c) { var td = el("td"); if (c instanceof Node) td.appendChild(c); else td.textContent = c; x.appendChild(td); }); tb.appendChild(x); });
     t.appendChild(tb);
     var sc = el("div", { class: "table-scroll" }); sc.appendChild(t); d.appendChild(sc);
     return d;
@@ -433,9 +433,21 @@
     sc.appendChild(el("span", { class: "xcap" }, "get1 median, ms (log)"));
     sc.appendChild(el("span", { class: "ycap" }, "par20 median, ms (log)"));
     wrap.appendChild(sc); box.appendChild(wrap);
+    /* After layout: flip any label that would run past the plot's right edge. */
+    var R = sc.getBoundingClientRect();
+    $$(".plab", sc).forEach(function (lb) { if (lb.getBoundingClientRect().right > R.right + 4) lb.style.transform = "translate(calc(-100% - 9px), -50%)"; });
+    /* Narrow screens: a label that still runs past either edge, or two labels that touch, are dropped (each point
+       keeps its name on hover, focus and in the table). Reference-line labels give way first. */
+    var kept = [];
+    $$(".plab, .reflab", sc).sort(function (a, b) { return (a.classList.contains("plab") ? 0 : 1) - (b.classList.contains("plab") ? 0 : 1); }).forEach(function (lb) {
+      var b = lb.getBoundingClientRect();
+      var out = b.left < R.left - 2 || b.right > R.right + 4;
+      var hit = kept.some(function (k) { return b.left < k.right + 4 && b.right > k.left - 4 && b.top < k.bottom && b.bottom > k.top; });
+      if (out || hit) lb.style.display = "none"; else kept.push(b);
+    });
     roving(group, ".pt");
     box.appendChild(altTable(["Row", "get1 median ms", "par20 median ms", "par20 / get1"], pts.map(function (p) {
-      return [short(p.b.id), f2(p.a.median_ms), f2(p.b.median_ms), (p.b.median_ms / p.a.median_ms).toFixed(1)];
+      return [short(p.b.id), srcLink(f2(p.a.median_ms), p.a.source), srcLink(f2(p.b.median_ms), p.b.source), (p.b.median_ms / p.a.median_ms).toFixed(1)];
     })));
   }
 
@@ -493,7 +505,10 @@
     var td = el("td", { class: "id" });
     var b = el("button", { type: "button", title: "Every result of " + r.tool });
     b.appendChild(el("span", { class: "sw m-" + r.mode, "aria-hidden": "true" }));
-    b.appendChild(el("span", { class: "rid" }, r.id));
+    /* A line-break chance after each dot, so a narrow pinned column wraps at tool.config.op, never mid-word. */
+    var rid = el("span", { class: "rid" });
+    r.id.split(".").forEach(function (part, i, a) { rid.appendChild(document.createTextNode(part + (i < a.length - 1 ? "." : ""))); if (i < a.length - 1) rid.appendChild(el("wbr")); });
+    b.appendChild(rid);
     b.addEventListener("click", function () { openDrawer(r.tool, r.machine, b); });
     td.appendChild(b);
     if (r.author) { td.appendChild(document.createTextNode(" ")); td.appendChild(authorTag()); }
@@ -558,8 +573,10 @@
       tr.appendChild(el("td", { class: "id" }, c.a + " (" + f2(c.a_median_ms) + ")"));
       tr.appendChild(el("td", { class: "id" }, c.b + " (" + f2(c.b_median_ms) + ")"));
       var ci = el("td", { class: "num ci" });
-      var txt = c.diff_ms == null ? "-" : (c.diff_ms > 0 ? "+" : "") + c.diff_ms.toFixed(2) + (c.ci95_ms ? " [" + c.ci95_ms[0].toFixed(2) + ", " + c.ci95_ms[1].toFixed(2) + "]" : "");
-      ci.appendChild(srcLink(txt, c.source)); tr.appendChild(ci);
+      /* No paired difference published: plain text, not a link to a dash. The Result cell still links to the line. */
+      if (c.diff_ms == null) ci.appendChild(el("span", { class: "nopub" }, "none published"));
+      else ci.appendChild(srcLink((c.diff_ms > 0 ? "+" : "") + c.diff_ms.toFixed(2) + (c.ci95_ms ? " [" + c.ci95_ms[0].toFixed(2) + ", " + c.ci95_ms[1].toFixed(2) + "]" : ""), c.source));
+      tr.appendChild(ci);
       var rs = el("td", { class: "ci" }); rs.appendChild(srcLink(c.result, c.source)); tr.appendChild(rs);
       tr.appendChild(el("td", null, label[c.section] || c.section));
       tb.appendChild(tr);
@@ -633,7 +650,7 @@
       var hh = el("h3"); hh.appendChild(document.createTextNode(o.id)); hh.appendChild(el("span", null, nRanked + " ranked rows")); sec.appendChild(hh);
       var ul = el("ul", { class: "rows" });
       rs.forEach(function (r) {
-        var li = rowNode(r, sc, { name: r.config + "  (" + (modeOf(r.mode) || {}).label + ")", noWhisk: true });
+        var li = rowNode(r, sc, { name: r.config, noWhisk: true });
         li.onclick = null;
         var clone = li.cloneNode(true); /* drops the open-drawer click handler; keeps the source link */
         clone.removeAttribute("aria-label");
@@ -725,6 +742,10 @@
     wire();
     render();
     if (state.tool) openDrawer(state.tool, state.machine);
+    if (document.documentElement.classList.contains("export")) {
+      /* Static images (scripts/render-charts.py): name the benchmark and where the live, interactive chart is. */
+      $$("figure.fig").forEach(function (f) { f.insertBefore(el("p", { class: "export-head" }, "secrets-index  \u00B7  secrets-index.abediaz.ai"), f.firstChild); });
+    }
     document.documentElement.setAttribute("data-ready", "1");
   }).catch(function (e) { fail("Could not load the data: " + e.message); });
 })();

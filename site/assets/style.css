@@ -188,7 +188,7 @@ figcaption { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .bar { position: absolute; top: 5px; height: 14px; left: 0; background: var(--c); border: 1.5px solid var(--ink); border-radius: 0 4px 4px 0; }
 .dot { position: absolute; top: 6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--c); border: 1.5px solid var(--ink); z-index: 2; }
 .stem { position: absolute; left: 0; top: 11px; height: 2px; background: color-mix(in srgb, var(--c) 55%, transparent); }
-.whisk { position: absolute; top: 11px; height: 2px; background: var(--p99); }
+.whisk { position: absolute; top: 11px; height: 2px; background: var(--p99); z-index: 1; }
 .tick90 { position: absolute; top: 4px; height: 16px; width: 2px; margin-left: -1px; background: var(--p90); z-index: 1; }
 .tick99 { position: absolute; top: 7px; height: 10px; width: 2px; margin-left: -1px; background: var(--p99); }
 .val { position: absolute; top: 3px; font-family: var(--mono); font-size: 11px; white-space: nowrap; padding-left: 6px; color: var(--text); text-decoration: none; }
@@ -196,8 +196,7 @@ a.val { text-decoration: underline dotted; text-underline-offset: 3px; }
 .val.flip { padding: 0 4px; margin-right: 8px; background: var(--surface); border-radius: 4px; }
 .mini .val.flip { background: var(--surface-2); }
 a.val:hover { color: var(--link); }
-.chart.no-p90 .tick90, .chart.no-p99 .tick99, .chart.no-p99 .stem { position: absolute; left: 0; top: 11px; height: 2px; background: color-mix(in srgb, var(--c) 55%, transparent); }
-.whisk { display: none; }
+.chart.no-p90 .tick90, .chart.no-p99 .tick99, .chart.no-p99 .whisk { display: none; }
 .chart.no-unranked .crow.unranked { display: none; }
 .crow.unranked .bar, .crow.unranked .dot { background: repeating-linear-gradient(135deg, var(--hatch) 0 2px, transparent 2px 5px), var(--surface); border-style: dashed; border-color: var(--soft); }
 .crow.unranked .clab { color: var(--soft); }
@@ -239,7 +238,7 @@ a.val:hover { color: var(--link); }
 .scatter .yt { right: 100%; margin-right: 6px; transform: translateY(-50%); }
 .scatter .xcap { position: absolute; top: 100%; margin-top: 22px; right: 0; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
 .scatter .ycap { position: absolute; left: -48px; top: -20px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
-.scatter-wrap { padding: 22px 8px 40px 0; }
+.scatter-wrap { padding: 22px 20px 40px 0; overflow: clip; }
 
 /* Text alternative */
 .alt { margin-top: 8px; font-size: 13px; }
@@ -278,15 +277,19 @@ td.id { font-family: var(--mono); font-size: 12px; }
 #board td { font-size: 13.5px; }
 #board td.id { font-size: 12px; }
 td.id button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+td.id .rid { flex: none; } /* one line on wide screens; the phone rule below lets it wrap after a dot */
+td.id wbr { display: none; }
 td.id button:hover .rid { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 3px; }
 td.id button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 4px; }
 td.rk { font-family: var(--display); font-weight: 800; font-size: 16px; }
 .unranked td { color: var(--soft); }
 .unranked td.num { color: var(--muted); }
 .empty { padding: 16px; color: var(--soft); }
+.nopub { color: var(--soft); font-style: italic; }
 .more { margin: 12px 0 0; }
 .small-btn { font-family: var(--mono); font-size: 12.5px; padding: 6px 14px; cursor: pointer; }
-.status { white-space: nowrap; width: 1%; }
+.status { white-space: nowrap; }
+#board td.status { min-width: 210px; }
 #board td.status .nr { max-width: 230px; align-items: flex-start; }
 #board td.status .nr-label { white-space: normal; line-height: 1.3; border-radius: 10px; }
 #board td.status { white-space: normal; }
@@ -296,7 +299,9 @@ td.rk { font-family: var(--display); font-weight: 800; font-size: 16px; }
 .nr details { display: inline; position: relative; }
 .nr summary { list-style: none; cursor: pointer; font-family: var(--mono); font-size: 11px; color: var(--link); }
 .nr summary::-webkit-details-marker { display: none; }
-.nr details[open] ul { position: absolute; right: 0; top: 22px; z-index: 5; background: var(--tip-bg); border: 2px solid var(--border); border-radius: 10px; box-shadow: 4px 4px 0 var(--shadow); padding: 8px 12px 8px 26px; margin: 0; width: max-content; max-width: min(360px, 80vw); white-space: normal; font-size: 12.5px; color: var(--text); }
+.nr { flex-wrap: wrap; }
+.nr details[open] { flex-basis: 100%; }
+.nr details[open] ul { margin: 6px 0 2px; padding: 6px 10px 6px 24px; background: var(--tip-bg); border: 1.5px solid var(--border); border-radius: 8px; white-space: normal; font-size: 12px; color: var(--text); max-width: 340px; }
 .nmhead td { background: var(--surface-2); }
 .nmhead button { font: inherit; font-family: var(--mono); font-size: 12px; background: none; border: 0; color: var(--text); cursor: pointer; padding: 0; }
 .nmhead button::before { content: "\25B8  "; }
@@ -375,6 +380,11 @@ td.rk { font-family: var(--display); font-weight: 800; font-size: 16px; }
   .drawer { border-radius: 0; width: 100vw; }
   #board th:nth-child(1), #board td:nth-child(1) { position: sticky; left: 0; z-index: 2; min-width: 34px; width: 34px; }
   #board th:nth-child(2), #board td:nth-child(2) { position: sticky; left: 34px; z-index: 2; box-shadow: 2px 0 0 var(--line); }
+  /* The two pinned columns must leave room for the numbers: the row name wraps instead of filling the screen. */
+  #board td:nth-child(2) { white-space: normal; min-width: 128px; max-width: 128px; line-height: 1.25; }
+  #board td:nth-child(2) wbr { display: inline; }
+  #board td:nth-child(2) .rid { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+  #board td:nth-child(2) .tag { margin-left: 18px; }
   #board td:nth-child(1), #board td:nth-child(2) { background: var(--surface); }
   #board tr.nmhead td { position: static; }
 }
@@ -386,5 +396,7 @@ td.rk { font-family: var(--display); font-weight: 800; font-size: 16px; }
 .export-head { display: none; }
 html.export .export-head { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--soft); margin: 2px 0 10px; }
 html.export .fig-tools, html.export .fig-note, html.export .alt, html.export .mode-legend button { pointer-events: none; }
-html.export .fig-tools { display: none; }
+html.export .fig-tools, html.export .fig-note.howto, html.export .alt { display: none; }
+html.export .export-head { margin: 0 0 6px; letter-spacing: 0.04em; text-transform: uppercase; font-size: 10.5px; }
 html.export .fig { box-shadow: none; }
+html.export .subnav, html.export .topbar, html.export .tip { display: none; }
