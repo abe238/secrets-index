@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Turn claims_m5.json and claims_air.json into markdown tables (printed to stdout). Run with python3 -I -B.
-secretsindex packaging change: optional arguments  claims_report.py [DIR [MACHINE ...]]  (default: the repo's
+secrets-index packaging change: optional arguments  claims_report.py [DIR [MACHINE ...]]  (default: the repo's
 expected/ directory, which holds the published claims files, machines m5 air, exactly as published). The session
 count in each header now comes from the claims file (it was a literal 15, which is the m5 and air count, so their
 output is unchanged)."""

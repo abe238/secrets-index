@@ -11,7 +11,7 @@ The helper times spawn-to-reap natively; the coordinator only judges the outputs
 
 Commands
   init     RUNROOT --bin DIR                     make the layout, copy sb-spawner and sb-child, write fixtures
-  stage    RUNROOT NAME=PATH [NAME=PATH ...]      copy a tool artifact into RUNROOT/tools/NAME/ (e.g. secrets-fast)
+  stage    RUNROOT NAME=PATH [NAME=PATH ...]      copy a tool artifact into RUNROOT/tools/NAME/ (e.g. fastsecrets)
   setup    CASES RUNROOT [--entrants a,b]         run each entrant's setup steps (fixture data goes in on stdin)
   validate CASES RUNROOT [--attempts 5] [--only ids] [--entrants a,b] [--deadline-ms N]
   session  CASES RUNROOT --seed N [--rounds 300] [--warmup 20] [--slow-rounds 60] [--slow-warmup 3]
@@ -156,7 +156,7 @@ def init(root, bindir):
 
 def stage(root, pairs):
     """NAME=SRC copies SRC to tools/NAME/<basename of SRC>; NAME/FILE=SRC copies it to tools/NAME/FILE
-    (use secrets-fast/secrets-fast=PATH for the pluggable author entrant, whatever PATH is called)."""
+    (use fastsecrets/fastsecrets=PATH for the pluggable author entrant, whatever PATH is called)."""
     for p in pairs:
         name, _, src = p.partition("=")
         sub, _, fname = name.partition("/")

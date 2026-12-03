@@ -9,11 +9,11 @@ cross-machine comparisons).
 
 | file | sha256 | notes |
 |---|---|---|
-| `harness/coord.py` | `2c71a0d1eea92bf9519b9fce280af8d9afbf34f1df83381a1d3c118f318c51ae` | recorded in every `session.json` (`harness_sha256`) |
-| `harness/gen_cases.py` | `ce389bdbf9d39320156a153b7915d419e0dec08d73c12df68a5ea9e3f2fbe665` | |
+| `harness/coord.py` | `5added7b06eb3eb3766d9916eaabae171bded03ea4c92902a4b62df847fe53c5` | recorded in every `session.json` (`harness_sha256`) |
+| `harness/gen_cases.py` | `17ed3f3dbf0230f85713b2d9c93ca09d0a24c17b2fa1c5719b023e1c3243419c` | |
 | `harness/stats.py` | `c1fb7df20cc538998ea4bce8dcc9cd8db5f5476a35dd825278d79b14416ed24c` | made the published tables |
 | `harness/drive-idle.sh` | `21d0ef1a32338889d3186c82eafba8662f5b319b6cd7ae43fea0f4cd269b1d57` | VPS runs; the Mac runs used `e12290d9...` (GAPS.md 9) |
-| `harness/overlay_cases.py` | `8bfd48689057ee48c7960849c1f431989fe5047532e1089aa0e3eb7f29a72bd6` | reproduces both shipped `cases-mac.json` byte for byte from their first 139 rows |
+| `harness/overlay_cases.py` | `cabeddcbe1d464a1a43bef47a9a141c779c2497d13586a302fc4b0df248d22be` | reproduces both shipped `cases-mac.json` byte for byte from their first 139 rows |
 
 `shasum -a 256 harness/*.py harness/drive-idle.sh` (macOS) or `sha256sum` (Linux). `verify.py` checks the first three.
 
@@ -34,34 +34,34 @@ session. A shared VPS host may never qualify (PROTOCOL.md v0.3.1).
 ## macOS
 
 ```sh
-git clone <this repo> secretsindex && cd secretsindex
+git clone <this repo> secrets-index && cd secrets-index
 P=python3; H=/private/tmp/si-h; R=/private/tmp/si-run; S=/private/tmp/si-src     # not under $HOME: coord.py init refuses it
 # 1. build the native spawner and child (about 10 s; your hashes will differ from the recorded ones, GAPS.md 7)
 (cd harness/native && cargo build --release --locked --offline)
-# 2. product, two builds (GAPS.md 1). The published Mac rows ran secrets-fast 0.3.1 sha256 6563a1b9... (default
+# 2. product, two builds (GAPS.md 1). The published Mac rows ran fastsecrets 0.3.1 sha256 6563a1b9... (default
 #    features) and a5aa40a8... (--no-default-features), built from the product's rust/secrets-fast with rustc 1.97.1,
 #    MACOSX_DEPLOYMENT_TARGET=14.0, `cargo build --release --locked --offline [--no-default-features]` and RUSTFLAGS
 #    --remap-path-prefix for the cargo home, source, target and toolchain dirs (with the remap, the build was
 #    reported reproducible; without it the binary embeds build paths).
-SF=/path/to/secrets-fast; SFND=/path/to/secrets-fast-no-default-features
+SF=/path/to/fastsecrets; SFND=/path/to/fastsecrets-no-default-features
 # 3. rivals: download, sha256-check against the record, unpack (measured: 508 MB of downloads, 1.2 GB unpacked)
 $P -I rerun/mac/fetch_rivals.py $S --product-git <PRODUCT_GIT_URL> --product-ref <REF>
 # 4. harness copy and run root
 mkdir -p $H && cp harness/coord.py harness/gen_cases.py harness/stats.py harness/overlay_cases.py harness/drive-idle.sh $H/
 cd $H
 $P -I coord.py init $R --bin <repo>/harness/native/target/release
-$P -I coord.py stage $R secrets-fast/secrets-fast=$SF secrets-fast-nd/secrets-fast=$SFND
+$P -I coord.py stage $R fastsecrets/fastsecrets=$SF fastsecrets-nd/fastsecrets=$SFND
 sh <repo>/harness/stage_rivals.sh $R $S
 $P -I <repo>/rerun/check_staged.py $R <repo>/data/v03/m5/session-20261202T015834-seed20-m5-v03-main/session.json
 #    every rival artifact should print MATCH (the packager got 13 of 13 rival MATCH from a fresh download)
 # the se-tagv2 rows also need age 1.4.0 and age-plugin-se 0.3.0 in $R/tools/age140 (GAPS.md 5)
 # 5. cases: generator, then the overlay (must print "139 base rows unchanged + 42 new rows")
-$P -I gen_cases.py mac cases-base.json --secrets-fast $R/tools/secrets-fast/secrets-fast
+$P -I gen_cases.py mac cases-base.json --fastsecrets $R/tools/fastsecrets/fastsecrets
 $P -I overlay_cases.py cases-base.json cases-mac.json
 # 6. setup and validate (validate makes Secure Enclave reads); read every row that is not 5/5
 $P -I coord.py setup cases-mac.json $R
 $P -I coord.py validate cases-mac.json $R --attempts 5 > validate.log 2>&1
-#    known: secrets-fast.pwkey.get1 fails (product), dotenvx.npm-node.get1 fails if npm was not staged
+#    known: fastsecrets.pwkey.get1 fails (product), dotenvx.npm-node.get1 fails if npm was not staged
 # 7. the driver: MACHINE KEEP CAP SEED0 (keep 5 sessions per kind, start at most 8 per kind, seeds from 20)
 H=$H R=$R P=$(command -v python3) nohup /bin/sh drive-idle.sh mymac 5 8 20 > drive-idle.out 2>&1 &
 # 8. tables and claims
@@ -75,14 +75,14 @@ $P -I -B <repo>/analysis/claims.py mymac $R/private/results /tmp/claims_mymac.js
 ```sh
 sh rerun/linux/build.sh <PRODUCT_GIT_URL> <REF>          # never run: time unknown; needs network and an x86_64 Docker host
 docker run -d --platform linux/amd64 --name si-bench --init --network none --user 0 --entrypoint /bin/sh -w /bench \
-  -v "$PWD/out:/out" secretsindex-r2:local -c 'sleep infinity'
+  -v "$PWD/out:/out" secrets-index-r2:local -c 'sleep infinity'
 docker exec si-bench sh -c 'cd /opt/asb/harness-v03 && umask 022 &&
   python3 -I coord.py init /sbrun --bin /opt/asb/bin &&
-  python3 -I coord.py stage /sbrun secrets-fast/secrets-fast=/opt/sf/secrets-fast &&
-  python3 -I gen_cases.py linux cases-linux.json --secrets-fast /opt/sf/secrets-fast &&
+  python3 -I coord.py stage /sbrun fastsecrets/fastsecrets=/opt/sf/fastsecrets &&
+  python3 -I gen_cases.py linux cases-linux.json --fastsecrets /opt/sf/fastsecrets &&
   python3 -I coord.py setup cases-linux.json /sbrun > /out/setup.log 2>&1;
   python3 -I coord.py validate cases-linux.json /sbrun --attempts 5 > /out/validate.log 2>&1'
-# read /out/validate.log: every row 5/5 except secrets-fast.pwkey.get1; rbw.agent.get1 must be 5/5 (GAPS.md 8)
+# read /out/validate.log: every row 5/5 except fastsecrets.pwkey.get1; rbw.agent.get1 must be 5/5 (GAPS.md 8)
 docker exec -d si-bench sh -c 'cd /opt/asb/harness-v03 && H=/opt/asb/harness-v03 R=/sbrun COPY_TO=/out/results \
   sh drive-idle.sh mylinux 5 14 20 > /out/drive.out 2>&1'
 python3 -I harness/stats.py table out/results/session-*-mylinux-v03-*
@@ -95,12 +95,16 @@ host for any other bench process in any container: the driver only sees its own 
 
 - `python3 -I harness/test_stats.py` (stats unit tests, seconds).
 - `harness/selftest/selftest.py` with `harness/selftest/fake.sh`: fake entrants through the real harness. It needs the
-  native helpers and a secrets-fast binary and runs for several minutes. Its development record (`harness/SELFTEST.md`)
+  native helpers and a fastsecrets binary and runs for several minutes. Its development record (`harness/SELFTEST.md`)
   is not published (GAPS.md). Not run by the packager for this release.
 - `bash rerun/linux/test_lib.sh`: the download check in `rerun/linux/base/install/lib.sh`, on the host with dummy
   files (no Docker, no network).
 
 ## Adding a tool
+
+To ask for a tool instead, open a "Request a tool" issue at
+https://github.com/abe238/secrets-index/issues/new?template=request-a-tool.yml. To add it yourself, follow the
+steps below and open a pull request.
 
 1. Add its install to `rerun/linux/base/install/` (pinned version) and its URL and sha256 to the `artifacts` list
    of `rerun/linux/base/tools.lock.json` (`install/lib.sh` refuses any download whose URL is not listed there or

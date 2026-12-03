@@ -4,11 +4,11 @@
 Usage: python3 rerun/check_staged.py RUNROOT SESSION_JSON
   e.g. python3 rerun/check_staged.py /private/tmp/si-run data/v03/m5/session-20261202T015834-seed20-m5-v03-main/session.json
 Prints MATCH, DIFFER or MISSING for every recorded artifact under tools/. Exit 1 if any rival artifact differs or is
-missing (author artifacts, secrets-fast*, secrets-bash and age140, are reported but do not fail: GAPS.md 1 and 5).
+missing (author artifacts, fastsecrets*, secrets-bash and age140, are reported but do not fail: GAPS.md 1 and 5).
 """
 import hashlib, json, os, sys
 
-AUTHOR_OR_MANUAL = ("secrets-fast/", "secrets-fast-nd/", "secrets-bash/", "age140/")
+AUTHOR_OR_MANUAL = ("fastsecrets/", "fastsecrets-nd/", "secrets-bash/", "age140/")
 
 
 def sha(p):

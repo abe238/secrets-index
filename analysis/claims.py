@@ -7,7 +7,7 @@ Run: python3 -I -B claims.py MACHINE SESSION_PARENT_DIR [OUT_JSON]
   MACHINE is m5, air or vps (the label inside the session dir names). SESSION_PARENT_DIR holds the session-* dirs
   with plain attempts.jsonl files (verify.py decompresses the shipped .gz into a temp dir and passes it).
   Default OUT_JSON: claims_<MACHINE>.json next to this file.
-secretsindex packaging change: only ROOT, the session dir and the output path became parameters (the original
+secrets-index packaging change: only ROOT, the session dir and the output path became parameters (the original
 hardcoded one machine's absolute path). verify.py proves the outputs still match the published claims_*.json.
 """
 import glob, json, math, os, random, statistics, sys
@@ -20,8 +20,8 @@ import stats  # noqa: E402
 OUT = os.path.dirname(os.path.abspath(__file__))
 
 # recipient type per (tool, config) for chip rows (from session.json notes and FAIRNESS.md M2)
-RTYPE = {("secrets-fast", "se-tag"): "piv-p256", ("secrets-fast", "se-p256tag"): "p256tag",
-         ("secrets-fast", "se-tagv2"): "p256tagv2", ("fnox", "se-tag"): "p256tag", ("fnox", "se-tagv2"): "p256tagv2",
+RTYPE = {("fastsecrets", "se-tag"): "piv-p256", ("fastsecrets", "se-p256tag"): "p256tag",
+         ("fastsecrets", "se-tagv2"): "p256tagv2", ("fnox", "se-tag"): "p256tag", ("fnox", "se-tagv2"): "p256tagv2",
          ("fnox", "se-tag-daemon"): "p256tag", ("sops", "se-tag"): "p256tag", ("sops", "se-tagv2"): "p256tagv2",
          ("age", "se-tag"): "piv-p256", ("age", "se-p256tag"): "p256tag", ("age", "se-tagv2"): "p256tagv2",
          ("rage", "se-p256tag"): "p256tag", ("rage", "se-tagv2"): "p256tagv2"}
@@ -36,11 +36,11 @@ def bucket(c):
     if c["op"] == "floor":
         return "floor"
     if c["author"]:
-        if t == "secrets-fast" and cfg in ("soft", "soft-nodefault", "soft-shcomp"):
+        if t == "fastsecrets" and cfg in ("soft", "soft-nodefault", "soft-shcomp"):
             return "ours-soft"
-        if t == "secrets-fast" and cfg.startswith("se-"):
+        if t == "fastsecrets" and cfg.startswith("se-"):
             return "ours-chip"
-        return "author-other"  # secrets-bash.*, secrets-fast.pwkey
+        return "author-other"  # secrets-bash.*, fastsecrets.pwkey
     if k == "plaintext file":
         return "rival-soft"
     if k.startswith("Secure Enclave"):
@@ -173,8 +173,8 @@ def main():
                 for rv in rivals:
                     jobs.append((sec, ours, rv))
     # anchors from FAIRNESS.md
-    if "secrets-fast.se-tag.get1" in R:  # chip rows exist on macOS only
-        jobs.append(("anchor", "secrets-fast.se-tag.get1", "secrets-fast.se-p256tag.get1"))
+    if "fastsecrets.se-tag.get1" in R:  # chip rows exist on macOS only
+        jobs.append(("anchor", "fastsecrets.se-tag.get1", "fastsecrets.se-p256tag.get1"))
 
     results = []
     for sec, a, b in jobs:

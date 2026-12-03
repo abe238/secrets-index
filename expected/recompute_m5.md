@@ -17,15 +17,15 @@ None.
 
 ## Consistency checks
 
-- harness_sha256 distinct values: 1 {'{"coord.py": "2c71a0d1eea92bf9519b9fce280af8d9afbf34f1df83381a1d3c118f318c51ae"}': 15}
+- harness_sha256 distinct values: 1 {'{"coord.py": "5added7b06eb3eb3766d9916eaabae171bded03ea4c92902a4b62df847fe53c5"}': 15}
 - spawn_env_added distinct values: 1 {'{"__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x0"}': 15}
 - bin_sha256 distinct values: 1
-- cases_sha256 distinct values: 1 {'cc6f99b1a1234b0ff8c582ae11b26a4363ff157904dccc2c2e8b2e300fb76854': 15}
+- cases_sha256 distinct values: 1 {'54097ef109c27bd71b19050d73e746df50d89c5c8132bbb79503f865bc1996f6': 15}
 - machine block distinct values: 1
 - kinds: {'main': 5, 'par20': 5, 'cold': 5}
 - sessions with discard true: []
 - artifact_sha256 differing across sessions for the same row: none
-- rows not `complete` in every eligible session: [('secrets-fast.pwkey.get1', ['failed validation (0 of 5 pilot attempts met the contract)'])]
+- rows not `complete` in every eligible session: [('fastsecrets.pwkey.get1', ['failed validation (0 of 5 pilot attempts met the contract)'])]
 - rows measured in different passes (fast vs slow) across sessions: [('pass.gpg.get5', ['fast', 'slow'])]
 - timeouts in timed phases (st != exit): none, 0 across all rows
 - timed failures (ok false), any cause: none, 0 across all rows
@@ -37,9 +37,9 @@ Columns: sessions kept, median of session medians, min..max session median, pool
 
 | row | sess | med | min..max | p90 | p99 | fail | timeouts | rank |
 |---|---|---|---|---|---|---|---|---|
-| secrets-fast.soft.cold | 5 | 3.69 | 3.16..4.22 | 4.76 | 6.37 | 0/1500 | 0 | yes |
+| fastsecrets.soft.cold | 5 | 3.69 | 3.16..4.22 | 4.76 | 6.37 | 0/1500 | 0 | yes |
 | fnox.soft.cold | 5 | 7.22 | 6.28..8.58 | 9.69 | 12.00 | 0/1500 | 0 | yes |
-| secrets-fast.se-tag.cold | 5 | 9.49 | 8.91..10.14 | 10.82 | 13.29 | 0/1500 | 0 | yes |
+| fastsecrets.se-tag.cold | 5 | 9.49 | 8.91..10.14 | 10.82 | 13.29 | 0/1500 | 0 | yes |
 | fnox.se-tag.cold | 5 | 18.99 | 17.18..21.04 | 23.03 | 27.00 | 0/1500 | 0 | yes |
 | fnox.soft-daemon.cold | 5 | 63.17 | 61.68..64.81 | 66.61 | 69.66 | 0/1500 | 0 | yes |
 | fnox.se-tag-daemon.cold | 5 | 75.25 | 73.16..78.01 | 79.94 | 85.05 | 0/1500 | 0 | yes |
@@ -72,11 +72,11 @@ Columns: sessions kept, median of session medians, min..max session median, pool
 | floor.child.floor | 5 | 1.53 | 1.47..1.60 | 1.85 | 2.48 | 0/1500 | 0 | no: floor |
 | floor.bash.floor | 5 | 2.38 | 2.31..2.46 | 2.79 | 3.40 | 0/1500 | 0 | no: floor |
 | floor.sh.floor | 5 | 3.54 | 3.35..3.59 | 4.17 | 5.37 | 0/1500 | 0 | no: floor |
-| secrets-fast.soft-nodefault.get1 | 5 | 2.13 | 2.03..2.17 | 2.61 | 3.62 | 0/1500 | 0 | yes |
-| secrets-fast.soft.get1 | 5 | 3.24 | 3.08..3.30 | 3.88 | 5.00 | 0/1500 | 0 | yes |
-| secrets-fast.soft.get1.scope5 | 5 | 3.27 | 3.18..3.38 | 4.01 | 5.31 | 0/1500 | 0 | yes |
-| secrets-fast.soft.get1.s500 | 5 | 3.34 | 3.19..3.43 | 4.06 | 5.33 | 0/1500 | 0 | yes |
-| secrets-fast.soft.get1.s5000 | 5 | 4.56 | 4.40..4.72 | 5.85 | 7.53 | 0/1500 | 0 | yes |
+| fastsecrets.soft-nodefault.get1 | 5 | 2.13 | 2.03..2.17 | 2.61 | 3.62 | 0/1500 | 0 | yes |
+| fastsecrets.soft.get1 | 5 | 3.24 | 3.08..3.30 | 3.88 | 5.00 | 0/1500 | 0 | yes |
+| fastsecrets.soft.get1.scope5 | 5 | 3.27 | 3.18..3.38 | 4.01 | 5.31 | 0/1500 | 0 | yes |
+| fastsecrets.soft.get1.s500 | 5 | 3.34 | 3.19..3.43 | 4.06 | 5.33 | 0/1500 | 0 | yes |
+| fastsecrets.soft.get1.s5000 | 5 | 4.56 | 4.40..4.72 | 5.85 | 7.53 | 0/1500 | 0 | yes |
 | secretspec.dotenv-plaintext.get1 | 5 | 5.14 | 4.92..5.30 | 6.25 | 8.07 | 0/1500 | 0 | yes |
 | security.keychain-file.get1 | 5 | 6.64 | 6.45..6.83 | 7.87 | 10.15 | 0/1500 | 0 | yes |
 | fnox.soft.get1 | 5 | 6.74 | 6.41..6.77 | 8.14 | 10.37 | 0/1500 | 0 | yes |
@@ -86,9 +86,9 @@ Columns: sessions kept, median of session medians, min..max session median, pool
 | fnox.soft.get1.s500 | 5 | 8.07 | 7.81..8.29 | 10.10 | 13.18 | 0/1500 | 0 | yes |
 | gopass.age-agent.get1 | 5 | 8.32 | 8.06..8.47 | 10.37 | 13.08 | 0/1500 | 0 | yes |
 | age.soft-sed.get1 | 5 | 8.49 | 8.11..8.61 | 10.08 | 12.19 | 0/1500 | 0 | no: composition |
-| secrets-fast.se-tagv2.get1 | 5 | 8.99 | 8.89..9.18 | 9.90 | 11.28 | 0/1500 | 0 | yes |
-| secrets-fast.se-tag.get1 | 5 | 9.02 | 8.86..9.06 | 9.88 | 11.51 | 0/1500 | 0 | yes |
-| secrets-fast.se-p256tag.get1 | 5 | 9.05 | 8.85..9.08 | 9.86 | 11.31 | 0/1500 | 0 | yes |
+| fastsecrets.se-tagv2.get1 | 5 | 8.99 | 8.89..9.18 | 9.90 | 11.28 | 0/1500 | 0 | yes |
+| fastsecrets.se-tag.get1 | 5 | 9.02 | 8.86..9.06 | 9.88 | 11.51 | 0/1500 | 0 | yes |
+| fastsecrets.se-p256tag.get1 | 5 | 9.05 | 8.85..9.08 | 9.86 | 11.31 | 0/1500 | 0 | yes |
 | sops.soft.get1 | 5 | 12.82 | 12.32..12.96 | 16.00 | 21.08 | 0/1500 | 0 | yes |
 | psst.password.get1 | 5 | 17.16 | 16.90..18.02 | 22.25 | 30.09 | 0/1500 | 0 | yes |
 | fnox.se-tagv2.get1 | 5 | 17.88 | 17.34..18.08 | 20.67 | 24.39 | 0/1500 | 0 | yes |
@@ -109,41 +109,41 @@ Columns: sessions kept, median of session medians, min..max session median, pool
 | gopass.age-noagent.get1 | 5 | 333.70 | 320.47..505.88 | 503.30 | 603.40 | 0/300 | 0 | yes |
 | dotenvx.file.get1 | 5 | 455.92 | 433.47..704.45 | 706.37 | 840.75 | 0/300 | 0 | yes |
 | dotenvx.npm-node.get1 | 5 | 531.84 | 507.72..842.57 | 842.49 | 960.71 | 0/300 | 0 | yes |
-| secrets-fast.pwkey.get1 | 0 | - | - | - | - | 0/0 | 0 | no: 0 sessions (< 5); failures > 1%; composition; not complete in every session |
-| secrets-fast.soft-nodefault.get1big | 5 | 2.12 | 2.05..2.20 | 2.61 | 3.45 | 0/1500 | 0 | yes |
-| secrets-fast.soft.get1big | 5 | 3.22 | 3.12..3.34 | 3.89 | 5.29 | 0/1500 | 0 | yes |
+| fastsecrets.pwkey.get1 | 0 | - | - | - | - | 0/0 | 0 | no: 0 sessions (< 5); failures > 1%; composition; not complete in every session |
+| fastsecrets.soft-nodefault.get1big | 5 | 2.12 | 2.05..2.20 | 2.61 | 3.45 | 0/1500 | 0 | yes |
+| fastsecrets.soft.get1big | 5 | 3.22 | 3.12..3.34 | 3.89 | 5.29 | 0/1500 | 0 | yes |
 | fnox.soft.get1big | 5 | 6.66 | 6.38..6.74 | 8.29 | 10.59 | 0/1500 | 0 | yes |
 | fnox.soft-daemon.get1big | 5 | 7.99 | 7.70..8.11 | 9.69 | 12.17 | 0/1500 | 0 | yes |
 | fnox.se-tag-daemon.get1big | 5 | 8.07 | 7.75..8.12 | 9.74 | 12.42 | 0/1500 | 0 | yes |
 | gopass.age-agent.get1big | 5 | 8.37 | 8.14..8.59 | 10.50 | 13.17 | 0/1500 | 0 | yes |
-| secrets-fast.se-tagv2.get1big | 5 | 8.97 | 8.93..9.18 | 9.90 | 11.38 | 0/1500 | 0 | yes |
-| secrets-fast.se-p256tag.get1big | 5 | 9.01 | 8.87..9.16 | 9.88 | 11.43 | 0/1500 | 0 | yes |
-| secrets-fast.se-tag.get1big | 5 | 9.05 | 8.84..9.17 | 9.90 | 11.48 | 0/1500 | 0 | yes |
+| fastsecrets.se-tagv2.get1big | 5 | 8.97 | 8.93..9.18 | 9.90 | 11.38 | 0/1500 | 0 | yes |
+| fastsecrets.se-p256tag.get1big | 5 | 9.01 | 8.87..9.16 | 9.88 | 11.43 | 0/1500 | 0 | yes |
+| fastsecrets.se-tag.get1big | 5 | 9.05 | 8.84..9.17 | 9.90 | 11.48 | 0/1500 | 0 | yes |
 | sops.soft.get1big | 5 | 12.86 | 12.40..13.01 | 16.32 | 20.43 | 0/1500 | 0 | yes |
 | fnox.se-tagv2.get1big | 5 | 17.73 | 17.42..18.11 | 20.41 | 24.20 | 0/1500 | 0 | yes |
 | fnox.se-tag.get1big | 5 | 17.86 | 17.45..18.05 | 20.40 | 24.27 | 0/1500 | 0 | yes |
 | sops.se-tagv2.get1big | 5 | 25.67 | 24.93..26.11 | 30.30 | 37.01 | 0/1500 | 0 | yes |
 | sops.se-tag.get1big | 5 | 25.77 | 24.82..26.04 | 30.10 | 36.25 | 0/1500 | 0 | yes |
 | secrets-bash.soft.get1big | 5 | 32.27 | 31.31..32.76 | 36.63 | 43.17 | 0/1500 | 0 | yes |
-| secrets-fast.soft-nodefault.get5 | 5 | 2.13 | 2.05..2.17 | 2.63 | 3.72 | 0/1500 | 0 | yes |
-| secrets-fast.soft.get5 | 5 | 3.21 | 3.11..3.36 | 3.96 | 5.20 | 0/1500 | 0 | yes |
+| fastsecrets.soft-nodefault.get5 | 5 | 2.13 | 2.05..2.17 | 2.63 | 3.72 | 0/1500 | 0 | yes |
+| fastsecrets.soft.get5 | 5 | 3.21 | 3.11..3.36 | 3.96 | 5.20 | 0/1500 | 0 | yes |
 | fnox.soft.get5 | 5 | 6.92 | 6.67..7.11 | 8.73 | 11.08 | 0/1500 | 0 | yes |
 | fnox.se-tag-daemon.get5 | 5 | 8.00 | 7.68..8.16 | 9.75 | 12.20 | 0/1500 | 0 | yes |
 | fnox.soft-daemon.get5 | 5 | 8.05 | 7.80..8.19 | 9.80 | 12.44 | 0/1500 | 0 | yes |
-| secrets-fast.se-tagv2.get5 | 5 | 9.01 | 8.86..9.21 | 9.88 | 11.42 | 0/1500 | 0 | yes |
-| secrets-fast.se-p256tag.get5 | 5 | 9.06 | 8.89..9.16 | 9.89 | 11.30 | 0/1500 | 0 | yes |
-| secrets-fast.se-tag.get5 | 5 | 9.07 | 8.84..9.13 | 9.87 | 11.76 | 0/1500 | 0 | yes |
+| fastsecrets.se-tagv2.get5 | 5 | 9.01 | 8.86..9.21 | 9.88 | 11.42 | 0/1500 | 0 | yes |
+| fastsecrets.se-p256tag.get5 | 5 | 9.06 | 8.89..9.16 | 9.89 | 11.30 | 0/1500 | 0 | yes |
+| fastsecrets.se-tag.get5 | 5 | 9.07 | 8.84..9.13 | 9.87 | 11.76 | 0/1500 | 0 | yes |
 | gopass.age-agent.get5 | 5 | 48.48 | 46.96..50.09 | 60.84 | 76.41 | 0/1500 | 0 | no: composition |
 | fnox.se-tag.get5 | 5 | 61.26 | 60.27..61.92 | 66.39 | 74.59 | 0/1500 | 0 | yes |
 | fnox.se-tagv2.get5 | 5 | 61.36 | 59.96..61.72 | 67.17 | 74.90 | 0/1500 | 0 | yes |
 | passage.soft.get5 | 5 | 152.07 | 147.90..153.56 | 178.06 | 221.26 | 0/1500 | 0 | no: composition |
 | secrets-bash.soft.get5 | 5 | 164.64 | 159.23..168.29 | 185.16 | 213.88 | 0/1500 | 0 | no: composition |
 | pass.gpg.get5 | 5 | 207.57 | 206.02..219.04 | 254.65 | 376.35 | 0/1260 | 0 | no: composition |
-| secrets-fast.soft-nodefault.miss | 5 | 1.97 | 1.86..2.00 | 2.40 | 3.17 | 0/1500 | 0 | yes |
-| secrets-fast.soft.miss | 5 | 3.02 | 2.92..3.13 | 3.73 | 4.83 | 0/1500 | 0 | yes |
-| secrets-fast.se-tagv2.miss | 5 | 3.04 | 2.95..3.22 | 3.76 | 4.76 | 0/1500 | 0 | yes |
-| secrets-fast.se-tag.miss | 5 | 3.06 | 2.91..3.16 | 3.73 | 4.99 | 0/1500 | 0 | yes |
-| secrets-fast.se-p256tag.miss | 5 | 3.07 | 2.94..3.18 | 3.79 | 4.76 | 0/1500 | 0 | yes |
+| fastsecrets.soft-nodefault.miss | 5 | 1.97 | 1.86..2.00 | 2.40 | 3.17 | 0/1500 | 0 | yes |
+| fastsecrets.soft.miss | 5 | 3.02 | 2.92..3.13 | 3.73 | 4.83 | 0/1500 | 0 | yes |
+| fastsecrets.se-tagv2.miss | 5 | 3.04 | 2.95..3.22 | 3.76 | 4.76 | 0/1500 | 0 | yes |
+| fastsecrets.se-tag.miss | 5 | 3.06 | 2.91..3.16 | 3.73 | 4.99 | 0/1500 | 0 | yes |
+| fastsecrets.se-p256tag.miss | 5 | 3.07 | 2.94..3.18 | 3.79 | 4.76 | 0/1500 | 0 | yes |
 | fnox.se-tag-daemon.miss | 5 | 6.47 | 6.24..6.63 | 8.05 | 10.02 | 0/1500 | 0 | yes |
 | fnox.soft.miss | 5 | 6.48 | 6.25..6.67 | 8.11 | 10.31 | 0/1500 | 0 | yes |
 | fnox.se-tagv2.miss | 5 | 6.50 | 6.19..6.62 | 7.98 | 10.21 | 0/1500 | 0 | yes |
@@ -158,28 +158,28 @@ Columns: sessions kept, median of session medians, min..max session median, pool
 | sops.se-tagv2.miss | 5 | 25.69 | 24.95..25.97 | 30.31 | 37.11 | 0/1500 | 0 | yes |
 | vault.kv1-read.miss | 5 | 43.85 | 41.79..44.65 | 54.26 | 68.55 | 0/1500 | 0 | yes |
 | openbao.kv1-read.miss | 5 | 67.77 | 66.70..70.06 | 89.06 | 117.85 | 0/1500 | 0 | yes |
-| secrets-fast.soft-nodefault.par20 | 5 | 6.06 | 5.76..7.75 | 13.53 | 22.57 | 0/1500 | 0 | yes |
-| secrets-fast.soft.par20 | 5 | 8.31 | 7.67..10.12 | 20.49 | 29.89 | 0/1500 | 0 | yes |
+| fastsecrets.soft-nodefault.par20 | 5 | 6.06 | 5.76..7.75 | 13.53 | 22.57 | 0/1500 | 0 | yes |
+| fastsecrets.soft.par20 | 5 | 8.31 | 7.67..10.12 | 20.49 | 29.89 | 0/1500 | 0 | yes |
 | fnox.soft.par20 | 5 | 16.04 | 14.56..16.70 | 43.18 | 62.04 | 0/1500 | 0 | yes |
 | fnox.se-tag-daemon.par20 | 5 | 19.83 | 18.48..21.33 | 47.85 | 68.24 | 0/1500 | 0 | yes |
 | fnox.soft-daemon.par20 | 5 | 20.21 | 18.30..21.25 | 48.81 | 69.76 | 0/1500 | 0 | yes |
 | security.keychain-file.par20 | 5 | 24.97 | 21.70..28.99 | 42.20 | 58.82 | 0/1500 | 0 | yes |
-| secrets-fast.se-tag.par20 | 5 | 93.11 | 92.43..94.12 | 97.60 | 105.55 | 0/1500 | 0 | yes |
-| secrets-fast.se-p256tag.par20 | 5 | 93.25 | 92.71..94.28 | 97.71 | 106.04 | 0/1500 | 0 | yes |
-| secrets-fast.se-tagv2.par20 | 5 | 93.32 | 92.82..94.46 | 97.72 | 104.33 | 0/1500 | 0 | yes |
+| fastsecrets.se-tag.par20 | 5 | 93.11 | 92.43..94.12 | 97.60 | 105.55 | 0/1500 | 0 | yes |
+| fastsecrets.se-p256tag.par20 | 5 | 93.25 | 92.71..94.28 | 97.71 | 106.04 | 0/1500 | 0 | yes |
+| fastsecrets.se-tagv2.par20 | 5 | 93.32 | 92.82..94.46 | 97.72 | 104.33 | 0/1500 | 0 | yes |
 | fnox.se-tagv2.par20 | 5 | 118.68 | 116.25..121.75 | 159.20 | 186.50 | 0/1500 | 0 | yes |
 | fnox.se-tag.par20 | 5 | 119.56 | 116.97..122.11 | 161.44 | 188.88 | 0/1500 | 0 | yes |
-| secrets-fast.soft-nodefault.run1 | 5 | 3.58 | 3.39..3.64 | 4.39 | 5.80 | 0/1500 | 0 | yes |
-| secrets-fast.soft.run1 | 5 | 4.70 | 4.50..4.79 | 5.79 | 7.34 | 0/1500 | 0 | yes |
+| fastsecrets.soft-nodefault.run1 | 5 | 3.58 | 3.39..3.64 | 4.39 | 5.80 | 0/1500 | 0 | yes |
+| fastsecrets.soft.run1 | 5 | 4.70 | 4.50..4.79 | 5.79 | 7.34 | 0/1500 | 0 | yes |
 | fnox.soft.run1 | 5 | 8.28 | 7.99..8.53 | 10.27 | 13.21 | 0/1500 | 0 | yes |
 | fnox.soft-daemon.run1 | 5 | 9.55 | 9.31..9.85 | 11.64 | 14.69 | 0/1500 | 0 | yes |
 | fnox.se-tag-daemon.run1 | 5 | 9.57 | 9.30..9.80 | 11.60 | 14.77 | 0/1500 | 0 | yes |
-| secrets-fast.soft-shcomp.run1 | 5 | 9.70 | 9.37..9.93 | 11.66 | 14.57 | 0/1500 | 0 | no: composition |
-| secrets-fast.se-tag.run1 | 5 | 10.52 | 10.37..10.66 | 11.81 | 13.93 | 0/1500 | 0 | yes |
-| secrets-fast.se-p256tag.run1 | 5 | 10.53 | 10.38..10.70 | 11.74 | 14.02 | 0/1500 | 0 | yes |
-| secrets-fast.se-tagv2.run1 | 5 | 10.55 | 10.33..10.78 | 11.77 | 13.71 | 0/1500 | 0 | yes |
+| fastsecrets.soft-shcomp.run1 | 5 | 9.70 | 9.37..9.93 | 11.66 | 14.57 | 0/1500 | 0 | no: composition |
+| fastsecrets.se-tag.run1 | 5 | 10.52 | 10.37..10.66 | 11.81 | 13.93 | 0/1500 | 0 | yes |
+| fastsecrets.se-p256tag.run1 | 5 | 10.53 | 10.38..10.70 | 11.74 | 14.02 | 0/1500 | 0 | yes |
+| fastsecrets.se-tagv2.run1 | 5 | 10.55 | 10.33..10.78 | 11.77 | 13.71 | 0/1500 | 0 | yes |
 | gopass.age-agent.run1 | 5 | 10.74 | 10.30..10.94 | 13.21 | 17.16 | 0/1500 | 0 | yes |
-| secrets-fast.se-tag-shcomp.run1 | 5 | 15.75 | 15.18..15.81 | 17.60 | 21.32 | 0/1500 | 0 | no: composition |
+| fastsecrets.se-tag-shcomp.run1 | 5 | 15.75 | 15.18..15.81 | 17.60 | 21.32 | 0/1500 | 0 | no: composition |
 | sops.soft.run1 | 5 | 17.81 | 16.99..18.12 | 21.78 | 27.64 | 0/1500 | 0 | yes |
 | fnox.se-tag.run1 | 5 | 19.36 | 19.05..19.78 | 22.31 | 26.04 | 0/1500 | 0 | yes |
 | psst.password.run1 | 5 | 19.54 | 19.28..20.42 | 25.18 | 32.38 | 0/1500 | 0 | yes |
@@ -190,31 +190,31 @@ Columns: sessions kept, median of session medians, min..max session median, pool
 | sops.se-tagv2.run1 | 5 | 30.17 | 29.27..30.59 | 35.18 | 42.59 | 0/1500 | 0 | yes |
 | secrets-bash.soft.run1 | 5 | 45.44 | 44.10..46.31 | 50.90 | 59.36 | 0/1500 | 0 | yes |
 | dotenvx.file.run1 | 5 | 131.42 | 129.59..136.68 | 178.49 | 227.43 | 0/1500 | 0 | yes |
-| secrets-fast.soft-nodefault.run1-masked | 5 | 4.58 | 4.40..4.66 | 5.49 | 6.97 | 0/1500 | 0 | yes |
-| secrets-fast.soft.run1-masked | 5 | 5.82 | 5.54..5.84 | 6.93 | 8.91 | 0/1500 | 0 | yes |
+| fastsecrets.soft-nodefault.run1-masked | 5 | 4.58 | 4.40..4.66 | 5.49 | 6.97 | 0/1500 | 0 | yes |
+| fastsecrets.soft.run1-masked | 5 | 5.82 | 5.54..5.84 | 6.93 | 8.91 | 0/1500 | 0 | yes |
 | fnox.soft.run1-masked | 5 | 8.43 | 8.06..8.59 | 10.42 | 13.10 | 0/1500 | 0 | yes |
 | fnox.soft-daemon.run1-masked | 5 | 9.65 | 9.32..9.88 | 11.74 | 14.77 | 0/1500 | 0 | yes |
 | fnox.se-tag-daemon.run1-masked | 5 | 9.70 | 9.23..9.90 | 11.65 | 14.37 | 0/1500 | 0 | yes |
-| secrets-fast.se-tag.run1-masked | 5 | 11.76 | 11.50..11.92 | 12.98 | 15.48 | 0/1500 | 0 | yes |
-| secrets-fast.se-p256tag.run1-masked | 5 | 11.77 | 11.45..11.91 | 13.06 | 15.36 | 0/1500 | 0 | yes |
-| secrets-fast.se-tagv2.run1-masked | 5 | 11.87 | 11.40..11.92 | 13.18 | 15.30 | 0/1500 | 0 | yes |
+| fastsecrets.se-tag.run1-masked | 5 | 11.76 | 11.50..11.92 | 12.98 | 15.48 | 0/1500 | 0 | yes |
+| fastsecrets.se-p256tag.run1-masked | 5 | 11.77 | 11.45..11.91 | 13.06 | 15.36 | 0/1500 | 0 | yes |
+| fastsecrets.se-tagv2.run1-masked | 5 | 11.87 | 11.40..11.92 | 13.18 | 15.30 | 0/1500 | 0 | yes |
 | fnox.se-tagv2.run1-masked | 5 | 19.59 | 19.20..19.88 | 22.53 | 26.99 | 0/1500 | 0 | yes |
 | fnox.se-tag.run1-masked | 5 | 19.66 | 19.05..19.87 | 22.53 | 26.39 | 0/1500 | 0 | yes |
 | psst.password.run1-masked | 5 | 20.30 | 19.60..21.09 | 26.03 | 33.55 | 0/1500 | 0 | yes |
 | varlock.file.run1-masked | 5 | 25.96 | 24.66..26.81 | 32.92 | 41.85 | 0/1500 | 0 | yes |
 | secrets-bash.soft.run1-masked | 5 | 50.33 | 48.97..51.58 | 57.24 | 66.78 | 0/1500 | 0 | yes |
 | dotenvx.file.run1-masked | 5 | 132.44 | 129.79..137.20 | 176.64 | 230.38 | 0/1500 | 0 | yes |
-| secrets-fast.soft-nodefault.run5 | 5 | 3.59 | 3.38..3.75 | 4.42 | 5.68 | 0/1500 | 0 | yes |
-| secrets-fast.soft.run5 | 5 | 4.75 | 4.48..4.81 | 5.86 | 7.50 | 0/1500 | 0 | yes |
+| fastsecrets.soft-nodefault.run5 | 5 | 3.59 | 3.38..3.75 | 4.42 | 5.68 | 0/1500 | 0 | yes |
+| fastsecrets.soft.run5 | 5 | 4.75 | 4.48..4.81 | 5.86 | 7.50 | 0/1500 | 0 | yes |
 | fnox.soft.run5 | 5 | 8.63 | 8.30..8.77 | 10.62 | 13.30 | 0/1500 | 0 | yes |
 | fnox.se-tag-daemon.run5 | 5 | 9.64 | 9.38..9.73 | 11.57 | 14.89 | 0/1500 | 0 | yes |
 | fnox.soft-daemon.run5 | 5 | 9.72 | 9.28..9.88 | 11.72 | 14.37 | 0/1500 | 0 | yes |
-| secrets-fast.se-tagv2.run5 | 5 | 10.53 | 10.38..10.78 | 11.77 | 14.34 | 0/1500 | 0 | yes |
-| secrets-fast.se-tag.run5 | 5 | 10.61 | 10.31..10.91 | 11.84 | 13.85 | 0/1500 | 0 | yes |
-| secrets-fast.se-p256tag.run5 | 5 | 10.61 | 10.37..10.70 | 11.91 | 14.17 | 0/1500 | 0 | yes |
+| fastsecrets.se-tagv2.run5 | 5 | 10.53 | 10.38..10.78 | 11.77 | 14.34 | 0/1500 | 0 | yes |
+| fastsecrets.se-tag.run5 | 5 | 10.61 | 10.31..10.91 | 11.84 | 13.85 | 0/1500 | 0 | yes |
+| fastsecrets.se-p256tag.run5 | 5 | 10.61 | 10.37..10.70 | 11.91 | 14.17 | 0/1500 | 0 | yes |
 | fnox.se-tagv2.run5 | 5 | 62.85 | 61.73..63.72 | 68.31 | 78.42 | 0/1500 | 0 | yes |
 | fnox.se-tag.run5 | 5 | 62.86 | 61.58..63.54 | 68.52 | 78.45 | 0/1500 | 0 | yes |
 | secrets-bash.soft.run5 | 5 | 174.53 | 169.20..177.62 | 195.98 | 226.05 | 0/1500 | 0 | yes |
-| secrets-fast.soft.wrongkey | 5 | 3.04 | 2.93..3.14 | 3.71 | 4.70 | 0/1500 | 0 | yes |
-| secrets-fast.se-tag.wrongkey | 5 | 3.07 | 2.94..3.15 | 3.72 | 4.97 | 0/1500 | 0 | yes |
+| fastsecrets.soft.wrongkey | 5 | 3.04 | 2.93..3.14 | 3.71 | 4.70 | 0/1500 | 0 | yes |
+| fastsecrets.se-tag.wrongkey | 5 | 3.07 | 2.94..3.15 | 3.72 | 4.97 | 0/1500 | 0 | yes |
 | age.soft.wrongkey | 5 | 3.69 | 3.56..3.83 | 4.49 | 5.82 | 0/1500 | 0 | yes |

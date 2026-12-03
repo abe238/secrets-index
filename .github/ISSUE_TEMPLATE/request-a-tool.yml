@@ -1,0 +1,55 @@
+name: Request a tool
+description: Ask for a local secrets tool to be added to the benchmark.
+title: "Request a tool: "
+labels: ["tool-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us which tool to measure and how it is meant to be used. A tool is run in its documented default
+        mode first; any other mode becomes an extra row labeled with its setting (PROTOCOL.md "Eligibility").
+        To add it yourself instead, follow "Adding a tool" in RERUN.md and open a pull request.
+  - type: input
+    id: tool-name
+    attributes:
+      label: Tool name
+      placeholder: e.g. sops
+    validations:
+      required: true
+  - type: input
+    id: homepage
+    attributes:
+      label: Homepage or repository URL
+      placeholder: https://github.com/owner/tool
+    validations:
+      required: true
+  - type: textarea
+    id: install
+    attributes:
+      label: Install command
+      description: The exact command for a pinned version, on macOS and Linux if they differ.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: default-mode
+    attributes:
+      label: Documented headless or default mode
+      description: How the tool is meant to run with no screen and no prompt, with a link to the docs that say so.
+    validations:
+      required: true
+  - type: textarea
+    id: read-one-secret
+    attributes:
+      label: How it reads one secret
+      description: The exact command that prints one secret's value (and, if it has one, the command that starts a child process with secrets in its environment).
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: special
+    attributes:
+      label: Anything special
+      description: Daemons, caches, key storage, setup steps, platform limits, or anything else we should know.
+    validations:
+      required: false

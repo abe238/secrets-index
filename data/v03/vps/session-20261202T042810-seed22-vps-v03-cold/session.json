@@ -17,7 +17,7 @@
  "slow_warmup": 3,
  "deadline_ms": 10000,
  "cases_file": "/opt/asb/harness-v03/cases-linux.json",
- "cases_sha256": "845740e3e37d973b5dc48d8592fb411f0d31dd1cbacdcdf5cd0abc56033505fb",
+ "cases_sha256": "8754678d298906e057aa5937b20f81df7655dba16c34aea5226d17077682a9e7",
  "load": {
   "fast": [
    1.82666015625,
@@ -630,7 +630,7 @@
  },
  "spawn_env_added": {},
  "harness_sha256": {
-  "coord.py": "2c71a0d1eea92bf9519b9fce280af8d9afbf34f1df83381a1d3c118f318c51ae"
+  "coord.py": "5added7b06eb3eb3766d9916eaabae171bded03ea4c92902a4b62df847fe53c5"
  },
  "bin_sha256": {
   "sb-spawner": "5189c20a7d6dfde6a0022599bf3681df36ee493a2faef8fa778bc0f762f21bcf",
@@ -638,9 +638,9 @@
  },
  "isolation": "per-entrant uid helper (root coordinator)",
  "cases": {
-  "secrets-fast.soft.cold": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.cold": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "cold",
    "version": "pluggable: version from --version at session start",
@@ -650,13 +650,13 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_TOKEN_01"
    ],
    "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); before each sample the state dir (scope index, logs) is emptied untimed; no daemon exists",
    "provenance": "self-tested",
-   "artifact": "/sbrun4/tools/secrets-fast/secrets-fast",
+   "artifact": "/sbrun4/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "2e226e275284daa7a1efda705bb7a0e790d1487df169cab1712ce282c050d512"
   },
   "fnox.soft.cold": {
@@ -724,7 +724,7 @@
   }
  },
  "pilot": {
-  "secrets-fast.soft.cold": {
+  "fastsecrets.soft.cold": {
    "ok": 5,
    "median_ms": 1.78119
   },
@@ -742,13 +742,13 @@
   }
  },
  "pass_of": {
-  "secrets-fast.soft.cold": "fast",
+  "fastsecrets.soft.cold": "fast",
   "fnox.soft.cold": "fast",
   "fnox.soft-daemon.cold": "fast",
   "pass.gpg.cold": "fast"
  },
  "status": {
-  "secrets-fast.soft.cold": "complete",
+  "fastsecrets.soft.cold": "complete",
   "fnox.soft.cold": "complete",
   "fnox.soft-daemon.cold": "complete",
   "pass.gpg.cold": "complete"

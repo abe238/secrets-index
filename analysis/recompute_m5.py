@@ -11,7 +11,7 @@ Method derived from PROTOCOL.md "Statistics" and "v0.3":
   rows from main/cold-kind sessions only.
 Percentile: PROTOCOL.md names no interpolation rule, so three are computed (nearest-rank is the primary,
 chosen after linear = numpy type 7 mismatched; floor-index) and all are compared with stats.py.
-Run: python3 -I recompute_m5.py RESULTS_DIR STATS_TXT OUT_MD   (secretsindex: paths became arguments, like recompute_air.py)
+Run: python3 -I recompute_m5.py RESULTS_DIR STATS_TXT OUT_MD   (secrets-index: paths became arguments, like recompute_air.py)
 """
 import json, glob, math, os, re, sys, collections
 

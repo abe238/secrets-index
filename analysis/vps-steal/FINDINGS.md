@@ -5,7 +5,7 @@ rule (option A, chosen by the benchmark author 2026-12-02)? Check run first: did
 run slower? Data: the 10 VPS main sessions (seeds 20 to 29) and 5 par20 sessions, copied from
 the bench host's results copy (path removed at packaging); host sysstat (sa24 to sa02). Scripts and raw output in this folder.
 
-## Result: option A NOT applied; coord.py unchanged (still 2c71a0d1)
+## Result: option A NOT applied; coord.py unchanged (still 5added7b)
 
 1. Sessions got slower over the night. Per-case median against the two kept sessions (seeds 21, 22), median
    over cases: seed 20 0.98, 23 1.07, 24 1.10, 25 1.12, 26 1.09, 27 1.13, 28 1.20, 29 1.16 (loadcheck.out).
@@ -21,7 +21,7 @@ the bench host's results copy (path removed at packaging); host sysstat (sa24 to
    about 1.1 cores, yet it slowed reads by up to 20%. So the probe rule is too blind for this host, and the load
    rule was discarding sessions that really were slower. The earlier claim "the load average does not measure
    contention on this VPS" was wrong.
-5. The paired verdict does not depend on it: in every one of the 10 sessions, fast or slow, secrets-fast
+5. The paired verdict does not depend on it: in every one of the 10 sessions, fast or slow, fastsecrets
    software rows beat every rival row of the same op (65 of 65 pairs, closest 3.9x; paired.txt). Our get1
    median moved from 1.41 to 1.72 ms, fnox's from 10.06 to 13.18 ms. This is a per-session median check, not
    the stats.py interval rule; the claim still needs 5 kept sessions and stats.py.

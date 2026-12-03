@@ -3,7 +3,7 @@
 # lib.sh is copied with its /opt/ paths moved into a temp dir. Usage: bash rerun/linux/test_lib.sh  (exit 0 = pass)
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
-T=$(mktemp -d "${TMPDIR:-/tmp}/secretsindex-libtest.XXXXXX")
+T=$(mktemp -d "${TMPDIR:-/tmp}/secrets-index-libtest.XXXXXX")
 trap 'rm -rf "$T"' EXIT
 mkdir -p "$T/src" "$T/opt/fasb/install"
 sed "s#/opt/#$T/opt/#g" "$HERE/base/install/lib.sh" > "$T/lib.sh"

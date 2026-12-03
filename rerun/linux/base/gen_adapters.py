@@ -47,14 +47,14 @@ add("bash-floor", "(process start)", "-", "-", "floor", ["/bin/bash", "-c", "tru
 
 # ---------- ours
 ours_env = {"SECRETS_DIR": f"{ST}/ours/sdir", "AGE_KEY": KEY, "SECRETS_STATE_DIR": f"{ST}/ours/state"}
-fv = ver(["/opt/ours/secrets-fast", "--version"])
-fnote = ("secrets-fast (static musl Rust binary), X25519 identity file, store/all.env.age holds all 51 values in one age file; "
+fv = ver(["/opt/ours/fastsecrets", "--version"])
+fnote = ("fastsecrets (static musl Rust binary), X25519 identity file, store/all.env.age holds all 51 values in one age file; "
          "no agent, no cache, each call decrypts the file; appends one line per read to access.log in SECRETS_STATE_DIR.")
-add("ours-fast-get1", "secrets-fast", fv, "soft", "get1", ["/opt/ours/secrets-fast", "get", N1], fnote, ours_env)
-add("ours-fast-get5", "secrets-fast", fv, "soft", "get5", ["/opt/ours/secrets-fast", "get"] + N, fnote + " One call, NAME=value lines.", ours_env)
-add("ours-fast-get1big", "secrets-fast", fv, "soft", "get1big", ["/opt/ours/secrets-fast", "get", BIG], fnote, ours_env)
+add("ours-fast-get1", "fastsecrets", fv, "soft", "get1", ["/opt/ours/fastsecrets", "get", N1], fnote, ours_env)
+add("ours-fast-get5", "fastsecrets", fv, "soft", "get5", ["/opt/ours/fastsecrets", "get"] + N, fnote + " One call, NAME=value lines.", ours_env)
+add("ours-fast-get1big", "fastsecrets", fv, "soft", "get1big", ["/opt/ours/fastsecrets", "get", BIG], fnote, ours_env)
 pq_env = {"SECRETS_DIR": f"{ST}/pq/sdir", "AGE_KEY": f"{ST}/pq/key.txt", "SECRETS_STATE_DIR": f"{ST}/pq/state"}
-add("ours-fast-pq-get1", "secrets-fast", fv, "soft", "get1", ["/opt/ours/secrets-fast", "get", N1],
+add("ours-fast-pq-get1", "fastsecrets", fv, "soft", "get1", ["/opt/ours/fastsecrets", "get", N1],
     "EXTRA: same reader, store encrypted to a post-quantum hybrid ML-KEM-768+X25519 key (what age-keygen 1.4.0 makes by default). Not the author's production key type.", pq_env)
 bv = open("/opt/ours/VERSION").read().strip()
 bash_env = {**ours_env, "SECRETS_BACKEND": "age"}

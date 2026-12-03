@@ -137,9 +137,9 @@
    "checksum": "sha256 matches the digest in https://formulae.brew.sh/api/formula/gnu-getopt.json (Homebrew bottle, unpacked inside BENCH, not installed)"
   },
   {
-   "name": "secrets-fast (ours)",
+   "name": "fastsecrets (ours)",
    "version": "0.1.0",
-   "file": "bin/secrets-fast",
+   "file": "bin/fastsecrets",
    "sha256": "f3ba9d26ad0186a5ed1752e6888be993f2108bbe663144a82de30e540316f51c",
    "url": "the author's local build (round 1 only; v0.3 rows use the 0.3.1 build, see GAPS.md)",
    "checksum": "local build"

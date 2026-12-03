@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Per VPS main session: every secrets-fast.soft.<op> row against every rival row of the same op (same size or scope
+# Per VPS main session: every fastsecrets.soft.<op> row against every rival row of the same op (same size or scope
 # suffix), by per-session median of timed, contract-meeting attempts. Prints the losses and the closest margin.
 # Usage: python3 -I paired.py <dir holding session-*-main dirs>   (output saved as paired.txt)
 import glob, json, statistics as st, sys
@@ -12,10 +12,10 @@ for d in sorted(glob.glob(sys.argv[1] + "/session-*-main"), key=lambda x: int(x.
             t.setdefault(a["c"], []).append(a["ns"] / 1e6)
     med = {c: st.median(v) for c, v in t.items()}
     losses, margins = [], []
-    for ours in [c for c in med if c.startswith("secrets-fast.soft.")]:
+    for ours in [c for c in med if c.startswith("fastsecrets.soft.")]:
         op = ops[ours]; suf = ours.split(".", 2)[2]
         for c in med:
-            if c == ours or ops[c] != op or c.startswith("secrets-fast.") or c.startswith("floor"):
+            if c == ours or ops[c] != op or c.startswith("fastsecrets.") or c.startswith("floor"):
                 continue
             if suf.count(".") and not c.endswith(suf.split(".", 1)[1]):  # s500/s5000/scope5 variants pair with same suffix
                 continue
@@ -26,4 +26,4 @@ for d in sorted(glob.glob(sys.argv[1] + "/session-*-main"), key=lambda x: int(x.
                 losses.append(f"{c} {med[c]:.2f} vs {ours} {med[ours]:.2f}")
     margins.sort()
     print(f"seed{m['seed']}: pairs={len(margins)} losses={len(losses)} closest={margins[0][0]:.2f}x ({margins[0][2]} vs {margins[0][1]})"
-          f" ours get1 {med.get('secrets-fast.soft.get1', 0):.2f} fnox.soft.get1 {med.get('fnox.soft.get1', 0):.2f}" + (" LOSSES: " + "; ".join(losses) if losses else ""))
+          f" ours get1 {med.get('fastsecrets.soft.get1', 0):.2f} fnox.soft.get1 {med.get('fnox.soft.get1', 0):.2f}" + (" LOSSES: " + "; ".join(losses) if losses else ""))

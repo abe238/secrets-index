@@ -14,7 +14,7 @@
  ],
  "ours": [
   {
-   "tool": "secrets-fast",
+   "tool": "fastsecrets",
    "version": "0.1.0",
    "source": "the author's musl build copied from the VPS (path removed at packaging)",
    "sha256": "1bb16817a8d14cdbe740a8a37e5d1b7d99c5796449e1a54d8bb2d09cefadca19"

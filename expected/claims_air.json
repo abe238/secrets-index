@@ -37,60 +37,60 @@
    "floor.child.floor"
   ],
   "ours-soft": [
-   "secrets-fast.soft.get1",
-   "secrets-fast.soft.get5",
-   "secrets-fast.soft.get1big",
-   "secrets-fast.soft.miss",
-   "secrets-fast.soft.wrongkey",
-   "secrets-fast.soft.run1",
-   "secrets-fast.soft.run5",
-   "secrets-fast.soft.run1-masked",
-   "secrets-fast.soft-shcomp.run1",
-   "secrets-fast.soft.get1.s500",
-   "secrets-fast.soft.get1.s5000",
-   "secrets-fast.soft.get1.scope5",
-   "secrets-fast.soft-nodefault.get1",
-   "secrets-fast.soft-nodefault.get5",
-   "secrets-fast.soft-nodefault.get1big",
-   "secrets-fast.soft-nodefault.miss",
-   "secrets-fast.soft-nodefault.run1",
-   "secrets-fast.soft-nodefault.run5",
-   "secrets-fast.soft-nodefault.run1-masked",
-   "secrets-fast.soft.par20",
-   "secrets-fast.soft-nodefault.par20",
-   "secrets-fast.soft.cold"
+   "fastsecrets.soft.get1",
+   "fastsecrets.soft.get5",
+   "fastsecrets.soft.get1big",
+   "fastsecrets.soft.miss",
+   "fastsecrets.soft.wrongkey",
+   "fastsecrets.soft.run1",
+   "fastsecrets.soft.run5",
+   "fastsecrets.soft.run1-masked",
+   "fastsecrets.soft-shcomp.run1",
+   "fastsecrets.soft.get1.s500",
+   "fastsecrets.soft.get1.s5000",
+   "fastsecrets.soft.get1.scope5",
+   "fastsecrets.soft-nodefault.get1",
+   "fastsecrets.soft-nodefault.get5",
+   "fastsecrets.soft-nodefault.get1big",
+   "fastsecrets.soft-nodefault.miss",
+   "fastsecrets.soft-nodefault.run1",
+   "fastsecrets.soft-nodefault.run5",
+   "fastsecrets.soft-nodefault.run1-masked",
+   "fastsecrets.soft.par20",
+   "fastsecrets.soft-nodefault.par20",
+   "fastsecrets.soft.cold"
   ],
   "ours-chip": [
-   "secrets-fast.se-tag.get1",
-   "secrets-fast.se-tag.get5",
-   "secrets-fast.se-tag.get1big",
-   "secrets-fast.se-tag.miss",
-   "secrets-fast.se-tag.wrongkey",
-   "secrets-fast.se-tag.run1",
-   "secrets-fast.se-tag.run5",
-   "secrets-fast.se-tag.run1-masked",
-   "secrets-fast.se-tag-shcomp.run1",
-   "secrets-fast.se-p256tag.get1",
-   "secrets-fast.se-p256tag.get5",
-   "secrets-fast.se-p256tag.get1big",
-   "secrets-fast.se-p256tag.miss",
-   "secrets-fast.se-p256tag.run1",
-   "secrets-fast.se-p256tag.run5",
-   "secrets-fast.se-p256tag.run1-masked",
-   "secrets-fast.se-tagv2.get1",
-   "secrets-fast.se-tagv2.get5",
-   "secrets-fast.se-tagv2.get1big",
-   "secrets-fast.se-tagv2.miss",
-   "secrets-fast.se-tagv2.run1",
-   "secrets-fast.se-tagv2.run5",
-   "secrets-fast.se-tagv2.run1-masked",
-   "secrets-fast.se-tag.par20",
-   "secrets-fast.se-p256tag.par20",
-   "secrets-fast.se-tagv2.par20",
-   "secrets-fast.se-tag.cold"
+   "fastsecrets.se-tag.get1",
+   "fastsecrets.se-tag.get5",
+   "fastsecrets.se-tag.get1big",
+   "fastsecrets.se-tag.miss",
+   "fastsecrets.se-tag.wrongkey",
+   "fastsecrets.se-tag.run1",
+   "fastsecrets.se-tag.run5",
+   "fastsecrets.se-tag.run1-masked",
+   "fastsecrets.se-tag-shcomp.run1",
+   "fastsecrets.se-p256tag.get1",
+   "fastsecrets.se-p256tag.get5",
+   "fastsecrets.se-p256tag.get1big",
+   "fastsecrets.se-p256tag.miss",
+   "fastsecrets.se-p256tag.run1",
+   "fastsecrets.se-p256tag.run5",
+   "fastsecrets.se-p256tag.run1-masked",
+   "fastsecrets.se-tagv2.get1",
+   "fastsecrets.se-tagv2.get5",
+   "fastsecrets.se-tagv2.get1big",
+   "fastsecrets.se-tagv2.miss",
+   "fastsecrets.se-tagv2.run1",
+   "fastsecrets.se-tagv2.run5",
+   "fastsecrets.se-tagv2.run1-masked",
+   "fastsecrets.se-tag.par20",
+   "fastsecrets.se-p256tag.par20",
+   "fastsecrets.se-tagv2.par20",
+   "fastsecrets.se-tag.cold"
   ],
   "author-other": [
-   "secrets-fast.pwkey.get1",
+   "fastsecrets.pwkey.get1",
    "secrets-bash.soft.get1",
    "secrets-bash.soft.get1big",
    "secrets-bash.soft.get5",
@@ -267,119 +267,119 @@
    "sessions": 5,
    "op": "floor"
   },
-  "secrets-fast.soft.get1": {
+  "fastsecrets.soft.get1": {
    "median_ms": 2.919771,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get1"
   },
-  "secrets-fast.soft.get5": {
+  "fastsecrets.soft.get5": {
    "median_ms": 2.95125,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get5"
   },
-  "secrets-fast.soft.get1big": {
+  "fastsecrets.soft.get1big": {
    "median_ms": 2.9335625,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get1big"
   },
-  "secrets-fast.soft.miss": {
+  "fastsecrets.soft.miss": {
    "median_ms": 2.7362919999999997,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "miss"
   },
-  "secrets-fast.soft.wrongkey": {
+  "fastsecrets.soft.wrongkey": {
    "median_ms": 2.755521,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "wrongkey"
   },
-  "secrets-fast.soft.run1": {
+  "fastsecrets.soft.run1": {
    "median_ms": 4.2790625,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "run1"
   },
-  "secrets-fast.soft.run5": {
+  "fastsecrets.soft.run5": {
    "median_ms": 4.33275,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "run5"
   },
-  "secrets-fast.soft.run1-masked": {
+  "fastsecrets.soft.run1-masked": {
    "median_ms": 5.0275,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "run1-masked"
   },
-  "secrets-fast.se-tag.get1": {
+  "fastsecrets.se-tag.get1": {
    "median_ms": 8.5156665,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get1"
   },
-  "secrets-fast.se-tag.get5": {
+  "fastsecrets.se-tag.get5": {
    "median_ms": 8.5906045,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get5"
   },
-  "secrets-fast.se-tag.get1big": {
+  "fastsecrets.se-tag.get1big": {
    "median_ms": 8.531542,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get1big"
   },
-  "secrets-fast.se-tag.miss": {
+  "fastsecrets.se-tag.miss": {
    "median_ms": 2.7787295,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "miss"
   },
-  "secrets-fast.se-tag.wrongkey": {
+  "fastsecrets.se-tag.wrongkey": {
    "median_ms": 2.7754585,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "wrongkey"
   },
-  "secrets-fast.se-tag.run1": {
+  "fastsecrets.se-tag.run1": {
    "median_ms": 9.9115415,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "run1"
   },
-  "secrets-fast.se-tag.run5": {
+  "fastsecrets.se-tag.run5": {
    "median_ms": 9.963937,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "run5"
   },
-  "secrets-fast.se-tag.run1-masked": {
+  "fastsecrets.se-tag.run1-masked": {
    "median_ms": 10.680020500000001,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "run1-masked"
   },
-  "secrets-fast.soft-shcomp.run1": {
+  "fastsecrets.soft-shcomp.run1": {
    "median_ms": 8.544375,
    "ranked": false,
    "not_ranked_because": [
@@ -388,7 +388,7 @@
    "sessions": 5,
    "op": "run1"
   },
-  "secrets-fast.se-tag-shcomp.run1": {
+  "fastsecrets.se-tag-shcomp.run1": {
    "median_ms": 14.1666455,
    "ranked": false,
    "not_ranked_because": [
@@ -397,28 +397,28 @@
    "sessions": 5,
    "op": "run1"
   },
-  "secrets-fast.soft.get1.s500": {
+  "fastsecrets.soft.get1.s500": {
    "median_ms": 3.065042,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get1"
   },
-  "secrets-fast.soft.get1.s5000": {
+  "fastsecrets.soft.get1.s5000": {
    "median_ms": 4.307667,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get1"
   },
-  "secrets-fast.soft.get1.scope5": {
+  "fastsecrets.soft.get1.scope5": {
    "median_ms": 3.0062085,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get1"
   },
-  "secrets-fast.pwkey.get1": {
+  "fastsecrets.pwkey.get1": {
    "median_ms": null,
    "ranked": false,
    "not_ranked_because": [
@@ -1135,147 +1135,147 @@
    "sessions": 5,
    "op": "miss"
   },
-  "secrets-fast.se-p256tag.get1": {
+  "fastsecrets.se-p256tag.get1": {
    "median_ms": 8.5355415,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get1"
   },
-  "secrets-fast.se-p256tag.get5": {
+  "fastsecrets.se-p256tag.get5": {
    "median_ms": 8.5530835,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get5"
   },
-  "secrets-fast.se-p256tag.get1big": {
+  "fastsecrets.se-p256tag.get1big": {
    "median_ms": 8.509604,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get1big"
   },
-  "secrets-fast.se-p256tag.miss": {
+  "fastsecrets.se-p256tag.miss": {
    "median_ms": 2.773479,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "miss"
   },
-  "secrets-fast.se-p256tag.run1": {
+  "fastsecrets.se-p256tag.run1": {
    "median_ms": 9.936729,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "run1"
   },
-  "secrets-fast.se-p256tag.run5": {
+  "fastsecrets.se-p256tag.run5": {
    "median_ms": 9.9320415,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "run5"
   },
-  "secrets-fast.se-p256tag.run1-masked": {
+  "fastsecrets.se-p256tag.run1-masked": {
    "median_ms": 10.71375,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "run1-masked"
   },
-  "secrets-fast.se-tagv2.get1": {
+  "fastsecrets.se-tagv2.get1": {
    "median_ms": 8.5592085,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get1"
   },
-  "secrets-fast.se-tagv2.get5": {
+  "fastsecrets.se-tagv2.get5": {
    "median_ms": 8.497666500000001,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get5"
   },
-  "secrets-fast.se-tagv2.get1big": {
+  "fastsecrets.se-tagv2.get1big": {
    "median_ms": 8.539813,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get1big"
   },
-  "secrets-fast.se-tagv2.miss": {
+  "fastsecrets.se-tagv2.miss": {
    "median_ms": 2.7787084999999996,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "miss"
   },
-  "secrets-fast.se-tagv2.run1": {
+  "fastsecrets.se-tagv2.run1": {
    "median_ms": 9.931604,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "run1"
   },
-  "secrets-fast.se-tagv2.run5": {
+  "fastsecrets.se-tagv2.run5": {
    "median_ms": 9.96075,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "run5"
   },
-  "secrets-fast.se-tagv2.run1-masked": {
+  "fastsecrets.se-tagv2.run1-masked": {
    "median_ms": 10.695229,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "run1-masked"
   },
-  "secrets-fast.soft-nodefault.get1": {
+  "fastsecrets.soft-nodefault.get1": {
    "median_ms": 1.9846255,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get1"
   },
-  "secrets-fast.soft-nodefault.get5": {
+  "fastsecrets.soft-nodefault.get5": {
    "median_ms": 1.9967705,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get5"
   },
-  "secrets-fast.soft-nodefault.get1big": {
+  "fastsecrets.soft-nodefault.get1big": {
    "median_ms": 1.9847709999999998,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "get1big"
   },
-  "secrets-fast.soft-nodefault.miss": {
+  "fastsecrets.soft-nodefault.miss": {
    "median_ms": 1.8251045000000001,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "miss"
   },
-  "secrets-fast.soft-nodefault.run1": {
+  "fastsecrets.soft-nodefault.run1": {
    "median_ms": 3.3804585,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "run1"
   },
-  "secrets-fast.soft-nodefault.run5": {
+  "fastsecrets.soft-nodefault.run5": {
    "median_ms": 3.3988955,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "run5"
   },
-  "secrets-fast.soft-nodefault.run1-masked": {
+  "fastsecrets.soft-nodefault.run1-masked": {
    "median_ms": 4.024062,
    "ranked": true,
    "not_ranked_because": [],
@@ -1401,14 +1401,14 @@
    "sessions": 5,
    "op": "miss"
   },
-  "secrets-fast.soft.par20": {
+  "fastsecrets.soft.par20": {
    "median_ms": 10.183021,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "par20"
   },
-  "secrets-fast.se-tag.par20": {
+  "fastsecrets.se-tag.par20": {
    "median_ms": 95.82900000000001,
    "ranked": true,
    "not_ranked_because": [],
@@ -1450,21 +1450,21 @@
    "sessions": 5,
    "op": "par20"
   },
-  "secrets-fast.se-p256tag.par20": {
+  "fastsecrets.se-p256tag.par20": {
    "median_ms": 95.984479,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "par20"
   },
-  "secrets-fast.se-tagv2.par20": {
+  "fastsecrets.se-tagv2.par20": {
    "median_ms": 95.86737500000001,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "par20"
   },
-  "secrets-fast.soft-nodefault.par20": {
+  "fastsecrets.soft-nodefault.par20": {
    "median_ms": 7.0310835,
    "ranked": true,
    "not_ranked_because": [],
@@ -1478,14 +1478,14 @@
    "sessions": 5,
    "op": "par20"
   },
-  "secrets-fast.soft.cold": {
+  "fastsecrets.soft.cold": {
    "median_ms": 2.9402915,
    "ranked": true,
    "not_ranked_because": [],
    "sessions": 5,
    "op": "cold"
   },
-  "secrets-fast.se-tag.cold": {
+  "fastsecrets.se-tag.cold": {
    "median_ms": 8.560103999999999,
    "ranked": true,
    "not_ranked_because": [],
@@ -1531,7 +1531,7 @@
  "results": [
   {
    "section": "soft",
-   "a": "secrets-fast.soft.wrongkey",
+   "a": "fastsecrets.soft.wrongkey",
    "b": "age.soft.wrongkey",
    "shape": "wrongkey",
    "a_med": 2.755521,
@@ -1543,7 +1543,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.wrongkey",
+    "a": "fastsecrets.soft.wrongkey",
     "b": "age.soft.wrongkey",
     "median_diff_ms_a_minus_b": -0.5997,
     "ci95": [
@@ -1575,7 +1575,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "age.soft-sed.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -1589,7 +1589,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1",
+    "a": "fastsecrets.soft.get1",
     "b": "age.soft-sed.get1",
     "median_diff_ms_a_minus_b": -4.4518,
     "ci95": [
@@ -1623,7 +1623,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "fnox.soft.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -1635,7 +1635,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1",
+    "a": "fastsecrets.soft.get1",
     "b": "fnox.soft.get1",
     "median_diff_ms_a_minus_b": -2.937,
     "ci95": [
@@ -1667,7 +1667,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "fnox.soft-daemon.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -1679,7 +1679,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1",
+    "a": "fastsecrets.soft.get1",
     "b": "fnox.soft-daemon.get1",
     "median_diff_ms_a_minus_b": -4.214,
     "ci95": [
@@ -1711,7 +1711,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "sops.soft.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -1723,7 +1723,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1",
+    "a": "fastsecrets.soft.get1",
     "b": "sops.soft.get1",
     "median_diff_ms_a_minus_b": -8.7017,
     "ci95": [
@@ -1755,7 +1755,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "passage.soft.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -1767,7 +1767,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1",
+    "a": "fastsecrets.soft.get1",
     "b": "passage.soft.get1",
     "median_diff_ms_a_minus_b": -22.2596,
     "ci95": [
@@ -1799,7 +1799,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "pass.gpg.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -1811,7 +1811,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1",
+    "a": "fastsecrets.soft.get1",
     "b": "pass.gpg.get1",
     "median_diff_ms_a_minus_b": -33.3106,
     "ci95": [
@@ -1843,7 +1843,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "dotenvx.file.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -1856,7 +1856,7 @@
    "b_rtype": null,
    "stats": {
     "verdict": "no paired comparison",
-    "error": "secrets-fast.soft.get1 and dotenvx.file.get1 ran in different passes (fast vs slow); no paired comparison"
+    "error": "fastsecrets.soft.get1 and dotenvx.file.get1 ran in different passes (fast vs slow); no paired comparison"
    },
    "indep": {
     "error": "different passes"
@@ -1865,7 +1865,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "dotenvx.npm-node.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -1878,7 +1878,7 @@
    "b_rtype": null,
    "stats": {
     "verdict": "no paired comparison",
-    "error": "secrets-fast.soft.get1 and dotenvx.npm-node.get1 ran in different passes (fast vs slow); no paired comparison"
+    "error": "fastsecrets.soft.get1 and dotenvx.npm-node.get1 ran in different passes (fast vs slow); no paired comparison"
    },
    "indep": {
     "error": "different passes"
@@ -1887,7 +1887,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "secretspec.sops.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -1899,7 +1899,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1",
+    "a": "fastsecrets.soft.get1",
     "b": "secretspec.sops.get1",
     "median_diff_ms_a_minus_b": -13.5802,
     "ci95": [
@@ -1931,7 +1931,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "secretspec.dotenv-plaintext.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -1943,7 +1943,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1",
+    "a": "fastsecrets.soft.get1",
     "b": "secretspec.dotenv-plaintext.get1",
     "median_diff_ms_a_minus_b": -1.5597,
     "ci95": [
@@ -1975,7 +1975,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "varlock.file.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -1987,7 +1987,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1",
+    "a": "fastsecrets.soft.get1",
     "b": "varlock.file.get1",
     "median_diff_ms_a_minus_b": -18.2156,
     "ci95": [
@@ -2019,7 +2019,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "age.soft-sed.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -2033,7 +2033,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1",
+    "a": "fastsecrets.soft-nodefault.get1",
     "b": "age.soft-sed.get1",
     "median_diff_ms_a_minus_b": -5.3821,
     "ci95": [
@@ -2067,7 +2067,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "fnox.soft.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -2079,7 +2079,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1",
+    "a": "fastsecrets.soft-nodefault.get1",
     "b": "fnox.soft.get1",
     "median_diff_ms_a_minus_b": -3.8703,
     "ci95": [
@@ -2111,7 +2111,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "fnox.soft-daemon.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -2123,7 +2123,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1",
+    "a": "fastsecrets.soft-nodefault.get1",
     "b": "fnox.soft-daemon.get1",
     "median_diff_ms_a_minus_b": -5.1557,
     "ci95": [
@@ -2155,7 +2155,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "sops.soft.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -2167,7 +2167,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1",
+    "a": "fastsecrets.soft-nodefault.get1",
     "b": "sops.soft.get1",
     "median_diff_ms_a_minus_b": -9.6403,
     "ci95": [
@@ -2199,7 +2199,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "passage.soft.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -2211,7 +2211,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1",
+    "a": "fastsecrets.soft-nodefault.get1",
     "b": "passage.soft.get1",
     "median_diff_ms_a_minus_b": -23.2272,
     "ci95": [
@@ -2243,7 +2243,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "pass.gpg.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -2255,7 +2255,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1",
+    "a": "fastsecrets.soft-nodefault.get1",
     "b": "pass.gpg.get1",
     "median_diff_ms_a_minus_b": -34.246,
     "ci95": [
@@ -2287,7 +2287,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "dotenvx.file.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -2300,7 +2300,7 @@
    "b_rtype": null,
    "stats": {
     "verdict": "no paired comparison",
-    "error": "secrets-fast.soft-nodefault.get1 and dotenvx.file.get1 ran in different passes (fast vs slow); no paired comparison"
+    "error": "fastsecrets.soft-nodefault.get1 and dotenvx.file.get1 ran in different passes (fast vs slow); no paired comparison"
    },
    "indep": {
     "error": "different passes"
@@ -2309,7 +2309,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "dotenvx.npm-node.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -2322,7 +2322,7 @@
    "b_rtype": null,
    "stats": {
     "verdict": "no paired comparison",
-    "error": "secrets-fast.soft-nodefault.get1 and dotenvx.npm-node.get1 ran in different passes (fast vs slow); no paired comparison"
+    "error": "fastsecrets.soft-nodefault.get1 and dotenvx.npm-node.get1 ran in different passes (fast vs slow); no paired comparison"
    },
    "indep": {
     "error": "different passes"
@@ -2331,7 +2331,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "secretspec.sops.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -2343,7 +2343,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1",
+    "a": "fastsecrets.soft-nodefault.get1",
     "b": "secretspec.sops.get1",
     "median_diff_ms_a_minus_b": -14.5136,
     "ci95": [
@@ -2375,7 +2375,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "secretspec.dotenv-plaintext.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -2387,7 +2387,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1",
+    "a": "fastsecrets.soft-nodefault.get1",
     "b": "secretspec.dotenv-plaintext.get1",
     "median_diff_ms_a_minus_b": -2.4947,
     "ci95": [
@@ -2419,7 +2419,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "varlock.file.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -2431,7 +2431,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1",
+    "a": "fastsecrets.soft-nodefault.get1",
     "b": "varlock.file.get1",
     "median_diff_ms_a_minus_b": -19.1412,
     "ci95": [
@@ -2463,7 +2463,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get5",
+   "a": "fastsecrets.soft.get5",
    "b": "fnox.soft.get5",
    "shape": "get5",
    "a_med": 2.95125,
@@ -2475,7 +2475,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get5",
+    "a": "fastsecrets.soft.get5",
     "b": "fnox.soft.get5",
     "median_diff_ms_a_minus_b": -3.2821,
     "ci95": [
@@ -2507,7 +2507,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get5",
+   "a": "fastsecrets.soft.get5",
    "b": "fnox.soft-daemon.get5",
    "shape": "get5",
    "a_med": 2.95125,
@@ -2519,7 +2519,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get5",
+    "a": "fastsecrets.soft.get5",
     "b": "fnox.soft-daemon.get5",
     "median_diff_ms_a_minus_b": -4.2305,
     "ci95": [
@@ -2551,7 +2551,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get5",
+   "a": "fastsecrets.soft.get5",
    "b": "passage.soft.get5",
    "shape": "get5",
    "a_med": 2.95125,
@@ -2565,7 +2565,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get5",
+    "a": "fastsecrets.soft.get5",
     "b": "passage.soft.get5",
     "median_diff_ms_a_minus_b": -127.6668,
     "ci95": [
@@ -2599,7 +2599,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get5",
+   "a": "fastsecrets.soft.get5",
    "b": "pass.gpg.get5",
    "shape": "get5",
    "a_med": 2.95125,
@@ -2613,7 +2613,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get5",
+    "a": "fastsecrets.soft.get5",
     "b": "pass.gpg.get5",
     "median_diff_ms_a_minus_b": -187.8529,
     "ci95": [
@@ -2647,7 +2647,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get5",
+   "a": "fastsecrets.soft-nodefault.get5",
    "b": "fnox.soft.get5",
    "shape": "get5",
    "a_med": 1.9967705,
@@ -2659,7 +2659,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get5",
+    "a": "fastsecrets.soft-nodefault.get5",
     "b": "fnox.soft.get5",
     "median_diff_ms_a_minus_b": -4.2331,
     "ci95": [
@@ -2691,7 +2691,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get5",
+   "a": "fastsecrets.soft-nodefault.get5",
    "b": "fnox.soft-daemon.get5",
    "shape": "get5",
    "a_med": 1.9967705,
@@ -2703,7 +2703,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get5",
+    "a": "fastsecrets.soft-nodefault.get5",
     "b": "fnox.soft-daemon.get5",
     "median_diff_ms_a_minus_b": -5.1951,
     "ci95": [
@@ -2735,7 +2735,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get5",
+   "a": "fastsecrets.soft-nodefault.get5",
    "b": "passage.soft.get5",
    "shape": "get5",
    "a_med": 1.9967705,
@@ -2749,7 +2749,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get5",
+    "a": "fastsecrets.soft-nodefault.get5",
     "b": "passage.soft.get5",
     "median_diff_ms_a_minus_b": -128.6243,
     "ci95": [
@@ -2783,7 +2783,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get5",
+   "a": "fastsecrets.soft-nodefault.get5",
    "b": "pass.gpg.get5",
    "shape": "get5",
    "a_med": 1.9967705,
@@ -2797,7 +2797,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get5",
+    "a": "fastsecrets.soft-nodefault.get5",
     "b": "pass.gpg.get5",
     "median_diff_ms_a_minus_b": -188.9111,
     "ci95": [
@@ -2831,7 +2831,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1big",
+   "a": "fastsecrets.soft.get1big",
    "b": "fnox.soft.get1big",
    "shape": "get1big",
    "a_med": 2.9335625,
@@ -2843,7 +2843,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1big",
+    "a": "fastsecrets.soft.get1big",
     "b": "fnox.soft.get1big",
     "median_diff_ms_a_minus_b": -2.9354,
     "ci95": [
@@ -2875,7 +2875,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1big",
+   "a": "fastsecrets.soft.get1big",
    "b": "fnox.soft-daemon.get1big",
    "shape": "get1big",
    "a_med": 2.9335625,
@@ -2887,7 +2887,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1big",
+    "a": "fastsecrets.soft.get1big",
     "b": "fnox.soft-daemon.get1big",
     "median_diff_ms_a_minus_b": -4.2523,
     "ci95": [
@@ -2919,7 +2919,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1big",
+   "a": "fastsecrets.soft.get1big",
    "b": "sops.soft.get1big",
    "shape": "get1big",
    "a_med": 2.9335625,
@@ -2931,7 +2931,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1big",
+    "a": "fastsecrets.soft.get1big",
     "b": "sops.soft.get1big",
     "median_diff_ms_a_minus_b": -8.7214,
     "ci95": [
@@ -2963,7 +2963,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get1big",
+   "a": "fastsecrets.soft-nodefault.get1big",
    "b": "fnox.soft.get1big",
    "shape": "get1big",
    "a_med": 1.9847709999999998,
@@ -2975,7 +2975,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1big",
+    "a": "fastsecrets.soft-nodefault.get1big",
     "b": "fnox.soft.get1big",
     "median_diff_ms_a_minus_b": -3.8759,
     "ci95": [
@@ -3007,7 +3007,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get1big",
+   "a": "fastsecrets.soft-nodefault.get1big",
    "b": "fnox.soft-daemon.get1big",
    "shape": "get1big",
    "a_med": 1.9847709999999998,
@@ -3019,7 +3019,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1big",
+    "a": "fastsecrets.soft-nodefault.get1big",
     "b": "fnox.soft-daemon.get1big",
     "median_diff_ms_a_minus_b": -5.197,
     "ci95": [
@@ -3051,7 +3051,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.get1big",
+   "a": "fastsecrets.soft-nodefault.get1big",
    "b": "sops.soft.get1big",
    "shape": "get1big",
    "a_med": 1.9847709999999998,
@@ -3063,7 +3063,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1big",
+    "a": "fastsecrets.soft-nodefault.get1big",
     "b": "sops.soft.get1big",
     "median_diff_ms_a_minus_b": -9.6389,
     "ci95": [
@@ -3095,7 +3095,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.miss",
+   "a": "fastsecrets.soft.miss",
    "b": "fnox.soft.miss",
    "shape": "miss",
    "a_med": 2.7362919999999997,
@@ -3107,7 +3107,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.miss",
+    "a": "fastsecrets.soft.miss",
     "b": "fnox.soft.miss",
     "median_diff_ms_a_minus_b": -2.9421,
     "ci95": [
@@ -3139,7 +3139,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.miss",
+   "a": "fastsecrets.soft.miss",
    "b": "fnox.soft-daemon.miss",
    "shape": "miss",
    "a_med": 2.7362919999999997,
@@ -3151,7 +3151,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.miss",
+    "a": "fastsecrets.soft.miss",
     "b": "fnox.soft-daemon.miss",
     "median_diff_ms_a_minus_b": -2.9652,
     "ci95": [
@@ -3183,7 +3183,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.miss",
+   "a": "fastsecrets.soft.miss",
    "b": "sops.soft.miss",
    "shape": "miss",
    "a_med": 2.7362919999999997,
@@ -3195,7 +3195,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.miss",
+    "a": "fastsecrets.soft.miss",
     "b": "sops.soft.miss",
     "median_diff_ms_a_minus_b": -8.8812,
     "ci95": [
@@ -3227,7 +3227,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.miss",
+   "a": "fastsecrets.soft.miss",
    "b": "passage.soft.miss",
    "shape": "miss",
    "a_med": 2.7362919999999997,
@@ -3239,7 +3239,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.miss",
+    "a": "fastsecrets.soft.miss",
     "b": "passage.soft.miss",
     "median_diff_ms_a_minus_b": -11.8804,
     "ci95": [
@@ -3271,7 +3271,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.miss",
+   "a": "fastsecrets.soft-nodefault.miss",
    "b": "fnox.soft.miss",
    "shape": "miss",
    "a_med": 1.8251045000000001,
@@ -3283,7 +3283,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.miss",
+    "a": "fastsecrets.soft-nodefault.miss",
     "b": "fnox.soft.miss",
     "median_diff_ms_a_minus_b": -3.8624,
     "ci95": [
@@ -3315,7 +3315,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.miss",
+   "a": "fastsecrets.soft-nodefault.miss",
    "b": "fnox.soft-daemon.miss",
    "shape": "miss",
    "a_med": 1.8251045000000001,
@@ -3327,7 +3327,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.miss",
+    "a": "fastsecrets.soft-nodefault.miss",
     "b": "fnox.soft-daemon.miss",
     "median_diff_ms_a_minus_b": -3.8839,
     "ci95": [
@@ -3359,7 +3359,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.miss",
+   "a": "fastsecrets.soft-nodefault.miss",
    "b": "sops.soft.miss",
    "shape": "miss",
    "a_med": 1.8251045000000001,
@@ -3371,7 +3371,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.miss",
+    "a": "fastsecrets.soft-nodefault.miss",
     "b": "sops.soft.miss",
     "median_diff_ms_a_minus_b": -9.7928,
     "ci95": [
@@ -3403,7 +3403,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.miss",
+   "a": "fastsecrets.soft-nodefault.miss",
    "b": "passage.soft.miss",
    "shape": "miss",
    "a_med": 1.8251045000000001,
@@ -3415,7 +3415,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.miss",
+    "a": "fastsecrets.soft-nodefault.miss",
     "b": "passage.soft.miss",
     "median_diff_ms_a_minus_b": -12.7956,
     "ci95": [
@@ -3447,7 +3447,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.run1",
+   "a": "fastsecrets.soft.run1",
    "b": "fnox.soft.run1",
    "shape": "run1",
    "a_med": 4.2790625,
@@ -3459,7 +3459,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.run1",
+    "a": "fastsecrets.soft.run1",
     "b": "fnox.soft.run1",
     "median_diff_ms_a_minus_b": -3.0946,
     "ci95": [
@@ -3491,7 +3491,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.run1",
+   "a": "fastsecrets.soft.run1",
    "b": "fnox.soft-daemon.run1",
    "shape": "run1",
    "a_med": 4.2790625,
@@ -3503,7 +3503,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.run1",
+    "a": "fastsecrets.soft.run1",
     "b": "fnox.soft-daemon.run1",
     "median_diff_ms_a_minus_b": -4.3297,
     "ci95": [
@@ -3535,7 +3535,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.run1",
+   "a": "fastsecrets.soft.run1",
    "b": "sops.soft.run1",
    "shape": "run1",
    "a_med": 4.2790625,
@@ -3547,7 +3547,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.run1",
+    "a": "fastsecrets.soft.run1",
     "b": "sops.soft.run1",
     "median_diff_ms_a_minus_b": -11.6632,
     "ci95": [
@@ -3579,7 +3579,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.run1",
+   "a": "fastsecrets.soft.run1",
    "b": "dotenvx.file.run1",
    "shape": "run1",
    "a_med": 4.2790625,
@@ -3591,7 +3591,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.run1",
+    "a": "fastsecrets.soft.run1",
     "b": "dotenvx.file.run1",
     "median_diff_ms_a_minus_b": -132.4382,
     "ci95": [
@@ -3623,7 +3623,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.run1",
+   "a": "fastsecrets.soft.run1",
    "b": "secretspec.sops.run1",
    "shape": "run1",
    "a_med": 4.2790625,
@@ -3635,7 +3635,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.run1",
+    "a": "fastsecrets.soft.run1",
     "b": "secretspec.sops.run1",
     "median_diff_ms_a_minus_b": -13.7917,
     "ci95": [
@@ -3667,7 +3667,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.run1",
+   "a": "fastsecrets.soft.run1",
    "b": "varlock.file.run1",
    "shape": "run1",
    "a_med": 4.2790625,
@@ -3679,7 +3679,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.run1",
+    "a": "fastsecrets.soft.run1",
     "b": "varlock.file.run1",
     "median_diff_ms_a_minus_b": -19.9905,
     "ci95": [
@@ -3711,7 +3711,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.run1",
+   "a": "fastsecrets.soft-nodefault.run1",
    "b": "fnox.soft.run1",
    "shape": "run1",
    "a_med": 3.3804585,
@@ -3723,7 +3723,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.run1",
+    "a": "fastsecrets.soft-nodefault.run1",
     "b": "fnox.soft.run1",
     "median_diff_ms_a_minus_b": -4.0119,
     "ci95": [
@@ -3755,7 +3755,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.run1",
+   "a": "fastsecrets.soft-nodefault.run1",
    "b": "fnox.soft-daemon.run1",
    "shape": "run1",
    "a_med": 3.3804585,
@@ -3767,7 +3767,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.run1",
+    "a": "fastsecrets.soft-nodefault.run1",
     "b": "fnox.soft-daemon.run1",
     "median_diff_ms_a_minus_b": -5.2515,
     "ci95": [
@@ -3799,7 +3799,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.run1",
+   "a": "fastsecrets.soft-nodefault.run1",
    "b": "sops.soft.run1",
    "shape": "run1",
    "a_med": 3.3804585,
@@ -3811,7 +3811,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.run1",
+    "a": "fastsecrets.soft-nodefault.run1",
     "b": "sops.soft.run1",
     "median_diff_ms_a_minus_b": -12.587,
     "ci95": [
@@ -3843,7 +3843,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.run1",
+   "a": "fastsecrets.soft-nodefault.run1",
    "b": "dotenvx.file.run1",
    "shape": "run1",
    "a_med": 3.3804585,
@@ -3855,7 +3855,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.run1",
+    "a": "fastsecrets.soft-nodefault.run1",
     "b": "dotenvx.file.run1",
     "median_diff_ms_a_minus_b": -133.3465,
     "ci95": [
@@ -3887,7 +3887,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.run1",
+   "a": "fastsecrets.soft-nodefault.run1",
    "b": "secretspec.sops.run1",
    "shape": "run1",
    "a_med": 3.3804585,
@@ -3899,7 +3899,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.run1",
+    "a": "fastsecrets.soft-nodefault.run1",
     "b": "secretspec.sops.run1",
     "median_diff_ms_a_minus_b": -14.6911,
     "ci95": [
@@ -3931,7 +3931,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.run1",
+   "a": "fastsecrets.soft-nodefault.run1",
    "b": "varlock.file.run1",
    "shape": "run1",
    "a_med": 3.3804585,
@@ -3943,7 +3943,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.run1",
+    "a": "fastsecrets.soft-nodefault.run1",
     "b": "varlock.file.run1",
     "median_diff_ms_a_minus_b": -20.8842,
     "ci95": [
@@ -3975,7 +3975,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.run5",
+   "a": "fastsecrets.soft.run5",
    "b": "fnox.soft.run5",
    "shape": "run5",
    "a_med": 4.33275,
@@ -3987,7 +3987,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.run5",
+    "a": "fastsecrets.soft.run5",
     "b": "fnox.soft.run5",
     "median_diff_ms_a_minus_b": -3.4026,
     "ci95": [
@@ -4019,7 +4019,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.run5",
+   "a": "fastsecrets.soft.run5",
    "b": "fnox.soft-daemon.run5",
    "shape": "run5",
    "a_med": 4.33275,
@@ -4031,7 +4031,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.run5",
+    "a": "fastsecrets.soft.run5",
     "b": "fnox.soft-daemon.run5",
     "median_diff_ms_a_minus_b": -4.3421,
     "ci95": [
@@ -4063,7 +4063,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.run5",
+   "a": "fastsecrets.soft-nodefault.run5",
    "b": "fnox.soft.run5",
    "shape": "run5",
    "a_med": 3.3988955,
@@ -4075,7 +4075,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.run5",
+    "a": "fastsecrets.soft-nodefault.run5",
     "b": "fnox.soft.run5",
     "median_diff_ms_a_minus_b": -4.3168,
     "ci95": [
@@ -4107,7 +4107,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.run5",
+   "a": "fastsecrets.soft-nodefault.run5",
    "b": "fnox.soft-daemon.run5",
    "shape": "run5",
    "a_med": 3.3988955,
@@ -4119,7 +4119,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.run5",
+    "a": "fastsecrets.soft-nodefault.run5",
     "b": "fnox.soft-daemon.run5",
     "median_diff_ms_a_minus_b": -5.2684,
     "ci95": [
@@ -4151,7 +4151,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.run1-masked",
+   "a": "fastsecrets.soft.run1-masked",
    "b": "fnox.soft.run1-masked",
    "shape": "run1-masked",
    "a_med": 5.0275,
@@ -4163,7 +4163,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.run1-masked",
+    "a": "fastsecrets.soft.run1-masked",
     "b": "fnox.soft.run1-masked",
     "median_diff_ms_a_minus_b": -2.4167,
     "ci95": [
@@ -4195,7 +4195,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.run1-masked",
+   "a": "fastsecrets.soft.run1-masked",
    "b": "fnox.soft-daemon.run1-masked",
    "shape": "run1-masked",
    "a_med": 5.0275,
@@ -4207,7 +4207,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.run1-masked",
+    "a": "fastsecrets.soft.run1-masked",
     "b": "fnox.soft-daemon.run1-masked",
     "median_diff_ms_a_minus_b": -3.6659,
     "ci95": [
@@ -4239,7 +4239,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.run1-masked",
+   "a": "fastsecrets.soft.run1-masked",
    "b": "dotenvx.file.run1-masked",
    "shape": "run1-masked",
    "a_med": 5.0275,
@@ -4251,7 +4251,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.run1-masked",
+    "a": "fastsecrets.soft.run1-masked",
     "b": "dotenvx.file.run1-masked",
     "median_diff_ms_a_minus_b": -132.3158,
     "ci95": [
@@ -4283,7 +4283,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.run1-masked",
+   "a": "fastsecrets.soft.run1-masked",
    "b": "varlock.file.run1-masked",
    "shape": "run1-masked",
    "a_med": 5.0275,
@@ -4295,7 +4295,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.run1-masked",
+    "a": "fastsecrets.soft.run1-masked",
     "b": "varlock.file.run1-masked",
     "median_diff_ms_a_minus_b": -19.3703,
     "ci95": [
@@ -4327,7 +4327,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.run1-masked",
+   "a": "fastsecrets.soft-nodefault.run1-masked",
    "b": "fnox.soft.run1-masked",
    "shape": "run1-masked",
    "a_med": 4.024062,
@@ -4339,7 +4339,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.run1-masked",
+    "a": "fastsecrets.soft-nodefault.run1-masked",
     "b": "fnox.soft.run1-masked",
     "median_diff_ms_a_minus_b": -3.3934,
     "ci95": [
@@ -4371,7 +4371,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.run1-masked",
+   "a": "fastsecrets.soft-nodefault.run1-masked",
    "b": "fnox.soft-daemon.run1-masked",
    "shape": "run1-masked",
    "a_med": 4.024062,
@@ -4383,7 +4383,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.run1-masked",
+    "a": "fastsecrets.soft-nodefault.run1-masked",
     "b": "fnox.soft-daemon.run1-masked",
     "median_diff_ms_a_minus_b": -4.6622,
     "ci95": [
@@ -4415,7 +4415,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.run1-masked",
+   "a": "fastsecrets.soft-nodefault.run1-masked",
    "b": "dotenvx.file.run1-masked",
    "shape": "run1-masked",
    "a_med": 4.024062,
@@ -4427,7 +4427,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.run1-masked",
+    "a": "fastsecrets.soft-nodefault.run1-masked",
     "b": "dotenvx.file.run1-masked",
     "median_diff_ms_a_minus_b": -133.2899,
     "ci95": [
@@ -4459,7 +4459,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.run1-masked",
+   "a": "fastsecrets.soft-nodefault.run1-masked",
    "b": "varlock.file.run1-masked",
    "shape": "run1-masked",
    "a_med": 4.024062,
@@ -4471,7 +4471,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.run1-masked",
+    "a": "fastsecrets.soft-nodefault.run1-masked",
     "b": "varlock.file.run1-masked",
     "median_diff_ms_a_minus_b": -20.3458,
     "ci95": [
@@ -4503,7 +4503,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1.s500",
+   "a": "fastsecrets.soft.get1.s500",
    "b": "fnox.soft.get1.s500",
    "shape": "get1.s500",
    "a_med": 3.065042,
@@ -4515,7 +4515,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1.s500",
+    "a": "fastsecrets.soft.get1.s500",
     "b": "fnox.soft.get1.s500",
     "median_diff_ms_a_minus_b": -4.3037,
     "ci95": [
@@ -4547,7 +4547,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1.s5000",
+   "a": "fastsecrets.soft.get1.s5000",
    "b": "fnox.soft.get1.s5000",
    "shape": "get1.s5000",
    "a_med": 4.307667,
@@ -4559,7 +4559,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1.s5000",
+    "a": "fastsecrets.soft.get1.s5000",
     "b": "fnox.soft.get1.s5000",
     "median_diff_ms_a_minus_b": -18.3353,
     "ci95": [
@@ -4591,7 +4591,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.get1.scope5",
+   "a": "fastsecrets.soft.get1.scope5",
    "b": "fnox.soft.get1.scope5",
    "shape": "get1.scope5",
    "a_med": 3.0062085,
@@ -4603,7 +4603,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1.scope5",
+    "a": "fastsecrets.soft.get1.scope5",
     "b": "fnox.soft.get1.scope5",
     "median_diff_ms_a_minus_b": -2.9666,
     "ci95": [
@@ -4635,7 +4635,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.par20",
+   "a": "fastsecrets.soft.par20",
    "b": "fnox.soft.par20",
    "shape": "par20",
    "a_med": 10.183021,
@@ -4647,7 +4647,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.par20",
+    "a": "fastsecrets.soft.par20",
     "b": "fnox.soft.par20",
     "median_diff_ms_a_minus_b": -10.4465,
     "ci95": [
@@ -4679,7 +4679,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.par20",
+   "a": "fastsecrets.soft.par20",
    "b": "fnox.soft-daemon.par20",
    "shape": "par20",
    "a_med": 10.183021,
@@ -4691,7 +4691,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.par20",
+    "a": "fastsecrets.soft.par20",
     "b": "fnox.soft-daemon.par20",
     "median_diff_ms_a_minus_b": -13.2955,
     "ci95": [
@@ -4723,7 +4723,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.par20",
+   "a": "fastsecrets.soft-nodefault.par20",
    "b": "fnox.soft.par20",
    "shape": "par20",
    "a_med": 7.0310835,
@@ -4735,7 +4735,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.par20",
+    "a": "fastsecrets.soft-nodefault.par20",
     "b": "fnox.soft.par20",
     "median_diff_ms_a_minus_b": -13.5752,
     "ci95": [
@@ -4767,7 +4767,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft-nodefault.par20",
+   "a": "fastsecrets.soft-nodefault.par20",
    "b": "fnox.soft-daemon.par20",
    "shape": "par20",
    "a_med": 7.0310835,
@@ -4779,7 +4779,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.par20",
+    "a": "fastsecrets.soft-nodefault.par20",
     "b": "fnox.soft-daemon.par20",
     "median_diff_ms_a_minus_b": -16.4416,
     "ci95": [
@@ -4811,7 +4811,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.cold",
+   "a": "fastsecrets.soft.cold",
    "b": "fnox.soft.cold",
    "shape": "cold",
    "a_med": 2.9402915,
@@ -4823,7 +4823,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.cold",
+    "a": "fastsecrets.soft.cold",
     "b": "fnox.soft.cold",
     "median_diff_ms_a_minus_b": -2.713,
     "ci95": [
@@ -4855,7 +4855,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.cold",
+   "a": "fastsecrets.soft.cold",
    "b": "fnox.soft-daemon.cold",
    "shape": "cold",
    "a_med": 2.9402915,
@@ -4867,7 +4867,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.cold",
+    "a": "fastsecrets.soft.cold",
     "b": "fnox.soft-daemon.cold",
     "median_diff_ms_a_minus_b": -58.3053,
     "ci95": [
@@ -4899,7 +4899,7 @@
   },
   {
    "section": "soft",
-   "a": "secrets-fast.soft.cold",
+   "a": "fastsecrets.soft.cold",
    "b": "pass.gpg.cold",
    "shape": "cold",
    "a_med": 2.9402915,
@@ -4911,7 +4911,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.cold",
+    "a": "fastsecrets.soft.cold",
     "b": "pass.gpg.cold",
     "median_diff_ms_a_minus_b": -53.1418,
     "ci95": [
@@ -4943,7 +4943,7 @@
   },
   {
    "section": "soft-vs-keychain",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "security.keychain-file.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -4955,7 +4955,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1",
+    "a": "fastsecrets.soft.get1",
     "b": "security.keychain-file.get1",
     "median_diff_ms_a_minus_b": -3.3625,
     "ci95": [
@@ -4987,7 +4987,7 @@
   },
   {
    "section": "soft-vs-keychain",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "security.keychain-file.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -4999,7 +4999,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1",
+    "a": "fastsecrets.soft-nodefault.get1",
     "b": "security.keychain-file.get1",
     "median_diff_ms_a_minus_b": -4.2935,
     "ci95": [
@@ -5031,7 +5031,7 @@
   },
   {
    "section": "soft-vs-keychain",
-   "a": "secrets-fast.soft.miss",
+   "a": "fastsecrets.soft.miss",
    "b": "security.keychain-file.miss",
    "shape": "miss",
    "a_med": 2.7362919999999997,
@@ -5043,7 +5043,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.miss",
+    "a": "fastsecrets.soft.miss",
     "b": "security.keychain-file.miss",
     "median_diff_ms_a_minus_b": -4.8283,
     "ci95": [
@@ -5075,7 +5075,7 @@
   },
   {
    "section": "soft-vs-keychain",
-   "a": "secrets-fast.soft-nodefault.miss",
+   "a": "fastsecrets.soft-nodefault.miss",
    "b": "security.keychain-file.miss",
    "shape": "miss",
    "a_med": 1.8251045000000001,
@@ -5087,7 +5087,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.miss",
+    "a": "fastsecrets.soft-nodefault.miss",
     "b": "security.keychain-file.miss",
     "median_diff_ms_a_minus_b": -5.7565,
     "ci95": [
@@ -5119,7 +5119,7 @@
   },
   {
    "section": "soft-vs-keychain",
-   "a": "secrets-fast.soft.par20",
+   "a": "fastsecrets.soft.par20",
    "b": "security.keychain-file.par20",
    "shape": "par20",
    "a_med": 10.183021,
@@ -5131,7 +5131,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.par20",
+    "a": "fastsecrets.soft.par20",
     "b": "security.keychain-file.par20",
     "median_diff_ms_a_minus_b": -13.1359,
     "ci95": [
@@ -5163,7 +5163,7 @@
   },
   {
    "section": "soft-vs-keychain",
-   "a": "secrets-fast.soft-nodefault.par20",
+   "a": "fastsecrets.soft-nodefault.par20",
    "b": "security.keychain-file.par20",
    "shape": "par20",
    "a_med": 7.0310835,
@@ -5175,7 +5175,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.par20",
+    "a": "fastsecrets.soft-nodefault.par20",
     "b": "security.keychain-file.par20",
     "median_diff_ms_a_minus_b": -16.2703,
     "ci95": [
@@ -5207,7 +5207,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "gopass.age-agent.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -5219,7 +5219,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1",
+    "a": "fastsecrets.soft.get1",
     "b": "gopass.age-agent.get1",
     "median_diff_ms_a_minus_b": -4.6792,
     "ci95": [
@@ -5251,7 +5251,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "gopass.age-noagent.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -5264,7 +5264,7 @@
    "b_rtype": null,
    "stats": {
     "verdict": "no paired comparison",
-    "error": "secrets-fast.soft.get1 and gopass.age-noagent.get1 ran in different passes (fast vs slow); no paired comparison"
+    "error": "fastsecrets.soft.get1 and gopass.age-noagent.get1 ran in different passes (fast vs slow); no paired comparison"
    },
    "indep": {
     "error": "different passes"
@@ -5273,7 +5273,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "psst.password.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -5285,7 +5285,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1",
+    "a": "fastsecrets.soft.get1",
     "b": "psst.password.get1",
     "median_diff_ms_a_minus_b": -13.386,
     "ci95": [
@@ -5317,7 +5317,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "vault.kv2-cli.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -5329,7 +5329,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1",
+    "a": "fastsecrets.soft.get1",
     "b": "vault.kv2-cli.get1",
     "median_diff_ms_a_minus_b": -38.3067,
     "ci95": [
@@ -5361,7 +5361,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "vault.kv1-read.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -5373,7 +5373,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1",
+    "a": "fastsecrets.soft.get1",
     "b": "vault.kv1-read.get1",
     "median_diff_ms_a_minus_b": -38.0473,
     "ci95": [
@@ -5405,7 +5405,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "openbao.kv2-cli.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -5417,7 +5417,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1",
+    "a": "fastsecrets.soft.get1",
     "b": "openbao.kv2-cli.get1",
     "median_diff_ms_a_minus_b": -64.6554,
     "ci95": [
@@ -5449,7 +5449,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft.get1",
+   "a": "fastsecrets.soft.get1",
    "b": "openbao.kv1-read.get1",
    "shape": "get1",
    "a_med": 2.919771,
@@ -5461,7 +5461,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1",
+    "a": "fastsecrets.soft.get1",
     "b": "openbao.kv1-read.get1",
     "median_diff_ms_a_minus_b": -64.3393,
     "ci95": [
@@ -5493,7 +5493,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "gopass.age-agent.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -5505,7 +5505,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1",
+    "a": "fastsecrets.soft-nodefault.get1",
     "b": "gopass.age-agent.get1",
     "median_diff_ms_a_minus_b": -5.604,
     "ci95": [
@@ -5537,7 +5537,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "gopass.age-noagent.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -5550,7 +5550,7 @@
    "b_rtype": null,
    "stats": {
     "verdict": "no paired comparison",
-    "error": "secrets-fast.soft-nodefault.get1 and gopass.age-noagent.get1 ran in different passes (fast vs slow); no paired comparison"
+    "error": "fastsecrets.soft-nodefault.get1 and gopass.age-noagent.get1 ran in different passes (fast vs slow); no paired comparison"
    },
    "indep": {
     "error": "different passes"
@@ -5559,7 +5559,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "psst.password.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -5571,7 +5571,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1",
+    "a": "fastsecrets.soft-nodefault.get1",
     "b": "psst.password.get1",
     "median_diff_ms_a_minus_b": -14.3258,
     "ci95": [
@@ -5603,7 +5603,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "vault.kv2-cli.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -5615,7 +5615,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1",
+    "a": "fastsecrets.soft-nodefault.get1",
     "b": "vault.kv2-cli.get1",
     "median_diff_ms_a_minus_b": -39.2467,
     "ci95": [
@@ -5647,7 +5647,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "vault.kv1-read.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -5659,7 +5659,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1",
+    "a": "fastsecrets.soft-nodefault.get1",
     "b": "vault.kv1-read.get1",
     "median_diff_ms_a_minus_b": -38.9741,
     "ci95": [
@@ -5691,7 +5691,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "openbao.kv2-cli.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -5703,7 +5703,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1",
+    "a": "fastsecrets.soft-nodefault.get1",
     "b": "openbao.kv2-cli.get1",
     "median_diff_ms_a_minus_b": -65.6049,
     "ci95": [
@@ -5735,7 +5735,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft-nodefault.get1",
+   "a": "fastsecrets.soft-nodefault.get1",
    "b": "openbao.kv1-read.get1",
    "shape": "get1",
    "a_med": 1.9846255,
@@ -5747,7 +5747,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1",
+    "a": "fastsecrets.soft-nodefault.get1",
     "b": "openbao.kv1-read.get1",
     "median_diff_ms_a_minus_b": -65.2847,
     "ci95": [
@@ -5779,7 +5779,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft.get1big",
+   "a": "fastsecrets.soft.get1big",
    "b": "gopass.age-agent.get1big",
    "shape": "get1big",
    "a_med": 2.9335625,
@@ -5791,7 +5791,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get1big",
+    "a": "fastsecrets.soft.get1big",
     "b": "gopass.age-agent.get1big",
     "median_diff_ms_a_minus_b": -4.7144,
     "ci95": [
@@ -5823,7 +5823,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft-nodefault.get1big",
+   "a": "fastsecrets.soft-nodefault.get1big",
    "b": "gopass.age-agent.get1big",
    "shape": "get1big",
    "a_med": 1.9847709999999998,
@@ -5835,7 +5835,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get1big",
+    "a": "fastsecrets.soft-nodefault.get1big",
     "b": "gopass.age-agent.get1big",
     "median_diff_ms_a_minus_b": -5.6383,
     "ci95": [
@@ -5867,7 +5867,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft.get5",
+   "a": "fastsecrets.soft.get5",
    "b": "gopass.age-agent.get5",
    "shape": "get5",
    "a_med": 2.95125,
@@ -5881,7 +5881,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.get5",
+    "a": "fastsecrets.soft.get5",
     "b": "gopass.age-agent.get5",
     "median_diff_ms_a_minus_b": -39.6939,
     "ci95": [
@@ -5915,7 +5915,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft-nodefault.get5",
+   "a": "fastsecrets.soft-nodefault.get5",
    "b": "gopass.age-agent.get5",
    "shape": "get5",
    "a_med": 1.9967705,
@@ -5929,7 +5929,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.get5",
+    "a": "fastsecrets.soft-nodefault.get5",
     "b": "gopass.age-agent.get5",
     "median_diff_ms_a_minus_b": -40.6289,
     "ci95": [
@@ -5963,7 +5963,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft.run1",
+   "a": "fastsecrets.soft.run1",
    "b": "gopass.age-agent.run1",
    "shape": "run1",
    "a_med": 4.2790625,
@@ -5975,7 +5975,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.run1",
+    "a": "fastsecrets.soft.run1",
     "b": "gopass.age-agent.run1",
     "median_diff_ms_a_minus_b": -5.4017,
     "ci95": [
@@ -6007,7 +6007,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft.run1",
+   "a": "fastsecrets.soft.run1",
    "b": "psst.password.run1",
    "shape": "run1",
    "a_med": 4.2790625,
@@ -6019,7 +6019,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.run1",
+    "a": "fastsecrets.soft.run1",
     "b": "psst.password.run1",
     "median_diff_ms_a_minus_b": -14.3405,
     "ci95": [
@@ -6051,7 +6051,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft-nodefault.run1",
+   "a": "fastsecrets.soft-nodefault.run1",
    "b": "gopass.age-agent.run1",
    "shape": "run1",
    "a_med": 3.3804585,
@@ -6063,7 +6063,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.run1",
+    "a": "fastsecrets.soft-nodefault.run1",
     "b": "gopass.age-agent.run1",
     "median_diff_ms_a_minus_b": -6.3245,
     "ci95": [
@@ -6095,7 +6095,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft-nodefault.run1",
+   "a": "fastsecrets.soft-nodefault.run1",
    "b": "psst.password.run1",
    "shape": "run1",
    "a_med": 3.3804585,
@@ -6107,7 +6107,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.run1",
+    "a": "fastsecrets.soft-nodefault.run1",
     "b": "psst.password.run1",
     "median_diff_ms_a_minus_b": -15.2598,
     "ci95": [
@@ -6139,7 +6139,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft.miss",
+   "a": "fastsecrets.soft.miss",
    "b": "gopass.age-agent.miss",
    "shape": "miss",
    "a_med": 2.7362919999999997,
@@ -6151,7 +6151,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.miss",
+    "a": "fastsecrets.soft.miss",
     "b": "gopass.age-agent.miss",
     "median_diff_ms_a_minus_b": -4.6181,
     "ci95": [
@@ -6183,7 +6183,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft.miss",
+   "a": "fastsecrets.soft.miss",
    "b": "vault.kv1-read.miss",
    "shape": "miss",
    "a_med": 2.7362919999999997,
@@ -6195,7 +6195,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.miss",
+    "a": "fastsecrets.soft.miss",
     "b": "vault.kv1-read.miss",
     "median_diff_ms_a_minus_b": -38.2216,
     "ci95": [
@@ -6227,7 +6227,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft.miss",
+   "a": "fastsecrets.soft.miss",
    "b": "openbao.kv1-read.miss",
    "shape": "miss",
    "a_med": 2.7362919999999997,
@@ -6239,7 +6239,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.miss",
+    "a": "fastsecrets.soft.miss",
     "b": "openbao.kv1-read.miss",
     "median_diff_ms_a_minus_b": -64.526,
     "ci95": [
@@ -6271,7 +6271,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft-nodefault.miss",
+   "a": "fastsecrets.soft-nodefault.miss",
    "b": "gopass.age-agent.miss",
    "shape": "miss",
    "a_med": 1.8251045000000001,
@@ -6283,7 +6283,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.miss",
+    "a": "fastsecrets.soft-nodefault.miss",
     "b": "gopass.age-agent.miss",
     "median_diff_ms_a_minus_b": -5.5345,
     "ci95": [
@@ -6315,7 +6315,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft-nodefault.miss",
+   "a": "fastsecrets.soft-nodefault.miss",
    "b": "vault.kv1-read.miss",
    "shape": "miss",
    "a_med": 1.8251045000000001,
@@ -6327,7 +6327,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.miss",
+    "a": "fastsecrets.soft-nodefault.miss",
     "b": "vault.kv1-read.miss",
     "median_diff_ms_a_minus_b": -39.1487,
     "ci95": [
@@ -6359,7 +6359,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft-nodefault.miss",
+   "a": "fastsecrets.soft-nodefault.miss",
    "b": "openbao.kv1-read.miss",
    "shape": "miss",
    "a_med": 1.8251045000000001,
@@ -6371,7 +6371,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.miss",
+    "a": "fastsecrets.soft-nodefault.miss",
     "b": "openbao.kv1-read.miss",
     "median_diff_ms_a_minus_b": -65.4522,
     "ci95": [
@@ -6403,7 +6403,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft.run1-masked",
+   "a": "fastsecrets.soft.run1-masked",
    "b": "psst.password.run1-masked",
    "shape": "run1-masked",
    "a_med": 5.0275,
@@ -6415,7 +6415,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft.run1-masked",
+    "a": "fastsecrets.soft.run1-masked",
     "b": "psst.password.run1-masked",
     "median_diff_ms_a_minus_b": -14.0702,
     "ci95": [
@@ -6447,7 +6447,7 @@
   },
   {
    "section": "soft-vs-other",
-   "a": "secrets-fast.soft-nodefault.run1-masked",
+   "a": "fastsecrets.soft-nodefault.run1-masked",
    "b": "psst.password.run1-masked",
    "shape": "run1-masked",
    "a_med": 4.024062,
@@ -6459,7 +6459,7 @@
    "a_rtype": null,
    "b_rtype": null,
    "stats": {
-    "a": "secrets-fast.soft-nodefault.run1-masked",
+    "a": "fastsecrets.soft-nodefault.run1-masked",
     "b": "psst.password.run1-masked",
     "median_diff_ms_a_minus_b": -15.063,
     "ci95": [
@@ -6491,7 +6491,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.get1",
+   "a": "fastsecrets.se-tag.get1",
    "b": "fnox.se-tag.get1",
    "shape": "get1",
    "a_med": 8.5156665,
@@ -6503,7 +6503,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.get1",
+    "a": "fastsecrets.se-tag.get1",
     "b": "fnox.se-tag.get1",
     "median_diff_ms_a_minus_b": -7.7367,
     "ci95": [
@@ -6535,7 +6535,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.get1",
+   "a": "fastsecrets.se-tag.get1",
    "b": "sops.se-tag.get1",
    "shape": "get1",
    "a_med": 8.5156665,
@@ -6547,7 +6547,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.get1",
+    "a": "fastsecrets.se-tag.get1",
     "b": "sops.se-tag.get1",
     "median_diff_ms_a_minus_b": -15.0502,
     "ci95": [
@@ -6579,7 +6579,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.get1",
+   "a": "fastsecrets.se-tag.get1",
    "b": "fnox.se-tagv2.get1",
    "shape": "get1",
    "a_med": 8.5156665,
@@ -6591,7 +6591,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tag.get1",
+    "a": "fastsecrets.se-tag.get1",
     "b": "fnox.se-tagv2.get1",
     "median_diff_ms_a_minus_b": -7.7582,
     "ci95": [
@@ -6623,7 +6623,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.get1",
+   "a": "fastsecrets.se-tag.get1",
    "b": "sops.se-tagv2.get1",
    "shape": "get1",
    "a_med": 8.5156665,
@@ -6635,7 +6635,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tag.get1",
+    "a": "fastsecrets.se-tag.get1",
     "b": "sops.se-tagv2.get1",
     "median_diff_ms_a_minus_b": -15.0593,
     "ci95": [
@@ -6667,7 +6667,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.get1",
+   "a": "fastsecrets.se-p256tag.get1",
    "b": "fnox.se-tag.get1",
    "shape": "get1",
    "a_med": 8.5355415,
@@ -6679,7 +6679,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.get1",
+    "a": "fastsecrets.se-p256tag.get1",
     "b": "fnox.se-tag.get1",
     "median_diff_ms_a_minus_b": -7.7369,
     "ci95": [
@@ -6711,7 +6711,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.get1",
+   "a": "fastsecrets.se-p256tag.get1",
    "b": "sops.se-tag.get1",
    "shape": "get1",
    "a_med": 8.5355415,
@@ -6723,7 +6723,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.get1",
+    "a": "fastsecrets.se-p256tag.get1",
     "b": "sops.se-tag.get1",
     "median_diff_ms_a_minus_b": -14.9981,
     "ci95": [
@@ -6755,7 +6755,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.get1",
+   "a": "fastsecrets.se-p256tag.get1",
    "b": "fnox.se-tagv2.get1",
    "shape": "get1",
    "a_med": 8.5355415,
@@ -6767,7 +6767,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-p256tag.get1",
+    "a": "fastsecrets.se-p256tag.get1",
     "b": "fnox.se-tagv2.get1",
     "median_diff_ms_a_minus_b": -7.7525,
     "ci95": [
@@ -6799,7 +6799,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.get1",
+   "a": "fastsecrets.se-p256tag.get1",
    "b": "sops.se-tagv2.get1",
    "shape": "get1",
    "a_med": 8.5355415,
@@ -6811,7 +6811,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-p256tag.get1",
+    "a": "fastsecrets.se-p256tag.get1",
     "b": "sops.se-tagv2.get1",
     "median_diff_ms_a_minus_b": -15.0371,
     "ci95": [
@@ -6843,7 +6843,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.get1",
+   "a": "fastsecrets.se-tagv2.get1",
    "b": "fnox.se-tag.get1",
    "shape": "get1",
    "a_med": 8.5592085,
@@ -6855,7 +6855,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.get1",
+    "a": "fastsecrets.se-tagv2.get1",
     "b": "fnox.se-tag.get1",
     "median_diff_ms_a_minus_b": -7.7553,
     "ci95": [
@@ -6887,7 +6887,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.get1",
+   "a": "fastsecrets.se-tagv2.get1",
    "b": "sops.se-tag.get1",
    "shape": "get1",
    "a_med": 8.5592085,
@@ -6899,7 +6899,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.get1",
+    "a": "fastsecrets.se-tagv2.get1",
     "b": "sops.se-tag.get1",
     "median_diff_ms_a_minus_b": -15.0392,
     "ci95": [
@@ -6931,7 +6931,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.get1",
+   "a": "fastsecrets.se-tagv2.get1",
    "b": "fnox.se-tagv2.get1",
    "shape": "get1",
    "a_med": 8.5592085,
@@ -6943,7 +6943,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tagv2.get1",
+    "a": "fastsecrets.se-tagv2.get1",
     "b": "fnox.se-tagv2.get1",
     "median_diff_ms_a_minus_b": -7.7606,
     "ci95": [
@@ -6975,7 +6975,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.get1",
+   "a": "fastsecrets.se-tagv2.get1",
    "b": "sops.se-tagv2.get1",
    "shape": "get1",
    "a_med": 8.5592085,
@@ -6987,7 +6987,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tagv2.get1",
+    "a": "fastsecrets.se-tagv2.get1",
     "b": "sops.se-tagv2.get1",
     "median_diff_ms_a_minus_b": -15.0258,
     "ci95": [
@@ -7019,7 +7019,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.get5",
+   "a": "fastsecrets.se-tag.get5",
    "b": "fnox.se-tag.get5",
    "shape": "get5",
    "a_med": 8.5906045,
@@ -7031,7 +7031,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.get5",
+    "a": "fastsecrets.se-tag.get5",
     "b": "fnox.se-tag.get5",
     "median_diff_ms_a_minus_b": -47.1522,
     "ci95": [
@@ -7063,7 +7063,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.get5",
+   "a": "fastsecrets.se-tag.get5",
    "b": "fnox.se-tagv2.get5",
    "shape": "get5",
    "a_med": 8.5906045,
@@ -7075,7 +7075,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tag.get5",
+    "a": "fastsecrets.se-tag.get5",
     "b": "fnox.se-tagv2.get5",
     "median_diff_ms_a_minus_b": -47.1156,
     "ci95": [
@@ -7107,7 +7107,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.get5",
+   "a": "fastsecrets.se-p256tag.get5",
    "b": "fnox.se-tag.get5",
    "shape": "get5",
    "a_med": 8.5530835,
@@ -7119,7 +7119,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.get5",
+    "a": "fastsecrets.se-p256tag.get5",
     "b": "fnox.se-tag.get5",
     "median_diff_ms_a_minus_b": -47.1817,
     "ci95": [
@@ -7151,7 +7151,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.get5",
+   "a": "fastsecrets.se-p256tag.get5",
    "b": "fnox.se-tagv2.get5",
    "shape": "get5",
    "a_med": 8.5530835,
@@ -7163,7 +7163,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-p256tag.get5",
+    "a": "fastsecrets.se-p256tag.get5",
     "b": "fnox.se-tagv2.get5",
     "median_diff_ms_a_minus_b": -47.1544,
     "ci95": [
@@ -7195,7 +7195,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.get5",
+   "a": "fastsecrets.se-tagv2.get5",
    "b": "fnox.se-tag.get5",
    "shape": "get5",
    "a_med": 8.497666500000001,
@@ -7207,7 +7207,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.get5",
+    "a": "fastsecrets.se-tagv2.get5",
     "b": "fnox.se-tag.get5",
     "median_diff_ms_a_minus_b": -47.1952,
     "ci95": [
@@ -7239,7 +7239,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.get5",
+   "a": "fastsecrets.se-tagv2.get5",
    "b": "fnox.se-tagv2.get5",
    "shape": "get5",
    "a_med": 8.497666500000001,
@@ -7251,7 +7251,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tagv2.get5",
+    "a": "fastsecrets.se-tagv2.get5",
     "b": "fnox.se-tagv2.get5",
     "median_diff_ms_a_minus_b": -47.178,
     "ci95": [
@@ -7283,7 +7283,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.get1big",
+   "a": "fastsecrets.se-tag.get1big",
    "b": "fnox.se-tag.get1big",
    "shape": "get1big",
    "a_med": 8.531542,
@@ -7295,7 +7295,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.get1big",
+    "a": "fastsecrets.se-tag.get1big",
     "b": "fnox.se-tag.get1big",
     "median_diff_ms_a_minus_b": -7.7857,
     "ci95": [
@@ -7327,7 +7327,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.get1big",
+   "a": "fastsecrets.se-tag.get1big",
    "b": "sops.se-tag.get1big",
    "shape": "get1big",
    "a_med": 8.531542,
@@ -7339,7 +7339,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.get1big",
+    "a": "fastsecrets.se-tag.get1big",
     "b": "sops.se-tag.get1big",
     "median_diff_ms_a_minus_b": -15.05,
     "ci95": [
@@ -7371,7 +7371,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.get1big",
+   "a": "fastsecrets.se-tag.get1big",
    "b": "fnox.se-tagv2.get1big",
    "shape": "get1big",
    "a_med": 8.531542,
@@ -7383,7 +7383,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tag.get1big",
+    "a": "fastsecrets.se-tag.get1big",
     "b": "fnox.se-tagv2.get1big",
     "median_diff_ms_a_minus_b": -7.7631,
     "ci95": [
@@ -7415,7 +7415,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.get1big",
+   "a": "fastsecrets.se-tag.get1big",
    "b": "sops.se-tagv2.get1big",
    "shape": "get1big",
    "a_med": 8.531542,
@@ -7427,7 +7427,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tag.get1big",
+    "a": "fastsecrets.se-tag.get1big",
     "b": "sops.se-tagv2.get1big",
     "median_diff_ms_a_minus_b": -15.0819,
     "ci95": [
@@ -7459,7 +7459,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.get1big",
+   "a": "fastsecrets.se-p256tag.get1big",
    "b": "fnox.se-tag.get1big",
    "shape": "get1big",
    "a_med": 8.509604,
@@ -7471,7 +7471,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.get1big",
+    "a": "fastsecrets.se-p256tag.get1big",
     "b": "fnox.se-tag.get1big",
     "median_diff_ms_a_minus_b": -7.7756,
     "ci95": [
@@ -7503,7 +7503,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.get1big",
+   "a": "fastsecrets.se-p256tag.get1big",
    "b": "sops.se-tag.get1big",
    "shape": "get1big",
    "a_med": 8.509604,
@@ -7515,7 +7515,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.get1big",
+    "a": "fastsecrets.se-p256tag.get1big",
     "b": "sops.se-tag.get1big",
     "median_diff_ms_a_minus_b": -15.051,
     "ci95": [
@@ -7547,7 +7547,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.get1big",
+   "a": "fastsecrets.se-p256tag.get1big",
    "b": "fnox.se-tagv2.get1big",
    "shape": "get1big",
    "a_med": 8.509604,
@@ -7559,7 +7559,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-p256tag.get1big",
+    "a": "fastsecrets.se-p256tag.get1big",
     "b": "fnox.se-tagv2.get1big",
     "median_diff_ms_a_minus_b": -7.7734,
     "ci95": [
@@ -7591,7 +7591,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.get1big",
+   "a": "fastsecrets.se-p256tag.get1big",
    "b": "sops.se-tagv2.get1big",
    "shape": "get1big",
    "a_med": 8.509604,
@@ -7603,7 +7603,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-p256tag.get1big",
+    "a": "fastsecrets.se-p256tag.get1big",
     "b": "sops.se-tagv2.get1big",
     "median_diff_ms_a_minus_b": -15.0799,
     "ci95": [
@@ -7635,7 +7635,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.get1big",
+   "a": "fastsecrets.se-tagv2.get1big",
    "b": "fnox.se-tag.get1big",
    "shape": "get1big",
    "a_med": 8.539813,
@@ -7647,7 +7647,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.get1big",
+    "a": "fastsecrets.se-tagv2.get1big",
     "b": "fnox.se-tag.get1big",
     "median_diff_ms_a_minus_b": -7.7632,
     "ci95": [
@@ -7679,7 +7679,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.get1big",
+   "a": "fastsecrets.se-tagv2.get1big",
    "b": "sops.se-tag.get1big",
    "shape": "get1big",
    "a_med": 8.539813,
@@ -7691,7 +7691,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.get1big",
+    "a": "fastsecrets.se-tagv2.get1big",
     "b": "sops.se-tag.get1big",
     "median_diff_ms_a_minus_b": -15.0289,
     "ci95": [
@@ -7723,7 +7723,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.get1big",
+   "a": "fastsecrets.se-tagv2.get1big",
    "b": "fnox.se-tagv2.get1big",
    "shape": "get1big",
    "a_med": 8.539813,
@@ -7735,7 +7735,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tagv2.get1big",
+    "a": "fastsecrets.se-tagv2.get1big",
     "b": "fnox.se-tagv2.get1big",
     "median_diff_ms_a_minus_b": -7.7579,
     "ci95": [
@@ -7767,7 +7767,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.get1big",
+   "a": "fastsecrets.se-tagv2.get1big",
    "b": "sops.se-tagv2.get1big",
    "shape": "get1big",
    "a_med": 8.539813,
@@ -7779,7 +7779,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tagv2.get1big",
+    "a": "fastsecrets.se-tagv2.get1big",
     "b": "sops.se-tagv2.get1big",
     "median_diff_ms_a_minus_b": -15.0476,
     "ci95": [
@@ -7811,7 +7811,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.miss",
+   "a": "fastsecrets.se-tag.miss",
    "b": "fnox.se-tag.miss",
    "shape": "miss",
    "a_med": 2.7787295,
@@ -7823,7 +7823,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.miss",
+    "a": "fastsecrets.se-tag.miss",
     "b": "fnox.se-tag.miss",
     "median_diff_ms_a_minus_b": -2.9083,
     "ci95": [
@@ -7855,7 +7855,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.miss",
+   "a": "fastsecrets.se-tag.miss",
    "b": "sops.se-tag.miss",
    "shape": "miss",
    "a_med": 2.7787295,
@@ -7867,7 +7867,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.miss",
+    "a": "fastsecrets.se-tag.miss",
     "b": "sops.se-tag.miss",
     "median_diff_ms_a_minus_b": -20.8723,
     "ci95": [
@@ -7899,7 +7899,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.miss",
+   "a": "fastsecrets.se-tag.miss",
    "b": "fnox.se-tagv2.miss",
    "shape": "miss",
    "a_med": 2.7787295,
@@ -7911,7 +7911,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tag.miss",
+    "a": "fastsecrets.se-tag.miss",
     "b": "fnox.se-tagv2.miss",
     "median_diff_ms_a_minus_b": -2.9205,
     "ci95": [
@@ -7943,7 +7943,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.miss",
+   "a": "fastsecrets.se-tag.miss",
    "b": "sops.se-tagv2.miss",
    "shape": "miss",
    "a_med": 2.7787295,
@@ -7955,7 +7955,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tag.miss",
+    "a": "fastsecrets.se-tag.miss",
     "b": "sops.se-tagv2.miss",
     "median_diff_ms_a_minus_b": -20.8907,
     "ci95": [
@@ -7987,7 +7987,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.miss",
+   "a": "fastsecrets.se-p256tag.miss",
    "b": "fnox.se-tag.miss",
    "shape": "miss",
    "a_med": 2.773479,
@@ -7999,7 +7999,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.miss",
+    "a": "fastsecrets.se-p256tag.miss",
     "b": "fnox.se-tag.miss",
     "median_diff_ms_a_minus_b": -2.9038,
     "ci95": [
@@ -8031,7 +8031,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.miss",
+   "a": "fastsecrets.se-p256tag.miss",
    "b": "sops.se-tag.miss",
    "shape": "miss",
    "a_med": 2.773479,
@@ -8043,7 +8043,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.miss",
+    "a": "fastsecrets.se-p256tag.miss",
     "b": "sops.se-tag.miss",
     "median_diff_ms_a_minus_b": -20.8772,
     "ci95": [
@@ -8075,7 +8075,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.miss",
+   "a": "fastsecrets.se-p256tag.miss",
    "b": "fnox.se-tagv2.miss",
    "shape": "miss",
    "a_med": 2.773479,
@@ -8087,7 +8087,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-p256tag.miss",
+    "a": "fastsecrets.se-p256tag.miss",
     "b": "fnox.se-tagv2.miss",
     "median_diff_ms_a_minus_b": -2.9191,
     "ci95": [
@@ -8119,7 +8119,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.miss",
+   "a": "fastsecrets.se-p256tag.miss",
    "b": "sops.se-tagv2.miss",
    "shape": "miss",
    "a_med": 2.773479,
@@ -8131,7 +8131,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-p256tag.miss",
+    "a": "fastsecrets.se-p256tag.miss",
     "b": "sops.se-tagv2.miss",
     "median_diff_ms_a_minus_b": -20.9098,
     "ci95": [
@@ -8163,7 +8163,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.miss",
+   "a": "fastsecrets.se-tagv2.miss",
    "b": "fnox.se-tag.miss",
    "shape": "miss",
    "a_med": 2.7787084999999996,
@@ -8175,7 +8175,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.miss",
+    "a": "fastsecrets.se-tagv2.miss",
     "b": "fnox.se-tag.miss",
     "median_diff_ms_a_minus_b": -2.9166,
     "ci95": [
@@ -8207,7 +8207,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.miss",
+   "a": "fastsecrets.se-tagv2.miss",
    "b": "sops.se-tag.miss",
    "shape": "miss",
    "a_med": 2.7787084999999996,
@@ -8219,7 +8219,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.miss",
+    "a": "fastsecrets.se-tagv2.miss",
     "b": "sops.se-tag.miss",
     "median_diff_ms_a_minus_b": -20.8607,
     "ci95": [
@@ -8251,7 +8251,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.miss",
+   "a": "fastsecrets.se-tagv2.miss",
    "b": "fnox.se-tagv2.miss",
    "shape": "miss",
    "a_med": 2.7787084999999996,
@@ -8263,7 +8263,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tagv2.miss",
+    "a": "fastsecrets.se-tagv2.miss",
     "b": "fnox.se-tagv2.miss",
     "median_diff_ms_a_minus_b": -2.9139,
     "ci95": [
@@ -8295,7 +8295,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.miss",
+   "a": "fastsecrets.se-tagv2.miss",
    "b": "sops.se-tagv2.miss",
    "shape": "miss",
    "a_med": 2.7787084999999996,
@@ -8307,7 +8307,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tagv2.miss",
+    "a": "fastsecrets.se-tagv2.miss",
     "b": "sops.se-tagv2.miss",
     "median_diff_ms_a_minus_b": -20.896,
     "ci95": [
@@ -8339,7 +8339,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.run1",
+   "a": "fastsecrets.se-tag.run1",
    "b": "fnox.se-tag.run1",
    "shape": "run1",
    "a_med": 9.9115415,
@@ -8351,7 +8351,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.run1",
+    "a": "fastsecrets.se-tag.run1",
     "b": "fnox.se-tag.run1",
     "median_diff_ms_a_minus_b": -7.9359,
     "ci95": [
@@ -8383,7 +8383,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.run1",
+   "a": "fastsecrets.se-tag.run1",
    "b": "sops.se-tag.run1",
    "shape": "run1",
    "a_med": 9.9115415,
@@ -8395,7 +8395,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.run1",
+    "a": "fastsecrets.se-tag.run1",
     "b": "sops.se-tag.run1",
     "median_diff_ms_a_minus_b": -17.5535,
     "ci95": [
@@ -8427,7 +8427,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.run1",
+   "a": "fastsecrets.se-tag.run1",
    "b": "fnox.se-tagv2.run1",
    "shape": "run1",
    "a_med": 9.9115415,
@@ -8439,7 +8439,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tag.run1",
+    "a": "fastsecrets.se-tag.run1",
     "b": "fnox.se-tagv2.run1",
     "median_diff_ms_a_minus_b": -7.947,
     "ci95": [
@@ -8471,7 +8471,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.run1",
+   "a": "fastsecrets.se-tag.run1",
    "b": "sops.se-tagv2.run1",
    "shape": "run1",
    "a_med": 9.9115415,
@@ -8483,7 +8483,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tag.run1",
+    "a": "fastsecrets.se-tag.run1",
     "b": "sops.se-tagv2.run1",
     "median_diff_ms_a_minus_b": -17.5619,
     "ci95": [
@@ -8515,7 +8515,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.run1",
+   "a": "fastsecrets.se-p256tag.run1",
    "b": "fnox.se-tag.run1",
    "shape": "run1",
    "a_med": 9.936729,
@@ -8527,7 +8527,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.run1",
+    "a": "fastsecrets.se-p256tag.run1",
     "b": "fnox.se-tag.run1",
     "median_diff_ms_a_minus_b": -7.924,
     "ci95": [
@@ -8559,7 +8559,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.run1",
+   "a": "fastsecrets.se-p256tag.run1",
    "b": "sops.se-tag.run1",
    "shape": "run1",
    "a_med": 9.936729,
@@ -8571,7 +8571,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.run1",
+    "a": "fastsecrets.se-p256tag.run1",
     "b": "sops.se-tag.run1",
     "median_diff_ms_a_minus_b": -17.5072,
     "ci95": [
@@ -8603,7 +8603,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.run1",
+   "a": "fastsecrets.se-p256tag.run1",
    "b": "fnox.se-tagv2.run1",
    "shape": "run1",
    "a_med": 9.936729,
@@ -8615,7 +8615,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-p256tag.run1",
+    "a": "fastsecrets.se-p256tag.run1",
     "b": "fnox.se-tagv2.run1",
     "median_diff_ms_a_minus_b": -7.9456,
     "ci95": [
@@ -8647,7 +8647,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.run1",
+   "a": "fastsecrets.se-p256tag.run1",
    "b": "sops.se-tagv2.run1",
    "shape": "run1",
    "a_med": 9.936729,
@@ -8659,7 +8659,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-p256tag.run1",
+    "a": "fastsecrets.se-p256tag.run1",
     "b": "sops.se-tagv2.run1",
     "median_diff_ms_a_minus_b": -17.5221,
     "ci95": [
@@ -8691,7 +8691,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.run1",
+   "a": "fastsecrets.se-tagv2.run1",
    "b": "fnox.se-tag.run1",
    "shape": "run1",
    "a_med": 9.931604,
@@ -8703,7 +8703,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.run1",
+    "a": "fastsecrets.se-tagv2.run1",
     "b": "fnox.se-tag.run1",
     "median_diff_ms_a_minus_b": -7.9374,
     "ci95": [
@@ -8735,7 +8735,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.run1",
+   "a": "fastsecrets.se-tagv2.run1",
    "b": "sops.se-tag.run1",
    "shape": "run1",
    "a_med": 9.931604,
@@ -8747,7 +8747,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.run1",
+    "a": "fastsecrets.se-tagv2.run1",
     "b": "sops.se-tag.run1",
     "median_diff_ms_a_minus_b": -17.5199,
     "ci95": [
@@ -8779,7 +8779,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.run1",
+   "a": "fastsecrets.se-tagv2.run1",
    "b": "fnox.se-tagv2.run1",
    "shape": "run1",
    "a_med": 9.931604,
@@ -8791,7 +8791,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tagv2.run1",
+    "a": "fastsecrets.se-tagv2.run1",
     "b": "fnox.se-tagv2.run1",
     "median_diff_ms_a_minus_b": -7.9523,
     "ci95": [
@@ -8823,7 +8823,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.run1",
+   "a": "fastsecrets.se-tagv2.run1",
    "b": "sops.se-tagv2.run1",
    "shape": "run1",
    "a_med": 9.931604,
@@ -8835,7 +8835,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tagv2.run1",
+    "a": "fastsecrets.se-tagv2.run1",
     "b": "sops.se-tagv2.run1",
     "median_diff_ms_a_minus_b": -17.5479,
     "ci95": [
@@ -8867,7 +8867,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.run5",
+   "a": "fastsecrets.se-tag.run5",
    "b": "fnox.se-tag.run5",
    "shape": "run5",
    "a_med": 9.963937,
@@ -8879,7 +8879,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.run5",
+    "a": "fastsecrets.se-tag.run5",
     "b": "fnox.se-tag.run5",
     "median_diff_ms_a_minus_b": -47.2991,
     "ci95": [
@@ -8911,7 +8911,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.run5",
+   "a": "fastsecrets.se-tag.run5",
    "b": "fnox.se-tagv2.run5",
    "shape": "run5",
    "a_med": 9.963937,
@@ -8923,7 +8923,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tag.run5",
+    "a": "fastsecrets.se-tag.run5",
     "b": "fnox.se-tagv2.run5",
     "median_diff_ms_a_minus_b": -47.227,
     "ci95": [
@@ -8955,7 +8955,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.run5",
+   "a": "fastsecrets.se-p256tag.run5",
    "b": "fnox.se-tag.run5",
    "shape": "run5",
    "a_med": 9.9320415,
@@ -8967,7 +8967,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.run5",
+    "a": "fastsecrets.se-p256tag.run5",
     "b": "fnox.se-tag.run5",
     "median_diff_ms_a_minus_b": -47.3184,
     "ci95": [
@@ -8999,7 +8999,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.run5",
+   "a": "fastsecrets.se-p256tag.run5",
    "b": "fnox.se-tagv2.run5",
    "shape": "run5",
    "a_med": 9.9320415,
@@ -9011,7 +9011,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-p256tag.run5",
+    "a": "fastsecrets.se-p256tag.run5",
     "b": "fnox.se-tagv2.run5",
     "median_diff_ms_a_minus_b": -47.2875,
     "ci95": [
@@ -9043,7 +9043,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.run5",
+   "a": "fastsecrets.se-tagv2.run5",
    "b": "fnox.se-tag.run5",
    "shape": "run5",
    "a_med": 9.96075,
@@ -9055,7 +9055,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.run5",
+    "a": "fastsecrets.se-tagv2.run5",
     "b": "fnox.se-tag.run5",
     "median_diff_ms_a_minus_b": -47.3156,
     "ci95": [
@@ -9087,7 +9087,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.run5",
+   "a": "fastsecrets.se-tagv2.run5",
    "b": "fnox.se-tagv2.run5",
    "shape": "run5",
    "a_med": 9.96075,
@@ -9099,7 +9099,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tagv2.run5",
+    "a": "fastsecrets.se-tagv2.run5",
     "b": "fnox.se-tagv2.run5",
     "median_diff_ms_a_minus_b": -47.2505,
     "ci95": [
@@ -9131,7 +9131,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.run1-masked",
+   "a": "fastsecrets.se-tag.run1-masked",
    "b": "fnox.se-tag.run1-masked",
    "shape": "run1-masked",
    "a_med": 10.680020500000001,
@@ -9143,7 +9143,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.run1-masked",
+    "a": "fastsecrets.se-tag.run1-masked",
     "b": "fnox.se-tag.run1-masked",
     "median_diff_ms_a_minus_b": -7.2326,
     "ci95": [
@@ -9175,7 +9175,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.run1-masked",
+   "a": "fastsecrets.se-tag.run1-masked",
    "b": "fnox.se-tagv2.run1-masked",
    "shape": "run1-masked",
    "a_med": 10.680020500000001,
@@ -9187,7 +9187,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tag.run1-masked",
+    "a": "fastsecrets.se-tag.run1-masked",
     "b": "fnox.se-tagv2.run1-masked",
     "median_diff_ms_a_minus_b": -7.1971,
     "ci95": [
@@ -9219,7 +9219,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.run1-masked",
+   "a": "fastsecrets.se-p256tag.run1-masked",
    "b": "fnox.se-tag.run1-masked",
    "shape": "run1-masked",
    "a_med": 10.71375,
@@ -9231,7 +9231,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.run1-masked",
+    "a": "fastsecrets.se-p256tag.run1-masked",
     "b": "fnox.se-tag.run1-masked",
     "median_diff_ms_a_minus_b": -7.2191,
     "ci95": [
@@ -9263,7 +9263,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.run1-masked",
+   "a": "fastsecrets.se-p256tag.run1-masked",
    "b": "fnox.se-tagv2.run1-masked",
    "shape": "run1-masked",
    "a_med": 10.71375,
@@ -9275,7 +9275,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-p256tag.run1-masked",
+    "a": "fastsecrets.se-p256tag.run1-masked",
     "b": "fnox.se-tagv2.run1-masked",
     "median_diff_ms_a_minus_b": -7.2143,
     "ci95": [
@@ -9307,7 +9307,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.run1-masked",
+   "a": "fastsecrets.se-tagv2.run1-masked",
    "b": "fnox.se-tag.run1-masked",
    "shape": "run1-masked",
    "a_med": 10.695229,
@@ -9319,7 +9319,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.run1-masked",
+    "a": "fastsecrets.se-tagv2.run1-masked",
     "b": "fnox.se-tag.run1-masked",
     "median_diff_ms_a_minus_b": -7.2255,
     "ci95": [
@@ -9351,7 +9351,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.run1-masked",
+   "a": "fastsecrets.se-tagv2.run1-masked",
    "b": "fnox.se-tagv2.run1-masked",
    "shape": "run1-masked",
    "a_med": 10.695229,
@@ -9363,7 +9363,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tagv2.run1-masked",
+    "a": "fastsecrets.se-tagv2.run1-masked",
     "b": "fnox.se-tagv2.run1-masked",
     "median_diff_ms_a_minus_b": -7.2132,
     "ci95": [
@@ -9395,7 +9395,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.par20",
+   "a": "fastsecrets.se-tag.par20",
    "b": "fnox.se-tag.par20",
    "shape": "par20",
    "a_med": 95.82900000000001,
@@ -9407,7 +9407,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.par20",
+    "a": "fastsecrets.se-tag.par20",
     "b": "fnox.se-tag.par20",
     "median_diff_ms_a_minus_b": -31.7427,
     "ci95": [
@@ -9439,7 +9439,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.par20",
+   "a": "fastsecrets.se-tag.par20",
    "b": "fnox.se-tagv2.par20",
    "shape": "par20",
    "a_med": 95.82900000000001,
@@ -9451,7 +9451,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tag.par20",
+    "a": "fastsecrets.se-tag.par20",
     "b": "fnox.se-tagv2.par20",
     "median_diff_ms_a_minus_b": -31.6215,
     "ci95": [
@@ -9483,7 +9483,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.par20",
+   "a": "fastsecrets.se-p256tag.par20",
    "b": "fnox.se-tag.par20",
    "shape": "par20",
    "a_med": 95.984479,
@@ -9495,7 +9495,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.par20",
+    "a": "fastsecrets.se-p256tag.par20",
     "b": "fnox.se-tag.par20",
     "median_diff_ms_a_minus_b": -31.6685,
     "ci95": [
@@ -9527,7 +9527,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-p256tag.par20",
+   "a": "fastsecrets.se-p256tag.par20",
    "b": "fnox.se-tagv2.par20",
    "shape": "par20",
    "a_med": 95.984479,
@@ -9539,7 +9539,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-p256tag.par20",
+    "a": "fastsecrets.se-p256tag.par20",
     "b": "fnox.se-tagv2.par20",
     "median_diff_ms_a_minus_b": -31.4853,
     "ci95": [
@@ -9571,7 +9571,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.par20",
+   "a": "fastsecrets.se-tagv2.par20",
    "b": "fnox.se-tag.par20",
    "shape": "par20",
    "a_med": 95.86737500000001,
@@ -9583,7 +9583,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.par20",
+    "a": "fastsecrets.se-tagv2.par20",
     "b": "fnox.se-tag.par20",
     "median_diff_ms_a_minus_b": -31.739,
     "ci95": [
@@ -9615,7 +9615,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tagv2.par20",
+   "a": "fastsecrets.se-tagv2.par20",
    "b": "fnox.se-tagv2.par20",
    "shape": "par20",
    "a_med": 95.86737500000001,
@@ -9627,7 +9627,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tagv2",
    "stats": {
-    "a": "secrets-fast.se-tagv2.par20",
+    "a": "fastsecrets.se-tagv2.par20",
     "b": "fnox.se-tagv2.par20",
     "median_diff_ms_a_minus_b": -31.6904,
     "ci95": [
@@ -9659,7 +9659,7 @@
   },
   {
    "section": "chip",
-   "a": "secrets-fast.se-tag.cold",
+   "a": "fastsecrets.se-tag.cold",
    "b": "fnox.se-tag.cold",
    "shape": "cold",
    "a_med": 8.560103999999999,
@@ -9671,7 +9671,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.cold",
+    "a": "fastsecrets.se-tag.cold",
     "b": "fnox.se-tag.cold",
     "median_diff_ms_a_minus_b": -7.392,
     "ci95": [
@@ -9703,7 +9703,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tag.get1",
+   "a": "fastsecrets.se-tag.get1",
    "b": "fnox.se-tag-daemon.get1",
    "shape": "get1",
    "a_med": 8.5156665,
@@ -9715,7 +9715,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.get1",
+    "a": "fastsecrets.se-tag.get1",
     "b": "fnox.se-tag-daemon.get1",
     "median_diff_ms_a_minus_b": 1.4649,
     "ci95": [
@@ -9747,7 +9747,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-p256tag.get1",
+   "a": "fastsecrets.se-p256tag.get1",
    "b": "fnox.se-tag-daemon.get1",
    "shape": "get1",
    "a_med": 8.5355415,
@@ -9759,7 +9759,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.get1",
+    "a": "fastsecrets.se-p256tag.get1",
     "b": "fnox.se-tag-daemon.get1",
     "median_diff_ms_a_minus_b": 1.4756,
     "ci95": [
@@ -9791,7 +9791,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tagv2.get1",
+   "a": "fastsecrets.se-tagv2.get1",
    "b": "fnox.se-tag-daemon.get1",
    "shape": "get1",
    "a_med": 8.5592085,
@@ -9803,7 +9803,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.get1",
+    "a": "fastsecrets.se-tagv2.get1",
     "b": "fnox.se-tag-daemon.get1",
     "median_diff_ms_a_minus_b": 1.4554,
     "ci95": [
@@ -9835,7 +9835,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tag.get5",
+   "a": "fastsecrets.se-tag.get5",
    "b": "fnox.se-tag-daemon.get5",
    "shape": "get5",
    "a_med": 8.5906045,
@@ -9847,7 +9847,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.get5",
+    "a": "fastsecrets.se-tag.get5",
     "b": "fnox.se-tag-daemon.get5",
     "median_diff_ms_a_minus_b": 1.4761,
     "ci95": [
@@ -9879,7 +9879,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-p256tag.get5",
+   "a": "fastsecrets.se-p256tag.get5",
    "b": "fnox.se-tag-daemon.get5",
    "shape": "get5",
    "a_med": 8.5530835,
@@ -9891,7 +9891,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.get5",
+    "a": "fastsecrets.se-p256tag.get5",
     "b": "fnox.se-tag-daemon.get5",
     "median_diff_ms_a_minus_b": 1.49,
     "ci95": [
@@ -9923,7 +9923,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tagv2.get5",
+   "a": "fastsecrets.se-tagv2.get5",
    "b": "fnox.se-tag-daemon.get5",
    "shape": "get5",
    "a_med": 8.497666500000001,
@@ -9935,7 +9935,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.get5",
+    "a": "fastsecrets.se-tagv2.get5",
     "b": "fnox.se-tag-daemon.get5",
     "median_diff_ms_a_minus_b": 1.4615,
     "ci95": [
@@ -9967,7 +9967,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tag.get1big",
+   "a": "fastsecrets.se-tag.get1big",
    "b": "fnox.se-tag-daemon.get1big",
    "shape": "get1big",
    "a_med": 8.531542,
@@ -9979,7 +9979,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.get1big",
+    "a": "fastsecrets.se-tag.get1big",
     "b": "fnox.se-tag-daemon.get1big",
     "median_diff_ms_a_minus_b": 1.4601,
     "ci95": [
@@ -10011,7 +10011,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-p256tag.get1big",
+   "a": "fastsecrets.se-p256tag.get1big",
    "b": "fnox.se-tag-daemon.get1big",
    "shape": "get1big",
    "a_med": 8.509604,
@@ -10023,7 +10023,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.get1big",
+    "a": "fastsecrets.se-p256tag.get1big",
     "b": "fnox.se-tag-daemon.get1big",
     "median_diff_ms_a_minus_b": 1.4496,
     "ci95": [
@@ -10055,7 +10055,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tagv2.get1big",
+   "a": "fastsecrets.se-tagv2.get1big",
    "b": "fnox.se-tag-daemon.get1big",
    "shape": "get1big",
    "a_med": 8.539813,
@@ -10067,7 +10067,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.get1big",
+    "a": "fastsecrets.se-tagv2.get1big",
     "b": "fnox.se-tag-daemon.get1big",
     "median_diff_ms_a_minus_b": 1.4917,
     "ci95": [
@@ -10099,7 +10099,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tag.miss",
+   "a": "fastsecrets.se-tag.miss",
    "b": "fnox.se-tag-daemon.miss",
    "shape": "miss",
    "a_med": 2.7787295,
@@ -10111,7 +10111,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.miss",
+    "a": "fastsecrets.se-tag.miss",
     "b": "fnox.se-tag-daemon.miss",
     "median_diff_ms_a_minus_b": -2.9077,
     "ci95": [
@@ -10143,7 +10143,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-p256tag.miss",
+   "a": "fastsecrets.se-p256tag.miss",
    "b": "fnox.se-tag-daemon.miss",
    "shape": "miss",
    "a_med": 2.773479,
@@ -10155,7 +10155,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.miss",
+    "a": "fastsecrets.se-p256tag.miss",
     "b": "fnox.se-tag-daemon.miss",
     "median_diff_ms_a_minus_b": -2.8884,
     "ci95": [
@@ -10187,7 +10187,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tagv2.miss",
+   "a": "fastsecrets.se-tagv2.miss",
    "b": "fnox.se-tag-daemon.miss",
    "shape": "miss",
    "a_med": 2.7787084999999996,
@@ -10199,7 +10199,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.miss",
+    "a": "fastsecrets.se-tagv2.miss",
     "b": "fnox.se-tag-daemon.miss",
     "median_diff_ms_a_minus_b": -2.8779,
     "ci95": [
@@ -10231,7 +10231,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tag.run1",
+   "a": "fastsecrets.se-tag.run1",
    "b": "fnox.se-tag-daemon.run1",
    "shape": "run1",
    "a_med": 9.9115415,
@@ -10243,7 +10243,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.run1",
+    "a": "fastsecrets.se-tag.run1",
     "b": "fnox.se-tag-daemon.run1",
     "median_diff_ms_a_minus_b": 1.3653,
     "ci95": [
@@ -10275,7 +10275,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-p256tag.run1",
+   "a": "fastsecrets.se-p256tag.run1",
    "b": "fnox.se-tag-daemon.run1",
    "shape": "run1",
    "a_med": 9.936729,
@@ -10287,7 +10287,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.run1",
+    "a": "fastsecrets.se-p256tag.run1",
     "b": "fnox.se-tag-daemon.run1",
     "median_diff_ms_a_minus_b": 1.3833,
     "ci95": [
@@ -10319,7 +10319,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tagv2.run1",
+   "a": "fastsecrets.se-tagv2.run1",
    "b": "fnox.se-tag-daemon.run1",
    "shape": "run1",
    "a_med": 9.931604,
@@ -10331,7 +10331,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.run1",
+    "a": "fastsecrets.se-tagv2.run1",
     "b": "fnox.se-tag-daemon.run1",
     "median_diff_ms_a_minus_b": 1.3714,
     "ci95": [
@@ -10363,7 +10363,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tag.run5",
+   "a": "fastsecrets.se-tag.run5",
    "b": "fnox.se-tag-daemon.run5",
    "shape": "run5",
    "a_med": 9.963937,
@@ -10375,7 +10375,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.run5",
+    "a": "fastsecrets.se-tag.run5",
     "b": "fnox.se-tag-daemon.run5",
     "median_diff_ms_a_minus_b": 1.3764,
     "ci95": [
@@ -10407,7 +10407,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-p256tag.run5",
+   "a": "fastsecrets.se-p256tag.run5",
    "b": "fnox.se-tag-daemon.run5",
    "shape": "run5",
    "a_med": 9.9320415,
@@ -10419,7 +10419,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.run5",
+    "a": "fastsecrets.se-p256tag.run5",
     "b": "fnox.se-tag-daemon.run5",
     "median_diff_ms_a_minus_b": 1.3812,
     "ci95": [
@@ -10451,7 +10451,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tagv2.run5",
+   "a": "fastsecrets.se-tagv2.run5",
    "b": "fnox.se-tag-daemon.run5",
    "shape": "run5",
    "a_med": 9.96075,
@@ -10463,7 +10463,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.run5",
+    "a": "fastsecrets.se-tagv2.run5",
     "b": "fnox.se-tag-daemon.run5",
     "median_diff_ms_a_minus_b": 1.3781,
     "ci95": [
@@ -10495,7 +10495,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tag.run1-masked",
+   "a": "fastsecrets.se-tag.run1-masked",
    "b": "fnox.se-tag-daemon.run1-masked",
    "shape": "run1-masked",
    "a_med": 10.680020500000001,
@@ -10507,7 +10507,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.run1-masked",
+    "a": "fastsecrets.se-tag.run1-masked",
     "b": "fnox.se-tag-daemon.run1-masked",
     "median_diff_ms_a_minus_b": 2.0924,
     "ci95": [
@@ -10539,7 +10539,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-p256tag.run1-masked",
+   "a": "fastsecrets.se-p256tag.run1-masked",
    "b": "fnox.se-tag-daemon.run1-masked",
    "shape": "run1-masked",
    "a_med": 10.71375,
@@ -10551,7 +10551,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.run1-masked",
+    "a": "fastsecrets.se-p256tag.run1-masked",
     "b": "fnox.se-tag-daemon.run1-masked",
     "median_diff_ms_a_minus_b": 2.097,
     "ci95": [
@@ -10583,7 +10583,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tagv2.run1-masked",
+   "a": "fastsecrets.se-tagv2.run1-masked",
    "b": "fnox.se-tag-daemon.run1-masked",
    "shape": "run1-masked",
    "a_med": 10.695229,
@@ -10595,7 +10595,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.run1-masked",
+    "a": "fastsecrets.se-tagv2.run1-masked",
     "b": "fnox.se-tag-daemon.run1-masked",
     "median_diff_ms_a_minus_b": 2.0956,
     "ci95": [
@@ -10627,7 +10627,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tag.par20",
+   "a": "fastsecrets.se-tag.par20",
    "b": "fnox.se-tag-daemon.par20",
    "shape": "par20",
    "a_med": 95.82900000000001,
@@ -10639,7 +10639,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.par20",
+    "a": "fastsecrets.se-tag.par20",
     "b": "fnox.se-tag-daemon.par20",
     "median_diff_ms_a_minus_b": 72.332,
     "ci95": [
@@ -10671,7 +10671,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-p256tag.par20",
+   "a": "fastsecrets.se-p256tag.par20",
    "b": "fnox.se-tag-daemon.par20",
    "shape": "par20",
    "a_med": 95.984479,
@@ -10683,7 +10683,7 @@
    "a_rtype": "p256tag",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-p256tag.par20",
+    "a": "fastsecrets.se-p256tag.par20",
     "b": "fnox.se-tag-daemon.par20",
     "median_diff_ms_a_minus_b": 72.4643,
     "ci95": [
@@ -10715,7 +10715,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tagv2.par20",
+   "a": "fastsecrets.se-tagv2.par20",
    "b": "fnox.se-tag-daemon.par20",
    "shape": "par20",
    "a_med": 95.86737500000001,
@@ -10727,7 +10727,7 @@
    "a_rtype": "p256tagv2",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tagv2.par20",
+    "a": "fastsecrets.se-tagv2.par20",
     "b": "fnox.se-tag-daemon.par20",
     "median_diff_ms_a_minus_b": 72.3876,
     "ci95": [
@@ -10759,7 +10759,7 @@
   },
   {
    "section": "chip-vs-cache",
-   "a": "secrets-fast.se-tag.cold",
+   "a": "fastsecrets.se-tag.cold",
    "b": "fnox.se-tag-daemon.cold",
    "shape": "cold",
    "a_med": 8.560103999999999,
@@ -10771,7 +10771,7 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.cold",
+    "a": "fastsecrets.se-tag.cold",
     "b": "fnox.se-tag-daemon.cold",
     "median_diff_ms_a_minus_b": -64.206,
     "ci95": [
@@ -10803,8 +10803,8 @@
   },
   {
    "section": "anchor",
-   "a": "secrets-fast.se-tag.get1",
-   "b": "secrets-fast.se-p256tag.get1",
+   "a": "fastsecrets.se-tag.get1",
+   "b": "fastsecrets.se-p256tag.get1",
    "shape": "get1",
    "a_med": 8.5156665,
    "b_med": 8.5355415,
@@ -10815,8 +10815,8 @@
    "a_rtype": "piv-p256",
    "b_rtype": "p256tag",
    "stats": {
-    "a": "secrets-fast.se-tag.get1",
-    "b": "secrets-fast.se-p256tag.get1",
+    "a": "fastsecrets.se-tag.get1",
+    "b": "fastsecrets.se-p256tag.get1",
     "median_diff_ms_a_minus_b": -0.009,
     "ci95": [
      -0.0629,

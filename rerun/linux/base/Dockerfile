@@ -1,4 +1,4 @@
-# secretsindex Linux base image (the round-1 recipe): every tool in one image. Network is used at build time only; the benchmark runs with --network none.
+# secrets-index Linux base image (the round-1 recipe): every tool in one image. Network is used at build time only; the benchmark runs with --network none.
 # Vaultwarden publishes no release binaries; the official alpine image carries a static one. Only that file is copied.
 FROM vaultwarden/server:1.37.5-alpine@sha256:bbe684a02d6b0db54256ff88eac9754f4519284a7b26314afc241fd7d0918191 AS vw
 FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
@@ -27,7 +27,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libopengl0 libe
 COPY install/keepassxc.sh /opt/fasb/install/
 RUN bash /opt/fasb/install/keepassxc.sh
 COPY ours /opt/ours
-# secretsindex: round 1 also copied a prebuilt secrets-fast 0.1.0 into /opt/ours; round-2 rows use /opt/sf/secrets-fast
+# secrets-index: round 1 also copied a prebuilt fastsecrets 0.1.0 into /opt/ours; round-2 rows use /opt/sf/fastsecrets
 # (built from source in ../r2/Dockerfile), so /opt/ours now holds only the bash tool (bin/, VERSION, GIT_COMMIT).
 RUN chmod -R a+rX /opt/ours && mkdir -p /bench /out && chown 1000:1000 /bench /out
 COPY runner.py /bench/runner.py

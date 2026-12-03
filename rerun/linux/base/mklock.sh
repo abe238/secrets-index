@@ -11,8 +11,8 @@ lock = {
   {"image": "vaultwarden/server:1.37.5-alpine", "digest": "sha256:bbe684a02d6b0db54256ff88eac9754f4519284a7b26314afc241fd7d0918191",
    "use": "only /vaultwarden (static binary) is copied; Vaultwarden publishes no release binaries", "binary_sha256": sha("/opt/tools/bin/vaultwarden")}],
  "ours": [
-  {"tool": "secrets-fast", "version": "0.1.0", "source": "round 1: the author's musl build; secretsindex rerun: not installed (round-2 rows use /opt/sf/secrets-fast)", "sha256": sha("/opt/ours/secrets-fast") if os.path.exists("/opt/ours/secrets-fast") else None},
-  {"tool": "secrets (bash CLI)", "version": open("/opt/ours/VERSION").read().strip(), "source": "git archive bin VERSION of the product repo (secretsindex: rerun/linux/fetch_product.sh)", "git_commit": open("/opt/ours/GIT_COMMIT").read().strip() if os.path.exists("/opt/ours/GIT_COMMIT") else "b2d458019b4f6da57371651e226605b8ee7d6d77 (round 1)"}],
+  {"tool": "fastsecrets", "version": "0.1.0", "source": "round 1: the author's musl build; secrets-index rerun: not installed (round-2 rows use /opt/sf/fastsecrets)", "sha256": sha("/opt/ours/fastsecrets") if os.path.exists("/opt/ours/fastsecrets") else None},
+  {"tool": "secrets (bash CLI)", "version": open("/opt/ours/VERSION").read().strip(), "source": "git archive bin VERSION of the product repo (secrets-index: rerun/linux/fetch_product.sh)", "git_commit": open("/opt/ours/GIT_COMMIT").read().strip() if os.path.exists("/opt/ours/GIT_COMMIT") else "b2d458019b4f6da57371651e226605b8ee7d6d77 (round 1)"}],
  "artifacts": arts,
  "npm": [{"tool": "psst-cli", "version": "0.7.1", "installed_with": "bun install -g --ignore-scripts psst-cli@0.7.1 (dependencies resolved by bun at build time; the registry tarball sha256 is in artifacts)"}],
  "distro_packages": {n: dpkg(n) for n in ("pass", "gnupg", "curl", "jq", "python3", "bash", "perl", "keepassxc", "strace", "openssl")},

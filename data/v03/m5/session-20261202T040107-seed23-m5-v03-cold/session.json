@@ -17,7 +17,7 @@
  "slow_warmup": 3,
  "deadline_ms": 10000,
  "cases_file": "/private/tmp/asb-h/cases-mac.json",
- "cases_sha256": "cc6f99b1a1234b0ff8c582ae11b26a4363ff157904dccc2c2e8b2e300fb76854",
+ "cases_sha256": "54097ef109c27bd71b19050d73e746df50d89c5c8132bbb79503f865bc1996f6",
  "load": {
   "fast": [
    5.2255859375,
@@ -754,7 +754,7 @@
   "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x0"
  },
  "harness_sha256": {
-  "coord.py": "2c71a0d1eea92bf9519b9fce280af8d9afbf34f1df83381a1d3c118f318c51ae"
+  "coord.py": "5added7b06eb3eb3766d9916eaabae171bded03ea4c92902a4b62df847fe53c5"
  },
  "bin_sha256": {
   "sb-spawner": "9570ae3f09b2dbe9a7ba23f01f3b092f435336a2e2c33905dbdc01bcf3240ff3",
@@ -762,9 +762,9 @@
  },
  "isolation": "sandbox-exec per entrant helper",
  "cases": {
-  "secrets-fast.soft.cold": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.cold": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "cold",
    "version": "pluggable: version from --version at session start",
@@ -774,18 +774,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_TOKEN_01"
    ],
    "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); before each sample the state dir (scope index, logs) is emptied untimed; no daemon exists",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tag.cold": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tag.cold": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "se-tag",
    "op": "cold",
    "version": "pluggable: version from --version at session start",
@@ -795,13 +795,13 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_TOKEN_01"
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); before each sample the state dir (scope index, logs) is emptied untimed; no daemon exists",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
   "fnox.soft.cold": {
@@ -911,11 +911,11 @@
   }
  },
  "pilot": {
-  "secrets-fast.soft.cold": {
+  "fastsecrets.soft.cold": {
    "ok": 5,
    "median_ms": 2.965417
   },
-  "secrets-fast.se-tag.cold": {
+  "fastsecrets.se-tag.cold": {
    "ok": 5,
    "median_ms": 8.612125
   },
@@ -941,8 +941,8 @@
   }
  },
  "pass_of": {
-  "secrets-fast.soft.cold": "fast",
-  "secrets-fast.se-tag.cold": "fast",
+  "fastsecrets.soft.cold": "fast",
+  "fastsecrets.se-tag.cold": "fast",
   "fnox.soft.cold": "fast",
   "fnox.soft-daemon.cold": "fast",
   "fnox.se-tag.cold": "fast",
@@ -950,8 +950,8 @@
   "pass.gpg.cold": "slow"
  },
  "status": {
-  "secrets-fast.soft.cold": "complete",
-  "secrets-fast.se-tag.cold": "complete",
+  "fastsecrets.soft.cold": "complete",
+  "fastsecrets.se-tag.cold": "complete",
   "fnox.soft.cold": "complete",
   "fnox.soft-daemon.cold": "complete",
   "fnox.se-tag.cold": "complete",

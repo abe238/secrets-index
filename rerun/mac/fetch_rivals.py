@@ -14,7 +14,7 @@ Homebrew tools used in place (age 1.3.2, age-plugin-se 0.2.1, gnupg, node, pytho
 import argparse, hashlib, json, os, shutil, subprocess, sys, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-UA = "secretsindex-rerun"
+UA = "secrets-index-rerun"
 
 
 def sha(path):

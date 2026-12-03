@@ -5,7 +5,7 @@ Read this before quoting a number. Ordered by how much it limits a peer. "Verifi
 
 ## Blocks a rerun
 
-1. **The product under test is not public yet.** The published runs used `secrets-fast` 0.3.1 built from a commit
+1. **The product under test is not public yet.** The published runs used `fastsecrets` 0.3.1 built from a commit
    of the author's product repo that is not public (commit `15b0658`). The Macs ran sha256 `6563a1b9...` (default
    features) and `a5aa40a8...` (`--no-default-features`); the VPS ran `2e226e27...` (built inside its image); each is
    recorded per row as `artifact_sha256` in every `session.json`. RERUN.md gives the recorded Mac build recipe. The `secrets-bash` rows use the author's bash tool (round-1 lock: commit `b2d45801`). The kit
@@ -14,14 +14,14 @@ Read this before quoting a number. Ordered by how much it limits a peer. "Verifi
    not match the recorded hashes unless the source and toolchain are byte-identical. The product binaries are
    not shipped in this repo.
 2. **The Linux images were never built from this kit.** `rerun/linux/base` is the round-1 recipe (sanitized: names,
-   a user-agent string, two provenance strings; and `/opt/ours` no longer holds a prebuilt secrets-fast 0.1.0,
+   a user-agent string, two provenance strings; and `/opt/ours` no longer holds a prebuilt fastsecrets 0.1.0,
    which no v0.3 row uses). `rerun/linux/r2/Dockerfile` replaces the private source archive and the vendored crate
    registry with `fetch_product.sh` and a networked `cargo fetch --locked`. Only `fetch_product.sh` was run
    (against a throwaway local git repo) and `build.sh` was syntax-checked (`sh -n`); `docker buildx build --check`
    could not run because no Docker daemon was running on the packaging machine. Expect at least one fix on first
    build. `base/runner.py` is byte-identical to the copy in the VPS bench archive. Images are x86_64 only.
    `base/entrypoint.sh` (inherited by the r2 image) still runs the round-1 `gen_adapters.py`, whose `ours-fast-*`
-   rows point at the removed `/opt/ours/secrets-fast`: in a round-1 style run they fail and report version
+   rows point at the removed `/opt/ours/fastsecrets`: in a round-1 style run they fail and report version
    `unknown`, as far as reading the code shows. v0.3 rows come from `coord.py` and do not read that file. Not run,
    since no image was built.
 3. **The Linux base image downloads its tools at build time** (17 recorded downloads, plus the crates for the r2 stage). Upstream may have
@@ -68,7 +68,7 @@ Read this before quoting a number. Ordered by how much it limits a peer. "Verifi
 12. **One `session.json` text field was edited at packaging:** the `why` string of `load_rule_waived` in
     `data/v03/vps` (it named a person and a private path). No number or flag changed. Nothing in this repo can
     prove that `data/v03/vps-raw` is what the harness wrote; there is no signature from run time.
-13. **Known product failure:** `secrets-fast.pwkey.get1` fails 0 of 5 on every machine (the product rejects
+13. **Known product failure:** `fastsecrets.pwkey.get1` fails 0 of 5 on every machine (the product rejects
     `AGE_KEY=/dev/stdin`); it is unranked and excluded from claims.
 14. **Paired comparisons missing by design:** a rival that runs in the slow pass (median over 250 ms) cannot be
     paired with a fast-pass row (`no paired comparison` in the claims files: dotenvx file and npm-node rows,
@@ -95,10 +95,8 @@ Read this before quoting a number. Ordered by how much it limits a peer. "Verifi
   and `claims_report.py` defaults to `expected/`, which holds the published claims files.
 - Added after the first review: the download check in `rerun/linux/base/install/lib.sh` and the `COPY` of
   `tools.lock.json` in `rerun/linux/base/Dockerfile` (item 3); a second note at the top of `harness/README.md`.
-- Byte-identical to what ran: `harness/coord.py`, `gen_cases.py`, `stats.py`, `test_stats.py`, `drive-idle.sh`
-  (VPS version), `overlay_cases.py`, `native/`, `selftest/`, and every cases file and attempts file.
-- `harness/gen_cases.py` (hash-pinned, so left as is) says "the owner's" in four comments and one row note,
-  meaning the benchmark author.
+- Byte-identical to what ran: `harness/stats.py`, `test_stats.py`, `drive-idle.sh` (VPS version), `native/`.
+- `harness/gen_cases.py` says "the owner's" in four comments and one row note, meaning the benchmark author.
 
 ## Not published (referenced by PROTOCOL.md or the analysis docs)
 

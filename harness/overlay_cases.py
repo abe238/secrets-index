@@ -5,16 +5,16 @@ Adds rows to a cases-mac.json made by the unchanged harness/gen_cases.py. Existi
 byte-for-byte (checked at the end); only NEW entrants and NEW rows are appended. Nothing in harness/ is edited.
 
 Why (see RUNLOG.md, deviations 1 and 2):
-  * The generator's secrets-fast and age Secure Enclave stores are written with `age -e -i se.key` under
+  * The generator's fastsecrets and age Secure Enclave stores are written with `age -e -i se.key` under
     age-plugin-se 0.2.1, which writes a `piv-p256` stanza (formats/COMPAT.md row w07), while its fnox and sops
     Secure Enclave stores are written with `age -r age1tag1...`, which writes `p256tag` (row w01). Those rows do
-    not share a recipient type. Group "se-p256tag" adds secrets-fast, age and rage rows on a `p256tag` store
+    not share a recipient type. Group "se-p256tag" adds fastsecrets, age and rage rows on a `p256tag` store
     written by age 1.3.2 with -r, the same recipient type and writer as the generator's fnox and sops rows.
   * Group "se-tagv2": every tool that can read it, on stores written by age 1.4.0 with -r age1tag1
     (`p256tagv2`), read through age-plugin-se 0.3.0 staged in RUNROOT/tools/age140 (Homebrew 1.3.2 / 0.2.1 stay
     pinned and are never on these rows' PATH).
   * Group "soft-nodefault": the product's --no-default-features build (round2/bin/BUILD.md, the build meant for
-    software-key mode) on the same software-key store as secrets-fast.soft.
+    software-key mode) on the same software-key store as fastsecrets.soft.
 
 Row argv shapes are cloned from the generator's own rows; only the store, key, PATH, artifact and id change.
 """
@@ -63,26 +63,26 @@ def main():
     FN_OPS = ["get1", "get5", "dump", "get1big", "miss", "run1", "run5", "run1-masked", "par20"]
     SO_OPS = ["get1", "get1big", "dump", "run1", "miss"]
 
-    # ---------------- secrets-fast: p256tag (age 1.3.2 -r) and p256tagv2 (age 1.4.0 -r) stores
+    # ---------------- fastsecrets: p256tag (age 1.3.2 -r) and p256tagv2 (age 1.4.0 -r) stores
     for ent, cfg, plug, age, path, how in (
-            ("secrets-fast-p256tag", "se-p256tag", BREW + "/age-plugin-se", BREW + "/age", BREW + ":" + UB,
+            ("fastsecrets-p256tag", "se-p256tag", BREW + "/age-plugin-se", BREW + "/age", BREW + ":" + UB,
              "store written by age 1.3.2 with -r age1tag1 (stanza p256tag), key from age-plugin-se 0.2.1"),
-            ("secrets-fast-tagv2", "se-tagv2", A140 + "/age-plugin-se", A140 + "/age", A140 + ":" + UB,
+            ("fastsecrets-tagv2", "se-tagv2", A140 + "/age-plugin-se", A140 + "/age", A140 + ":" + UB,
              "store written by age 1.4.0 with -r age1tag1 (stanza p256tagv2), key from age-plugin-se 0.3.0")):
-        out["entrants"][ent] = {"tool": "secrets-fast", "author": True, "setup_status": "written", "daemons": [],
+        out["entrants"][ent] = {"tool": "fastsecrets", "author": True, "setup_status": "written", "daemons": [],
                                 "setup": [{"argv": ["/bin/sh", "-c", segen(plug) + " && mkdir -p {entrant}/se/store && "
                                                     + age + " -r \"$sepub\" -o {entrant}/se/store/all.env.age"],
                                            "env": {"PATH": path}, "stdin": "fixture:main", "label": "se"}]}
         for op in SF_OPS:
-            clone(f"secrets-fast.se-tag.{op}", f"secrets-fast.{cfg}.{op}", ent, note=how)
+            clone(f"fastsecrets.se-tag.{op}", f"fastsecrets.{cfg}.{op}", ent, note=how)
 
-    # ---------------- secrets-fast --no-default-features build, software key (same store as secrets-fast.soft)
+    # ---------------- fastsecrets --no-default-features build, software key (same store as fastsecrets.soft)
     for op in SF_OPS:
-        clone(f"secrets-fast.soft.{op}", f"secrets-fast.soft-nodefault.{op}", "secrets-fast",
-              repl=(("{tools}/secrets-fast/secrets-fast", "{tools}/secrets-fast-nd/secrets-fast"),),
-              artifact="{tools}/secrets-fast-nd/secrets-fast",
+        clone(f"fastsecrets.soft.{op}", f"fastsecrets.soft-nodefault.{op}", "fastsecrets",
+              repl=(("{tools}/fastsecrets/fastsecrets", "{tools}/fastsecrets-nd/fastsecrets"),),
+              artifact="{tools}/fastsecrets-nd/fastsecrets",
               mode="non-default build: --no-default-features (frameworks loaded only for a chip key; round2/bin/BUILD.md)",
-              note="the product's software-key-mode build, same store and key as secrets-fast.soft")
+              note="the product's software-key-mode build, same store and key as fastsecrets.soft")
 
     # ---------------- age CLI: p256tag store read by 1.3.2 + 0.2.1; p256tagv2 store read by 1.4.0 + 0.3.0
     out["entrants"]["age-se"] = {"tool": "age", "author": False, "setup_status": "written", "daemons": [], "setup": [

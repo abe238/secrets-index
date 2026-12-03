@@ -109,9 +109,9 @@
    ]
   },
   {
-   "id": "secrets-fast.soft.get1",
+   "id": "fastsecrets.soft.get1",
    "op": "get1",
-   "tool": "secrets-fast",
+   "tool": "fastsecrets",
    "author": true,
    "key_at_rest": "plaintext file",
    "resident": "none",
@@ -134,9 +134,9 @@
    ]
   },
   {
-   "id": "secrets-fast.soft.get5",
+   "id": "fastsecrets.soft.get5",
    "op": "get5",
-   "tool": "secrets-fast",
+   "tool": "fastsecrets",
    "author": true,
    "key_at_rest": "plaintext file",
    "resident": "none",
@@ -159,9 +159,9 @@
    ]
   },
   {
-   "id": "secrets-fast.soft.get1big",
+   "id": "fastsecrets.soft.get1big",
    "op": "get1big",
-   "tool": "secrets-fast",
+   "tool": "fastsecrets",
    "author": true,
    "key_at_rest": "plaintext file",
    "resident": "none",
@@ -184,9 +184,9 @@
    ]
   },
   {
-   "id": "secrets-fast.soft.miss",
+   "id": "fastsecrets.soft.miss",
    "op": "miss",
-   "tool": "secrets-fast",
+   "tool": "fastsecrets",
    "author": true,
    "key_at_rest": "plaintext file",
    "resident": "none",
@@ -209,9 +209,9 @@
    ]
   },
   {
-   "id": "secrets-fast.soft.wrongkey",
+   "id": "fastsecrets.soft.wrongkey",
    "op": "wrongkey",
-   "tool": "secrets-fast",
+   "tool": "fastsecrets",
    "author": true,
    "key_at_rest": "plaintext file",
    "resident": "none",
@@ -234,9 +234,9 @@
    ]
   },
   {
-   "id": "secrets-fast.soft.run1",
+   "id": "fastsecrets.soft.run1",
    "op": "run1",
-   "tool": "secrets-fast",
+   "tool": "fastsecrets",
    "author": true,
    "key_at_rest": "plaintext file",
    "resident": "none",
@@ -259,9 +259,9 @@
    ]
   },
   {
-   "id": "secrets-fast.soft.run5",
+   "id": "fastsecrets.soft.run5",
    "op": "run5",
-   "tool": "secrets-fast",
+   "tool": "fastsecrets",
    "author": true,
    "key_at_rest": "plaintext file",
    "resident": "none",
@@ -284,9 +284,9 @@
    ]
   },
   {
-   "id": "secrets-fast.soft.run1-masked",
+   "id": "fastsecrets.soft.run1-masked",
    "op": "run1-masked",
-   "tool": "secrets-fast",
+   "tool": "fastsecrets",
    "author": true,
    "key_at_rest": "plaintext file",
    "resident": "none",
@@ -309,9 +309,9 @@
    ]
   },
   {
-   "id": "secrets-fast.soft-shcomp.run1",
+   "id": "fastsecrets.soft-shcomp.run1",
    "op": "run1",
-   "tool": "secrets-fast",
+   "tool": "fastsecrets",
    "author": true,
    "key_at_rest": "plaintext file",
    "resident": "none",
@@ -336,9 +336,9 @@
    ]
   },
   {
-   "id": "secrets-fast.soft.get1.s500",
+   "id": "fastsecrets.soft.get1.s500",
    "op": "get1",
-   "tool": "secrets-fast",
+   "tool": "fastsecrets",
    "author": true,
    "key_at_rest": "plaintext file",
    "resident": "none",
@@ -361,9 +361,9 @@
    ]
   },
   {
-   "id": "secrets-fast.soft.get1.s5000",
+   "id": "fastsecrets.soft.get1.s5000",
    "op": "get1",
-   "tool": "secrets-fast",
+   "tool": "fastsecrets",
    "author": true,
    "key_at_rest": "plaintext file",
    "resident": "none",
@@ -386,9 +386,9 @@
    ]
   },
   {
-   "id": "secrets-fast.soft.get1.scope5",
+   "id": "fastsecrets.soft.get1.scope5",
    "op": "get1",
-   "tool": "secrets-fast",
+   "tool": "fastsecrets",
    "author": true,
    "key_at_rest": "plaintext file",
    "resident": "none",
@@ -411,9 +411,9 @@
    ]
   },
   {
-   "id": "secrets-fast.pwkey.get1",
+   "id": "fastsecrets.pwkey.get1",
    "op": "get1",
-   "tool": "secrets-fast",
+   "tool": "fastsecrets",
    "author": true,
    "key_at_rest": "passphrase-wrapped",
    "resident": "none",
@@ -2443,9 +2443,9 @@
    ]
   },
   {
-   "id": "secrets-fast.soft.par20",
+   "id": "fastsecrets.soft.par20",
    "op": "par20",
-   "tool": "secrets-fast",
+   "tool": "fastsecrets",
    "author": true,
    "key_at_rest": "plaintext file",
    "resident": "none",
@@ -2518,9 +2518,9 @@
    ]
   },
   {
-   "id": "secrets-fast.soft.cold",
+   "id": "fastsecrets.soft.cold",
    "op": "cold",
-   "tool": "secrets-fast",
+   "tool": "fastsecrets",
    "author": true,
    "key_at_rest": "plaintext file",
    "resident": "none",

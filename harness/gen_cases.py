@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gen_cases.py: the ONE adapter generator for agent-secrets-bench v0.2 (macOS and Linux).
 
-  gen_cases.py mac|linux OUT.json [--secrets-fast PATH]
+  gen_cases.py mac|linux OUT.json [--fastsecrets PATH]
 
 One case-id scheme on both machines:  TOOL.CONFIG.OP[.SHAPE]
   OP    = floor get1 get5 dump get1big run1 run1-masked run5 miss wrongkey cold par20
@@ -11,8 +11,8 @@ present at generation time; the coordinator re-hashes it at session start), exac
 non-default with the exact setting), plus composition, author, provenance and notes.
 
 Paths use the coordinator's placeholders: {entrant} {state} {home} {tmp} {child} {nonce} {tools} {bin}.
-Tool artifacts are staged per tool under RUNROOT/tools/<tool>/ ("coord.py stage"). The secrets-fast entrant is
-pluggable: --secrets-fast PATH (stage it as tools/secrets-fast/secrets-fast).
+Tool artifacts are staged per tool under RUNROOT/tools/<tool>/ ("coord.py stage"). The fastsecrets entrant is
+pluggable: --fastsecrets PATH (stage it as tools/fastsecrets/fastsecrets).
 
 provenance values:
   "self-tested"            executed by selftest.py through this harness (see SELFTEST.md)
@@ -100,8 +100,8 @@ def build(machine, sf_path):
         g.add("floors", "floor", cfg, "floor", argv, version="-", artifact=argv[0], key="plaintext file", resident="none",
               provenance="self-tested", notes=note + "; reference row, not ranked, no floor-subtracted numbers")
 
-    # ---------------------------------------------------------------- ours: secrets-fast (author entrant, pluggable)
-    SF = "{tools}/secrets-fast/secrets-fast"
+    # ---------------------------------------------------------------- ours: fastsecrets (author entrant, pluggable)
+    SF = "{tools}/fastsecrets/fastsecrets"
     sfv = "pluggable: version from --version at session start"
     sf_setup = [
         {"argv": [SH, "-c", f"mkdir -p {{entrant}}/keys {{entrant}}/soft/store && {AGEKG} -o {{entrant}}/keys/soft.key 2>/dev/null && "
@@ -125,7 +125,7 @@ def build(machine, sf_path):
                                             "--recipient-type tag -o {entrant}/keys/se.key >/dev/null 2>&1 && "
                                             f"{AGE} -e -i {{entrant}}/keys/se.key -o {{entrant}}/se/store/all.env.age"],
                          "env": {"PATH": "/opt/homebrew/bin:/usr/bin:/bin"}, "stdin": "fixture:main", "label": "se"})
-    g.entrant("secrets-fast", "secrets-fast", sf_setup, author=True)
+    g.entrant("fastsecrets", "fastsecrets", sf_setup, author=True)
 
     def sfenv(variant, key="soft.key"):
         return {"SECRETS_DIR": f"{{entrant}}/{variant}", "AGE_KEY": f"{{entrant}}/keys/{key}", "SECRETS_STATE_DIR": "{state}",
@@ -142,30 +142,30 @@ def build(machine, sf_path):
         nb = f"{how}; one scope file, 51 values; per-case state dir (fresh access.log and index per case)"
         for op, argv in (("get1", [SF, "get", N1]), ("get5", [SF, "get"] + N5), ("get1big", [SF, "get", BIG]),
                          ("miss", [SF, "get", MISS]), ("par20", [SF, "get", N1])):
-            g.add("secrets-fast", "secrets-fast", cfg, op, argv, env=sfenv(variant, key), notes=nb, **common)
-        g.add("secrets-fast", "secrets-fast", cfg, "cold", [SF, "get", N1], env=sfenv(variant, key),
+            g.add("fastsecrets", "fastsecrets", cfg, op, argv, env=sfenv(variant, key), notes=nb, **common)
+        g.add("fastsecrets", "fastsecrets", cfg, "cold", [SF, "get", N1], env=sfenv(variant, key),
               pre=[["/usr/bin/find", "{state}", "-mindepth", "1", "-delete"]],
               notes=nb + "; before each sample the state dir (scope index, logs) is emptied untimed; no daemon exists", **common)
-        g.add("secrets-fast", "secrets-fast", cfg, "wrongkey", [SF, "get", N1], env=sfenv("wrong", key), notes="store encrypted to a key this machine does not hold", **common)
+        g.add("fastsecrets", "fastsecrets", cfg, "wrongkey", [SF, "get", N1], env=sfenv("wrong", key), notes="store encrypted to a key this machine does not hold", **common)
         for op, nm in (("run1", [N1]), ("run5", N5)):
-            g.add("secrets-fast", "secrets-fast", cfg, op, [SF, "run"] + nm + ["--"] + child(nm), env=sfenv(variant, key),
+            g.add("fastsecrets", "fastsecrets", cfg, op, [SF, "run"] + nm + ["--"] + child(nm), env=sfenv(variant, key),
                   **{**common, "provenance": "new, unverified"},
                   notes=nb + "; ASSUMED CLI of the rebuilt product (`run NAME... -- CMD`); the round-1 binary has no run command and fails this row")
-        g.add("secrets-fast", "secrets-fast", cfg, "run1-masked", [SF, "run", "--mask", N1, "--"] + child([N1], raw=True), env=sfenv(variant, key),
+        g.add("fastsecrets", "fastsecrets", cfg, "run1-masked", [SF, "run", "--mask", N1, "--"] + child([N1], raw=True), env=sfenv(variant, key),
               mark=r"\[secret:BENCH_TOKEN_01\]", **{**common, "provenance": "new, unverified"},
               notes=nb + "; ASSUMED CLI (`run --mask`) and mark [secret:NAME] (the bash tool's mark); adjust when the rebuilt product lands")
     # the composition row gets its own config name so ids stay unique
     for cfg, key, kar, _ in sfcfgs:
         variant = "soft" if cfg == "soft" else "se"
-        g.add("secrets-fast", "secrets-fast", cfg + "-shcomp", "run1", [SH, "-c", f'{N1}="$({SF} get {N1})" exec "$@"', "sh"] + child([N1]),
+        g.add("fastsecrets", "fastsecrets", cfg + "-shcomp", "run1", [SH, "-c", f'{N1}="$({SF} get {N1})" exec "$@"', "sh"] + child([N1]),
               env=sfenv(variant, key), composition=True, version=sfv, artifact=SF, key=kar, resident="none", author=True,
               provenance="self-tested", notes="COMPOSITION, not a feature: /bin/sh command substitution into the child's environment, no masking; never ranked")
     for shape, (fx, name) in SHAPES.items():
-        g.add("secrets-fast", "secrets-fast", "soft", "get1", [SF, "get", name], env=sfenv(fx), names=[name], fixture=fx, shape=shape,
+        g.add("fastsecrets", "fastsecrets", "soft", "get1", [SF, "get", name], env=sfenv(fx), names=[name], fixture=fx, shape=shape,
               version=sfv, artifact=SF, key="plaintext file", resident="none", author=True, provenance="self-tested",
               notes={"s500": "one scope, 500 values", "s5000": "one scope, 5000 values",
                      "scope5": "5 scope files of 20 values; scopes 2 and 4 are encrypted to a key this machine does not hold; target in scope 5"}[shape])
-    g.add("secrets-fast", "secrets-fast", "pwkey", "get1",
+    g.add("fastsecrets", "fastsecrets", "pwkey", "get1",
           [SH, "-c", f'{AGE} -d -j batchpass {{entrant}}/keys/pw.key.age | AGE_KEY=/dev/stdin exec {SF} get {N1}'],
           env={**sfenv("pw"), "AGE_PASSPHRASE": DUMMY_PASS, "PATH": AGEDIR + ":/usr/bin:/bin"}, composition=True, version=sfv, artifact=SF, key="passphrase-wrapped",
           resident="none", author=True, provenance="self-tested", mode="non-default: identity wrapped with age-plugin-batchpass, scrypt work factor 18",
@@ -175,7 +175,7 @@ def build(machine, sf_path):
     # ================================================================ RIVALS (setup ported 2026-12-02 in harness-next)
     # Paths: on the Mac every rival is staged into RUNROOT/tools by stage_rivals.sh (layout below). On Linux the rows
     # use the bench image's own install (/opt/tools, /opt/ours, distro pass), as the age rows already do, so nothing
-    # needs staging there except secrets-fast.
+    # needs staging there except fastsecrets.
     # Setup steps run inside the entrant's own boundary (sandbox-exec profile on the Mac, own uid on Linux). Fixture
     # plaintext reaches them on stdin only and travels through pipes and shell builtins (printf), never argv.
     # Anything a step starts (gpg-agent, gopass agent, Vaultwarden, rbw-agent) is stopped by that same step.
@@ -195,7 +195,7 @@ def build(machine, sf_path):
     SOFTKEY = T("mkdir -p {entrant}/keys && { [ -f {entrant}/keys/soft.key ] || <KG> -o {entrant}/keys/soft.key 2>/dev/null; } && pub=$(<AY> -y {entrant}/keys/soft.key)",
                 KG=AGEKG, AY=AGEY)
     # Mac only: a Secure Enclave TAG identity, access control none (no prompt), same recipient type and age version
-    # (1.3.2) as the secrets-fast and age entrants. The identity file holds only a wrapped handle for this Mac's chip.
+    # (1.3.2) as the fastsecrets and age entrants. The identity file holds only a wrapped handle for this Mac's chip.
     # An identity already in place (for example one pilot key copied in) is kept, so no second chip key is made.
     SEGEN = ("mkdir -p {entrant}/keys && { [ -f {entrant}/keys/se.key ] || /opt/homebrew/bin/age-plugin-se keygen --access-control none "
              "--recipient-type tag -o {entrant}/keys/se.key >/dev/null 2>&1; } && "
@@ -692,14 +692,14 @@ def main():
     a = sys.argv[1:]
     if len(a) < 2 or a[0] not in ("mac", "linux"):
         sys.exit(__doc__)
-    sf = a[a.index("--secrets-fast") + 1] if "--secrets-fast" in a else None
+    sf = a[a.index("--fastsecrets") + 1] if "--fastsecrets" in a else None
     g = build(a[0], sf)
     ids = [c["id"] for c in g.cases]
     assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
     for c in g.cases:
         assert c["entrant"] in g.entrants, c["id"]
     out = {"schema": "asb-cases/0.2", "protocol": "v0.2", "machine": a[0], "generator": "gen_cases.py",
-           "secrets_fast_source": os.path.realpath(sf) if sf else None, "secrets_fast_sha256": sha(sf) if sf else None,
+           "fastsecrets_source": os.path.realpath(sf) if sf else None, "fastsecrets_sha256": sha(sf) if sf else None,
            "entrants": g.entrants, "cases": g.cases, "skipped": g.skipped}
     with open(a[1], "w") as f:
         json.dump(out, f, indent=1)

@@ -1,13 +1,13 @@
 #!/bin/sh
 # Make product-src.tar (rust/, bin/, tests/, VERSION) and GIT_COMMIT from the public product repo at one ref.
 # Usage: sh fetch_product.sh PRODUCT_GIT_URL PRODUCT_REF OUT_DIR
-# The published Linux runs used secrets-fast 0.3.1 from a commit that is not public (GAPS.md); record the commit
+# The published Linux runs used fastsecrets 0.3.1 from a commit that is not public (GAPS.md); record the commit
 # you build from next to your results.
 set -eu
 [ $# -eq 3 ] || { echo "usage: sh fetch_product.sh PRODUCT_GIT_URL PRODUCT_REF OUT_DIR" >&2; exit 2; }
 URL=$1 REF=$2 OUT=$3
 mkdir -p "$OUT"
-SRC=$(mktemp -d "${TMPDIR:-/tmp}/secretsindex-product.XXXXXX")
+SRC=$(mktemp -d "${TMPDIR:-/tmp}/secrets-index-product.XXXXXX")
 trap 'rm -rf "$SRC"' EXIT
 git clone --quiet --no-checkout "$URL" "$SRC/repo"
 git -C "$SRC/repo" rev-parse --verify "$REF^{commit}" > "$OUT/GIT_COMMIT"

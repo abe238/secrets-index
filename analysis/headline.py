@@ -3,7 +3,7 @@
 
 Usage: python3 -I -B analysis/headline.py [CLAIMS_DIR]   (default: expected/)
 Reads claims_m5.json, claims_air.json, claims_vps.json and claims_vps_strict.json; prints markdown.
-Only the author's DEFAULT build rows are counted (secrets-fast.soft.* and secrets-fast.se-tag.*); the
+Only the author's DEFAULT build rows are counted (fastsecrets.soft.* and fastsecrets.se-tag.*); the
 --no-default-features and p256tag/tagv2 rows are in the full tables (expected/claims_tables*.md).
 """
 import json, os, sys
@@ -46,21 +46,21 @@ def nopair_note(J, rs):
 def mach_block(label, J, note=""):
     res = J["results"]
     L = [f"### {label}{note}", ""]
-    soft = [r for r in res if r["section"] == "soft" and r["a"].startswith("secrets-fast.soft.")]
+    soft = [r for r in res if r["section"] == "soft" and r["a"].startswith("fastsecrets.soft.")]
     ops = sorted({r["shape"] for r in soft})
     L.append(f"- **Software mode** (unencrypted key file at rest plus a names-only index), default build "
-             f"`secrets-fast` vs every rival row with a plaintext key file, per measured op ({len(ops)} ops; secrets-fast "
+             f"`fastsecrets` vs every rival row with a plaintext key file, per measured op ({len(ops)} ops; fastsecrets "
              f"has no dump row): {fmt_tally(tally(soft))} out of {len(soft)} comparisons. get1 median: "
-             f"secrets-fast {med(J, 'secrets-fast.soft.get1')} ms, fnox {med(J, 'fnox.soft.get1')} ms, "
+             f"fastsecrets {med(J, 'fastsecrets.soft.get1')} ms, fnox {med(J, 'fnox.soft.get1')} ms, "
              f"fnox daemon {med(J, 'fnox.soft-daemon.get1')} ms, sops {med(J, 'sops.soft.get1')} ms."
              + nopair_note(J, soft))
-    chip = [r for r in res if r["section"] == "chip" and r["a"].startswith("secrets-fast.se-tag.")]
+    chip = [r for r in res if r["section"] == "chip" and r["a"].startswith("fastsecrets.se-tag.")]
     if chip:
-        cache = [r for r in res if r["section"] == "chip-vs-cache" and r["a"].startswith("secrets-fast.se-tag.")]
+        cache = [r for r in res if r["section"] == "chip-vs-cache" and r["a"].startswith("fastsecrets.se-tag.")]
         L.append(f"- **Chip mode** (Secure Enclave key, no prompt), default build vs the cache-free field (fnox and sops "
                  f"chip rows): {fmt_tally(tally(chip))} out of {len(chip)} comparisons. Beside it, vs fnox's "
                  f"plaintext-cache daemon row `fnox.se-tag-daemon`: {fmt_tally(tally(cache))} out of {len(cache)}. get1 median: "
-                 f"secrets-fast {med(J, 'secrets-fast.se-tag.get1')} ms, fnox {med(J, 'fnox.se-tag.get1')} ms, "
+                 f"fastsecrets {med(J, 'fastsecrets.se-tag.get1')} ms, fnox {med(J, 'fnox.se-tag.get1')} ms, "
                  f"sops {med(J, 'sops.se-tag.get1')} ms, fnox daemon (cache) {med(J, 'fnox.se-tag-daemon.get1')} ms.")
     else:
         L.append("- **Chip mode**: not measured (no Secure Enclave on Linux).")

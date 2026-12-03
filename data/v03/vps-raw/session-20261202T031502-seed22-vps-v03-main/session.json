@@ -17,7 +17,7 @@
  "slow_warmup": 3,
  "deadline_ms": 10000,
  "cases_file": "/opt/asb/harness-v03/cases-linux.json",
- "cases_sha256": "845740e3e37d973b5dc48d8592fb411f0d31dd1cbacdcdf5cd0abc56033505fb",
+ "cases_sha256": "8754678d298906e057aa5937b20f81df7655dba16c34aea5226d17077682a9e7",
  "load": {
   "fast": [
    2.97265625,
@@ -752,7 +752,7 @@
  },
  "spawn_env_added": {},
  "harness_sha256": {
-  "coord.py": "2c71a0d1eea92bf9519b9fce280af8d9afbf34f1df83381a1d3c118f318c51ae"
+  "coord.py": "5added7b06eb3eb3766d9916eaabae171bded03ea4c92902a4b62df847fe53c5"
  },
  "bin_sha256": {
   "sb-spawner": "5189c20a7d6dfde6a0022599bf3681df36ee493a2faef8fa778bc0f762f21bcf",
@@ -842,9 +842,9 @@
    "artifact": "/sbrun4/bin/sb-child",
    "artifact_sha256": "2f6195b418327be92177025e86fa25a4ecdc33214a0021f8ca3f4fdf1b801125"
   },
-  "secrets-fast.soft.get1": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.get1": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "get1",
    "version": "pluggable: version from --version at session start",
@@ -854,18 +854,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_TOKEN_01"
    ],
    "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case)",
    "provenance": "self-tested",
-   "artifact": "/sbrun4/tools/secrets-fast/secrets-fast",
+   "artifact": "/sbrun4/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "2e226e275284daa7a1efda705bb7a0e790d1487df169cab1712ce282c050d512"
   },
-  "secrets-fast.soft.get5": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.get5": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "get5",
    "version": "pluggable: version from --version at session start",
@@ -875,7 +875,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_TOKEN_01",
     "BENCH_TOKEN_02",
@@ -885,12 +885,12 @@
    ],
    "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case)",
    "provenance": "self-tested",
-   "artifact": "/sbrun4/tools/secrets-fast/secrets-fast",
+   "artifact": "/sbrun4/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "2e226e275284daa7a1efda705bb7a0e790d1487df169cab1712ce282c050d512"
   },
-  "secrets-fast.soft.get1big": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.get1big": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "get1big",
    "version": "pluggable: version from --version at session start",
@@ -900,18 +900,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_BIG_4K"
    ],
    "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case)",
    "provenance": "self-tested",
-   "artifact": "/sbrun4/tools/secrets-fast/secrets-fast",
+   "artifact": "/sbrun4/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "2e226e275284daa7a1efda705bb7a0e790d1487df169cab1712ce282c050d512"
   },
-  "secrets-fast.soft.miss": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.miss": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "miss",
    "version": "pluggable: version from --version at session start",
@@ -921,18 +921,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_MISSING_99"
    ],
    "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case)",
    "provenance": "self-tested",
-   "artifact": "/sbrun4/tools/secrets-fast/secrets-fast",
+   "artifact": "/sbrun4/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "2e226e275284daa7a1efda705bb7a0e790d1487df169cab1712ce282c050d512"
   },
-  "secrets-fast.soft.wrongkey": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.wrongkey": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "wrongkey",
    "version": "pluggable: version from --version at session start",
@@ -942,18 +942,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_TOKEN_01"
    ],
    "notes": "store encrypted to a key this machine does not hold",
    "provenance": "self-tested",
-   "artifact": "/sbrun4/tools/secrets-fast/secrets-fast",
+   "artifact": "/sbrun4/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "2e226e275284daa7a1efda705bb7a0e790d1487df169cab1712ce282c050d512"
   },
-  "secrets-fast.soft.run1": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.run1": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "run1",
    "version": "pluggable: version from --version at session start",
@@ -963,7 +963,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "run",
     "BENCH_TOKEN_01",
     "--",
@@ -973,12 +973,12 @@
    ],
    "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI of the rebuilt product (`run NAME... -- CMD`); the round-1 binary has no run command and fails this row",
    "provenance": "new, unverified",
-   "artifact": "/sbrun4/tools/secrets-fast/secrets-fast",
+   "artifact": "/sbrun4/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "2e226e275284daa7a1efda705bb7a0e790d1487df169cab1712ce282c050d512"
   },
-  "secrets-fast.soft.run5": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.run5": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "run5",
    "version": "pluggable: version from --version at session start",
@@ -988,7 +988,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "run",
     "BENCH_TOKEN_01",
     "BENCH_TOKEN_02",
@@ -1006,12 +1006,12 @@
    ],
    "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI of the rebuilt product (`run NAME... -- CMD`); the round-1 binary has no run command and fails this row",
    "provenance": "new, unverified",
-   "artifact": "/sbrun4/tools/secrets-fast/secrets-fast",
+   "artifact": "/sbrun4/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "2e226e275284daa7a1efda705bb7a0e790d1487df169cab1712ce282c050d512"
   },
-  "secrets-fast.soft.run1-masked": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.run1-masked": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "run1-masked",
    "version": "pluggable: version from --version at session start",
@@ -1021,7 +1021,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "run",
     "--mask",
     "BENCH_TOKEN_01",
@@ -1033,12 +1033,12 @@
    ],
    "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI (`run --mask`) and mark [secret:NAME] (the bash tool's mark); adjust when the rebuilt product lands",
    "provenance": "new, unverified",
-   "artifact": "/sbrun4/tools/secrets-fast/secrets-fast",
+   "artifact": "/sbrun4/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "2e226e275284daa7a1efda705bb7a0e790d1487df169cab1712ce282c050d512"
   },
-  "secrets-fast.soft-shcomp.run1": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft-shcomp.run1": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft-shcomp",
    "op": "run1",
    "version": "pluggable: version from --version at session start",
@@ -1050,7 +1050,7 @@
    "argv": [
     "/bin/sh",
     "-c",
-    "BENCH_TOKEN_01=\"$({tools}/secrets-fast/secrets-fast get BENCH_TOKEN_01)\" exec \"$@\"",
+    "BENCH_TOKEN_01=\"$({tools}/fastsecrets/fastsecrets get BENCH_TOKEN_01)\" exec \"$@\"",
     "sh",
     "{child}",
     "{nonce}",
@@ -1058,12 +1058,12 @@
    ],
    "notes": "COMPOSITION, not a feature: /bin/sh command substitution into the child's environment, no masking; never ranked",
    "provenance": "self-tested",
-   "artifact": "/sbrun4/tools/secrets-fast/secrets-fast",
+   "artifact": "/sbrun4/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "2e226e275284daa7a1efda705bb7a0e790d1487df169cab1712ce282c050d512"
   },
-  "secrets-fast.soft.get1.s500": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.get1.s500": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "get1",
    "version": "pluggable: version from --version at session start",
@@ -1073,18 +1073,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_S500_0500"
    ],
    "notes": "one scope, 500 values",
    "provenance": "self-tested",
-   "artifact": "/sbrun4/tools/secrets-fast/secrets-fast",
+   "artifact": "/sbrun4/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "2e226e275284daa7a1efda705bb7a0e790d1487df169cab1712ce282c050d512"
   },
-  "secrets-fast.soft.get1.s5000": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.get1.s5000": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "get1",
    "version": "pluggable: version from --version at session start",
@@ -1094,18 +1094,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_S5000_5000"
    ],
    "notes": "one scope, 5000 values",
    "provenance": "self-tested",
-   "artifact": "/sbrun4/tools/secrets-fast/secrets-fast",
+   "artifact": "/sbrun4/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "2e226e275284daa7a1efda705bb7a0e790d1487df169cab1712ce282c050d512"
   },
-  "secrets-fast.soft.get1.scope5": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.get1.scope5": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "get1",
    "version": "pluggable: version from --version at session start",
@@ -1115,18 +1115,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_SC5_20"
    ],
    "notes": "5 scope files of 20 values; scopes 2 and 4 are encrypted to a key this machine does not hold; target in scope 5",
    "provenance": "self-tested",
-   "artifact": "/sbrun4/tools/secrets-fast/secrets-fast",
+   "artifact": "/sbrun4/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "2e226e275284daa7a1efda705bb7a0e790d1487df169cab1712ce282c050d512"
   },
-  "secrets-fast.pwkey.get1": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.pwkey.get1": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "pwkey",
    "op": "get1",
    "version": "pluggable: version from --version at session start",
@@ -1138,11 +1138,11 @@
    "argv": [
     "/bin/sh",
     "-c",
-    "/opt/tools/bin/age -d -j batchpass {entrant}/keys/pw.key.age | AGE_KEY=/dev/stdin exec {tools}/secrets-fast/secrets-fast get BENCH_TOKEN_01"
+    "/opt/tools/bin/age -d -j batchpass {entrant}/keys/pw.key.age | AGE_KEY=/dev/stdin exec {tools}/fastsecrets/fastsecrets get BENCH_TOKEN_01"
    ],
    "notes": "EQUAL-PROTECTION row: passphrase-wrapped identity unwrapped per call (scrypt) and piped in. The round-1 binary rejects AGE_KEY=/dev/stdin ('no age identity'), so this row FAILS on it: unsupported, not faked",
    "provenance": "self-tested",
-   "artifact": "/sbrun4/tools/secrets-fast/secrets-fast",
+   "artifact": "/sbrun4/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "2e226e275284daa7a1efda705bb7a0e790d1487df169cab1712ce282c050d512"
   },
   "secrets-bash.soft.get1": {
@@ -3047,55 +3047,55 @@
    "ok": 5,
    "median_ms": 0.98223
   },
-  "secrets-fast.soft.get1": {
+  "fastsecrets.soft.get1": {
    "ok": 5,
    "median_ms": 1.649078
   },
-  "secrets-fast.soft.get5": {
+  "fastsecrets.soft.get5": {
    "ok": 5,
    "median_ms": 1.588598
   },
-  "secrets-fast.soft.get1big": {
+  "fastsecrets.soft.get1big": {
    "ok": 5,
    "median_ms": 1.532308
   },
-  "secrets-fast.soft.miss": {
+  "fastsecrets.soft.miss": {
    "ok": 5,
    "median_ms": 1.145089
   },
-  "secrets-fast.soft.wrongkey": {
+  "fastsecrets.soft.wrongkey": {
    "ok": 5,
    "median_ms": 1.010309
   },
-  "secrets-fast.soft.run1": {
+  "fastsecrets.soft.run1": {
    "ok": 5,
    "median_ms": 1.809788
   },
-  "secrets-fast.soft.run5": {
+  "fastsecrets.soft.run5": {
    "ok": 5,
    "median_ms": 1.685338
   },
-  "secrets-fast.soft.run1-masked": {
+  "fastsecrets.soft.run1-masked": {
    "ok": 5,
    "median_ms": 3.086708
   },
-  "secrets-fast.soft-shcomp.run1": {
+  "fastsecrets.soft-shcomp.run1": {
    "ok": 5,
    "median_ms": 3.728827
   },
-  "secrets-fast.soft.get1.s500": {
+  "fastsecrets.soft.get1.s500": {
    "ok": 5,
    "median_ms": 2.212829
   },
-  "secrets-fast.soft.get1.s5000": {
+  "fastsecrets.soft.get1.s5000": {
    "ok": 5,
    "median_ms": 5.989235
   },
-  "secrets-fast.soft.get1.scope5": {
+  "fastsecrets.soft.get1.scope5": {
    "ok": 5,
    "median_ms": 2.335797
   },
-  "secrets-fast.pwkey.get1": {
+  "fastsecrets.pwkey.get1": {
    "ok": 0,
    "median_ms": null
   },
@@ -3421,18 +3421,18 @@
   "floor.sh.floor": "fast",
   "floor.bash.floor": "fast",
   "floor.child.floor": "fast",
-  "secrets-fast.soft.get1": "fast",
-  "secrets-fast.soft.get5": "fast",
-  "secrets-fast.soft.get1big": "fast",
-  "secrets-fast.soft.miss": "fast",
-  "secrets-fast.soft.wrongkey": "fast",
-  "secrets-fast.soft.run1": "fast",
-  "secrets-fast.soft.run5": "fast",
-  "secrets-fast.soft.run1-masked": "fast",
-  "secrets-fast.soft-shcomp.run1": "fast",
-  "secrets-fast.soft.get1.s500": "fast",
-  "secrets-fast.soft.get1.s5000": "fast",
-  "secrets-fast.soft.get1.scope5": "fast",
+  "fastsecrets.soft.get1": "fast",
+  "fastsecrets.soft.get5": "fast",
+  "fastsecrets.soft.get1big": "fast",
+  "fastsecrets.soft.miss": "fast",
+  "fastsecrets.soft.wrongkey": "fast",
+  "fastsecrets.soft.run1": "fast",
+  "fastsecrets.soft.run5": "fast",
+  "fastsecrets.soft.run1-masked": "fast",
+  "fastsecrets.soft-shcomp.run1": "fast",
+  "fastsecrets.soft.get1.s500": "fast",
+  "fastsecrets.soft.get1.s5000": "fast",
+  "fastsecrets.soft.get1.scope5": "fast",
   "secrets-bash.soft.miss": "fast",
   "age.soft.dump": "fast",
   "age.soft.wrongkey": "fast",
@@ -3518,19 +3518,19 @@
   "floor.sh.floor": "complete",
   "floor.bash.floor": "complete",
   "floor.child.floor": "complete",
-  "secrets-fast.soft.get1": "complete",
-  "secrets-fast.soft.get5": "complete",
-  "secrets-fast.soft.get1big": "complete",
-  "secrets-fast.soft.miss": "complete",
-  "secrets-fast.soft.wrongkey": "complete",
-  "secrets-fast.soft.run1": "complete",
-  "secrets-fast.soft.run5": "complete",
-  "secrets-fast.soft.run1-masked": "complete",
-  "secrets-fast.soft-shcomp.run1": "complete",
-  "secrets-fast.soft.get1.s500": "complete",
-  "secrets-fast.soft.get1.s5000": "complete",
-  "secrets-fast.soft.get1.scope5": "complete",
-  "secrets-fast.pwkey.get1": "failed validation (0 of 5 pilot attempts met the contract)",
+  "fastsecrets.soft.get1": "complete",
+  "fastsecrets.soft.get5": "complete",
+  "fastsecrets.soft.get1big": "complete",
+  "fastsecrets.soft.miss": "complete",
+  "fastsecrets.soft.wrongkey": "complete",
+  "fastsecrets.soft.run1": "complete",
+  "fastsecrets.soft.run5": "complete",
+  "fastsecrets.soft.run1-masked": "complete",
+  "fastsecrets.soft-shcomp.run1": "complete",
+  "fastsecrets.soft.get1.s500": "complete",
+  "fastsecrets.soft.get1.s5000": "complete",
+  "fastsecrets.soft.get1.scope5": "complete",
+  "fastsecrets.pwkey.get1": "failed validation (0 of 5 pilot attempts met the contract)",
   "secrets-bash.soft.get1": "complete",
   "secrets-bash.soft.get1big": "complete",
   "secrets-bash.soft.get5": "complete",

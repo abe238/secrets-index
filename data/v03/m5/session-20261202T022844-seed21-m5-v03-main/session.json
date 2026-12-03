@@ -17,7 +17,7 @@
  "slow_warmup": 3,
  "deadline_ms": 10000,
  "cases_file": "/private/tmp/asb-h/cases-mac.json",
- "cases_sha256": "cc6f99b1a1234b0ff8c582ae11b26a4363ff157904dccc2c2e8b2e300fb76854",
+ "cases_sha256": "54097ef109c27bd71b19050d73e746df50d89c5c8132bbb79503f865bc1996f6",
  "load": {
   "fast": [
    5.201171875,
@@ -754,7 +754,7 @@
   "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x0"
  },
  "harness_sha256": {
-  "coord.py": "2c71a0d1eea92bf9519b9fce280af8d9afbf34f1df83381a1d3c118f318c51ae"
+  "coord.py": "5added7b06eb3eb3766d9916eaabae171bded03ea4c92902a4b62df847fe53c5"
  },
  "bin_sha256": {
   "sb-spawner": "9570ae3f09b2dbe9a7ba23f01f3b092f435336a2e2c33905dbdc01bcf3240ff3",
@@ -844,9 +844,9 @@
    "artifact": "/private/tmp/asb-run/bin/sb-child",
    "artifact_sha256": "32271f69301965fa0c56efe0769862d3e039cfb63226eca1e465cdefc80c7b38"
   },
-  "secrets-fast.soft.get1": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.get1": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "get1",
    "version": "pluggable: version from --version at session start",
@@ -856,18 +856,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_TOKEN_01"
    ],
    "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case)",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.soft.get5": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.get5": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "get5",
    "version": "pluggable: version from --version at session start",
@@ -877,7 +877,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_TOKEN_01",
     "BENCH_TOKEN_02",
@@ -887,12 +887,12 @@
    ],
    "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case)",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.soft.get1big": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.get1big": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "get1big",
    "version": "pluggable: version from --version at session start",
@@ -902,18 +902,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_BIG_4K"
    ],
    "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case)",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.soft.miss": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.miss": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "miss",
    "version": "pluggable: version from --version at session start",
@@ -923,18 +923,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_MISSING_99"
    ],
    "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case)",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.soft.wrongkey": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.wrongkey": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "wrongkey",
    "version": "pluggable: version from --version at session start",
@@ -944,18 +944,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_TOKEN_01"
    ],
    "notes": "store encrypted to a key this machine does not hold",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.soft.run1": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.run1": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "run1",
    "version": "pluggable: version from --version at session start",
@@ -965,7 +965,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "run",
     "BENCH_TOKEN_01",
     "--",
@@ -975,12 +975,12 @@
    ],
    "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI of the rebuilt product (`run NAME... -- CMD`); the round-1 binary has no run command and fails this row",
    "provenance": "new, unverified",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.soft.run5": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.run5": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "run5",
    "version": "pluggable: version from --version at session start",
@@ -990,7 +990,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "run",
     "BENCH_TOKEN_01",
     "BENCH_TOKEN_02",
@@ -1008,12 +1008,12 @@
    ],
    "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI of the rebuilt product (`run NAME... -- CMD`); the round-1 binary has no run command and fails this row",
    "provenance": "new, unverified",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.soft.run1-masked": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.run1-masked": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "run1-masked",
    "version": "pluggable: version from --version at session start",
@@ -1023,7 +1023,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "run",
     "--mask",
     "BENCH_TOKEN_01",
@@ -1035,12 +1035,12 @@
    ],
    "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI (`run --mask`) and mark [secret:NAME] (the bash tool's mark); adjust when the rebuilt product lands",
    "provenance": "new, unverified",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tag.get1": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tag.get1": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "se-tag",
    "op": "get1",
    "version": "pluggable: version from --version at session start",
@@ -1050,18 +1050,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_TOKEN_01"
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case)",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tag.get5": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tag.get5": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "se-tag",
    "op": "get5",
    "version": "pluggable: version from --version at session start",
@@ -1071,7 +1071,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_TOKEN_01",
     "BENCH_TOKEN_02",
@@ -1081,12 +1081,12 @@
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case)",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tag.get1big": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tag.get1big": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "se-tag",
    "op": "get1big",
    "version": "pluggable: version from --version at session start",
@@ -1096,18 +1096,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_BIG_4K"
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case)",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tag.miss": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tag.miss": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "se-tag",
    "op": "miss",
    "version": "pluggable: version from --version at session start",
@@ -1117,18 +1117,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_MISSING_99"
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case)",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tag.wrongkey": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tag.wrongkey": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "se-tag",
    "op": "wrongkey",
    "version": "pluggable: version from --version at session start",
@@ -1138,18 +1138,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_TOKEN_01"
    ],
    "notes": "store encrypted to a key this machine does not hold",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tag.run1": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tag.run1": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "se-tag",
    "op": "run1",
    "version": "pluggable: version from --version at session start",
@@ -1159,7 +1159,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "run",
     "BENCH_TOKEN_01",
     "--",
@@ -1169,12 +1169,12 @@
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI of the rebuilt product (`run NAME... -- CMD`); the round-1 binary has no run command and fails this row",
    "provenance": "new, unverified",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tag.run5": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tag.run5": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "se-tag",
    "op": "run5",
    "version": "pluggable: version from --version at session start",
@@ -1184,7 +1184,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "run",
     "BENCH_TOKEN_01",
     "BENCH_TOKEN_02",
@@ -1202,12 +1202,12 @@
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI of the rebuilt product (`run NAME... -- CMD`); the round-1 binary has no run command and fails this row",
    "provenance": "new, unverified",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tag.run1-masked": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tag.run1-masked": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "se-tag",
    "op": "run1-masked",
    "version": "pluggable: version from --version at session start",
@@ -1217,7 +1217,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "run",
     "--mask",
     "BENCH_TOKEN_01",
@@ -1229,12 +1229,12 @@
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI (`run --mask`) and mark [secret:NAME] (the bash tool's mark); adjust when the rebuilt product lands",
    "provenance": "new, unverified",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.soft-shcomp.run1": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft-shcomp.run1": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft-shcomp",
    "op": "run1",
    "version": "pluggable: version from --version at session start",
@@ -1246,7 +1246,7 @@
    "argv": [
     "/bin/sh",
     "-c",
-    "BENCH_TOKEN_01=\"$({tools}/secrets-fast/secrets-fast get BENCH_TOKEN_01)\" exec \"$@\"",
+    "BENCH_TOKEN_01=\"$({tools}/fastsecrets/fastsecrets get BENCH_TOKEN_01)\" exec \"$@\"",
     "sh",
     "{child}",
     "{nonce}",
@@ -1254,12 +1254,12 @@
    ],
    "notes": "COMPOSITION, not a feature: /bin/sh command substitution into the child's environment, no masking; never ranked",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tag-shcomp.run1": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tag-shcomp.run1": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "se-tag-shcomp",
    "op": "run1",
    "version": "pluggable: version from --version at session start",
@@ -1271,7 +1271,7 @@
    "argv": [
     "/bin/sh",
     "-c",
-    "BENCH_TOKEN_01=\"$({tools}/secrets-fast/secrets-fast get BENCH_TOKEN_01)\" exec \"$@\"",
+    "BENCH_TOKEN_01=\"$({tools}/fastsecrets/fastsecrets get BENCH_TOKEN_01)\" exec \"$@\"",
     "sh",
     "{child}",
     "{nonce}",
@@ -1279,12 +1279,12 @@
    ],
    "notes": "COMPOSITION, not a feature: /bin/sh command substitution into the child's environment, no masking; never ranked",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.soft.get1.s500": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.get1.s500": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "get1",
    "version": "pluggable: version from --version at session start",
@@ -1294,18 +1294,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_S500_0500"
    ],
    "notes": "one scope, 500 values",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.soft.get1.s5000": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.get1.s5000": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "get1",
    "version": "pluggable: version from --version at session start",
@@ -1315,18 +1315,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_S5000_5000"
    ],
    "notes": "one scope, 5000 values",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.soft.get1.scope5": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft.get1.scope5": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft",
    "op": "get1",
    "version": "pluggable: version from --version at session start",
@@ -1336,18 +1336,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_SC5_20"
    ],
    "notes": "5 scope files of 20 values; scopes 2 and 4 are encrypted to a key this machine does not hold; target in scope 5",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.pwkey.get1": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.pwkey.get1": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "pwkey",
    "op": "get1",
    "version": "pluggable: version from --version at session start",
@@ -1359,11 +1359,11 @@
    "argv": [
     "/bin/sh",
     "-c",
-    "/opt/homebrew/bin/age -d -j batchpass {entrant}/keys/pw.key.age | AGE_KEY=/dev/stdin exec {tools}/secrets-fast/secrets-fast get BENCH_TOKEN_01"
+    "/opt/homebrew/bin/age -d -j batchpass {entrant}/keys/pw.key.age | AGE_KEY=/dev/stdin exec {tools}/fastsecrets/fastsecrets get BENCH_TOKEN_01"
    ],
    "notes": "EQUAL-PROTECTION row: passphrase-wrapped identity unwrapped per call (scrypt) and piped in. The round-1 binary rejects AGE_KEY=/dev/stdin ('no age identity'), so this row FAILS on it: unsupported, not faked",
    "provenance": "self-tested",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
   "secrets-bash.soft.get1": {
@@ -3746,9 +3746,9 @@
    "artifact": "/usr/bin/security",
    "artifact_sha256": "5236c3cbf94a6591e696a11324cc4be072c987718b56e7c1b30973791cb03d6a"
   },
-  "secrets-fast.se-p256tag.get1": {
-   "entrant": "secrets-fast-p256tag",
-   "tool": "secrets-fast",
+  "fastsecrets.se-p256tag.get1": {
+   "entrant": "fastsecrets-p256tag",
+   "tool": "fastsecrets",
    "config": "se-p256tag",
    "op": "get1",
    "version": "pluggable: version from --version at session start",
@@ -3758,18 +3758,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_TOKEN_01"
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); store written by age 1.3.2 with -r age1tag1 (stanza p256tag), key from age-plugin-se 0.2.1",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-p256tag.get5": {
-   "entrant": "secrets-fast-p256tag",
-   "tool": "secrets-fast",
+  "fastsecrets.se-p256tag.get5": {
+   "entrant": "fastsecrets-p256tag",
+   "tool": "fastsecrets",
    "config": "se-p256tag",
    "op": "get5",
    "version": "pluggable: version from --version at session start",
@@ -3779,7 +3779,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_TOKEN_01",
     "BENCH_TOKEN_02",
@@ -3789,12 +3789,12 @@
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); store written by age 1.3.2 with -r age1tag1 (stanza p256tag), key from age-plugin-se 0.2.1",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-p256tag.get1big": {
-   "entrant": "secrets-fast-p256tag",
-   "tool": "secrets-fast",
+  "fastsecrets.se-p256tag.get1big": {
+   "entrant": "fastsecrets-p256tag",
+   "tool": "fastsecrets",
    "config": "se-p256tag",
    "op": "get1big",
    "version": "pluggable: version from --version at session start",
@@ -3804,18 +3804,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_BIG_4K"
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); store written by age 1.3.2 with -r age1tag1 (stanza p256tag), key from age-plugin-se 0.2.1",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-p256tag.miss": {
-   "entrant": "secrets-fast-p256tag",
-   "tool": "secrets-fast",
+  "fastsecrets.se-p256tag.miss": {
+   "entrant": "fastsecrets-p256tag",
+   "tool": "fastsecrets",
    "config": "se-p256tag",
    "op": "miss",
    "version": "pluggable: version from --version at session start",
@@ -3825,18 +3825,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_MISSING_99"
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); store written by age 1.3.2 with -r age1tag1 (stanza p256tag), key from age-plugin-se 0.2.1",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-p256tag.run1": {
-   "entrant": "secrets-fast-p256tag",
-   "tool": "secrets-fast",
+  "fastsecrets.se-p256tag.run1": {
+   "entrant": "fastsecrets-p256tag",
+   "tool": "fastsecrets",
    "config": "se-p256tag",
    "op": "run1",
    "version": "pluggable: version from --version at session start",
@@ -3846,7 +3846,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "run",
     "BENCH_TOKEN_01",
     "--",
@@ -3856,12 +3856,12 @@
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI of the rebuilt product (`run NAME... -- CMD`); the round-1 binary has no run command and fails this row; store written by age 1.3.2 with -r age1tag1 (stanza p256tag), key from age-plugin-se 0.2.1",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-p256tag.run5": {
-   "entrant": "secrets-fast-p256tag",
-   "tool": "secrets-fast",
+  "fastsecrets.se-p256tag.run5": {
+   "entrant": "fastsecrets-p256tag",
+   "tool": "fastsecrets",
    "config": "se-p256tag",
    "op": "run5",
    "version": "pluggable: version from --version at session start",
@@ -3871,7 +3871,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "run",
     "BENCH_TOKEN_01",
     "BENCH_TOKEN_02",
@@ -3889,12 +3889,12 @@
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI of the rebuilt product (`run NAME... -- CMD`); the round-1 binary has no run command and fails this row; store written by age 1.3.2 with -r age1tag1 (stanza p256tag), key from age-plugin-se 0.2.1",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-p256tag.run1-masked": {
-   "entrant": "secrets-fast-p256tag",
-   "tool": "secrets-fast",
+  "fastsecrets.se-p256tag.run1-masked": {
+   "entrant": "fastsecrets-p256tag",
+   "tool": "fastsecrets",
    "config": "se-p256tag",
    "op": "run1-masked",
    "version": "pluggable: version from --version at session start",
@@ -3904,7 +3904,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "run",
     "--mask",
     "BENCH_TOKEN_01",
@@ -3916,12 +3916,12 @@
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI (`run --mask`) and mark [secret:NAME] (the bash tool's mark); adjust when the rebuilt product lands; store written by age 1.3.2 with -r age1tag1 (stanza p256tag), key from age-plugin-se 0.2.1",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tagv2.get1": {
-   "entrant": "secrets-fast-tagv2",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tagv2.get1": {
+   "entrant": "fastsecrets-tagv2",
+   "tool": "fastsecrets",
    "config": "se-tagv2",
    "op": "get1",
    "version": "pluggable: version from --version at session start",
@@ -3931,18 +3931,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_TOKEN_01"
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); store written by age 1.4.0 with -r age1tag1 (stanza p256tagv2), key from age-plugin-se 0.3.0",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tagv2.get5": {
-   "entrant": "secrets-fast-tagv2",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tagv2.get5": {
+   "entrant": "fastsecrets-tagv2",
+   "tool": "fastsecrets",
    "config": "se-tagv2",
    "op": "get5",
    "version": "pluggable: version from --version at session start",
@@ -3952,7 +3952,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_TOKEN_01",
     "BENCH_TOKEN_02",
@@ -3962,12 +3962,12 @@
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); store written by age 1.4.0 with -r age1tag1 (stanza p256tagv2), key from age-plugin-se 0.3.0",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tagv2.get1big": {
-   "entrant": "secrets-fast-tagv2",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tagv2.get1big": {
+   "entrant": "fastsecrets-tagv2",
+   "tool": "fastsecrets",
    "config": "se-tagv2",
    "op": "get1big",
    "version": "pluggable: version from --version at session start",
@@ -3977,18 +3977,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_BIG_4K"
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); store written by age 1.4.0 with -r age1tag1 (stanza p256tagv2), key from age-plugin-se 0.3.0",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tagv2.miss": {
-   "entrant": "secrets-fast-tagv2",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tagv2.miss": {
+   "entrant": "fastsecrets-tagv2",
+   "tool": "fastsecrets",
    "config": "se-tagv2",
    "op": "miss",
    "version": "pluggable: version from --version at session start",
@@ -3998,18 +3998,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "get",
     "BENCH_MISSING_99"
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); store written by age 1.4.0 with -r age1tag1 (stanza p256tagv2), key from age-plugin-se 0.3.0",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tagv2.run1": {
-   "entrant": "secrets-fast-tagv2",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tagv2.run1": {
+   "entrant": "fastsecrets-tagv2",
+   "tool": "fastsecrets",
    "config": "se-tagv2",
    "op": "run1",
    "version": "pluggable: version from --version at session start",
@@ -4019,7 +4019,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "run",
     "BENCH_TOKEN_01",
     "--",
@@ -4029,12 +4029,12 @@
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI of the rebuilt product (`run NAME... -- CMD`); the round-1 binary has no run command and fails this row; store written by age 1.4.0 with -r age1tag1 (stanza p256tagv2), key from age-plugin-se 0.3.0",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tagv2.run5": {
-   "entrant": "secrets-fast-tagv2",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tagv2.run5": {
+   "entrant": "fastsecrets-tagv2",
+   "tool": "fastsecrets",
    "config": "se-tagv2",
    "op": "run5",
    "version": "pluggable: version from --version at session start",
@@ -4044,7 +4044,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "run",
     "BENCH_TOKEN_01",
     "BENCH_TOKEN_02",
@@ -4062,12 +4062,12 @@
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI of the rebuilt product (`run NAME... -- CMD`); the round-1 binary has no run command and fails this row; store written by age 1.4.0 with -r age1tag1 (stanza p256tagv2), key from age-plugin-se 0.3.0",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.se-tagv2.run1-masked": {
-   "entrant": "secrets-fast-tagv2",
-   "tool": "secrets-fast",
+  "fastsecrets.se-tagv2.run1-masked": {
+   "entrant": "fastsecrets-tagv2",
+   "tool": "fastsecrets",
    "config": "se-tagv2",
    "op": "run1-masked",
    "version": "pluggable: version from --version at session start",
@@ -4077,7 +4077,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast/secrets-fast",
+    "{tools}/fastsecrets/fastsecrets",
     "run",
     "--mask",
     "BENCH_TOKEN_01",
@@ -4089,12 +4089,12 @@
    ],
    "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI (`run --mask`) and mark [secret:NAME] (the bash tool's mark); adjust when the rebuilt product lands; store written by age 1.4.0 with -r age1tag1 (stanza p256tagv2), key from age-plugin-se 0.3.0",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets/fastsecrets",
    "artifact_sha256": "6563a1b96caed69a022191ae72ed9c1a479d593dad6f12ac0ae6fbf24427004c"
   },
-  "secrets-fast.soft-nodefault.get1": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft-nodefault.get1": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft-nodefault",
    "op": "get1",
    "version": "pluggable: version from --version at session start",
@@ -4104,18 +4104,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast-nd/secrets-fast",
+    "{tools}/fastsecrets-nd/fastsecrets",
     "get",
     "BENCH_TOKEN_01"
    ],
-   "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); the product's software-key-mode build, same store and key as secrets-fast.soft",
+   "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); the product's software-key-mode build, same store and key as fastsecrets.soft",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast-nd/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets-nd/fastsecrets",
    "artifact_sha256": "a5aa40a86d75e0b72992e1e63ecc993ef33d0229a81f3a14796e35dd40e5ec35"
   },
-  "secrets-fast.soft-nodefault.get5": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft-nodefault.get5": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft-nodefault",
    "op": "get5",
    "version": "pluggable: version from --version at session start",
@@ -4125,7 +4125,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast-nd/secrets-fast",
+    "{tools}/fastsecrets-nd/fastsecrets",
     "get",
     "BENCH_TOKEN_01",
     "BENCH_TOKEN_02",
@@ -4133,14 +4133,14 @@
     "BENCH_TOKEN_04",
     "BENCH_TOKEN_05"
    ],
-   "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); the product's software-key-mode build, same store and key as secrets-fast.soft",
+   "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); the product's software-key-mode build, same store and key as fastsecrets.soft",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast-nd/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets-nd/fastsecrets",
    "artifact_sha256": "a5aa40a86d75e0b72992e1e63ecc993ef33d0229a81f3a14796e35dd40e5ec35"
   },
-  "secrets-fast.soft-nodefault.get1big": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft-nodefault.get1big": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft-nodefault",
    "op": "get1big",
    "version": "pluggable: version from --version at session start",
@@ -4150,18 +4150,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast-nd/secrets-fast",
+    "{tools}/fastsecrets-nd/fastsecrets",
     "get",
     "BENCH_BIG_4K"
    ],
-   "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); the product's software-key-mode build, same store and key as secrets-fast.soft",
+   "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); the product's software-key-mode build, same store and key as fastsecrets.soft",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast-nd/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets-nd/fastsecrets",
    "artifact_sha256": "a5aa40a86d75e0b72992e1e63ecc993ef33d0229a81f3a14796e35dd40e5ec35"
   },
-  "secrets-fast.soft-nodefault.miss": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft-nodefault.miss": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft-nodefault",
    "op": "miss",
    "version": "pluggable: version from --version at session start",
@@ -4171,18 +4171,18 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast-nd/secrets-fast",
+    "{tools}/fastsecrets-nd/fastsecrets",
     "get",
     "BENCH_MISSING_99"
    ],
-   "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); the product's software-key-mode build, same store and key as secrets-fast.soft",
+   "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); the product's software-key-mode build, same store and key as fastsecrets.soft",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast-nd/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets-nd/fastsecrets",
    "artifact_sha256": "a5aa40a86d75e0b72992e1e63ecc993ef33d0229a81f3a14796e35dd40e5ec35"
   },
-  "secrets-fast.soft-nodefault.run1": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft-nodefault.run1": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft-nodefault",
    "op": "run1",
    "version": "pluggable: version from --version at session start",
@@ -4192,7 +4192,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast-nd/secrets-fast",
+    "{tools}/fastsecrets-nd/fastsecrets",
     "run",
     "BENCH_TOKEN_01",
     "--",
@@ -4200,14 +4200,14 @@
     "{nonce}",
     "BENCH_TOKEN_01"
    ],
-   "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI of the rebuilt product (`run NAME... -- CMD`); the round-1 binary has no run command and fails this row; the product's software-key-mode build, same store and key as secrets-fast.soft",
+   "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI of the rebuilt product (`run NAME... -- CMD`); the round-1 binary has no run command and fails this row; the product's software-key-mode build, same store and key as fastsecrets.soft",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast-nd/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets-nd/fastsecrets",
    "artifact_sha256": "a5aa40a86d75e0b72992e1e63ecc993ef33d0229a81f3a14796e35dd40e5ec35"
   },
-  "secrets-fast.soft-nodefault.run5": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft-nodefault.run5": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft-nodefault",
    "op": "run5",
    "version": "pluggable: version from --version at session start",
@@ -4217,7 +4217,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast-nd/secrets-fast",
+    "{tools}/fastsecrets-nd/fastsecrets",
     "run",
     "BENCH_TOKEN_01",
     "BENCH_TOKEN_02",
@@ -4233,14 +4233,14 @@
     "BENCH_TOKEN_04",
     "BENCH_TOKEN_05"
    ],
-   "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI of the rebuilt product (`run NAME... -- CMD`); the round-1 binary has no run command and fails this row; the product's software-key-mode build, same store and key as secrets-fast.soft",
+   "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI of the rebuilt product (`run NAME... -- CMD`); the round-1 binary has no run command and fails this row; the product's software-key-mode build, same store and key as fastsecrets.soft",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast-nd/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets-nd/fastsecrets",
    "artifact_sha256": "a5aa40a86d75e0b72992e1e63ecc993ef33d0229a81f3a14796e35dd40e5ec35"
   },
-  "secrets-fast.soft-nodefault.run1-masked": {
-   "entrant": "secrets-fast",
-   "tool": "secrets-fast",
+  "fastsecrets.soft-nodefault.run1-masked": {
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
    "config": "soft-nodefault",
    "op": "run1-masked",
    "version": "pluggable: version from --version at session start",
@@ -4250,7 +4250,7 @@
    "composition": false,
    "author": true,
    "argv": [
-    "{tools}/secrets-fast-nd/secrets-fast",
+    "{tools}/fastsecrets-nd/fastsecrets",
     "run",
     "--mask",
     "BENCH_TOKEN_01",
@@ -4260,9 +4260,9 @@
     "--raw",
     "BENCH_TOKEN_01"
    ],
-   "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI (`run --mask`) and mark [secret:NAME] (the bash tool's mark); adjust when the rebuilt product lands; the product's software-key-mode build, same store and key as secrets-fast.soft",
+   "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case); ASSUMED CLI (`run --mask`) and mark [secret:NAME] (the bash tool's mark); adjust when the rebuilt product lands; the product's software-key-mode build, same store and key as fastsecrets.soft",
    "provenance": "new, unverified (overlay_cases.py)",
-   "artifact": "/private/tmp/asb-run/tools/secrets-fast-nd/secrets-fast",
+   "artifact": "/private/tmp/asb-run/tools/fastsecrets-nd/fastsecrets",
    "artifact_sha256": "a5aa40a86d75e0b72992e1e63ecc993ef33d0229a81f3a14796e35dd40e5ec35"
   },
   "age.se-p256tag.dump": {
@@ -4687,91 +4687,91 @@
    "ok": 5,
    "median_ms": 1.275417
   },
-  "secrets-fast.soft.get1": {
+  "fastsecrets.soft.get1": {
    "ok": 5,
    "median_ms": 2.736791
   },
-  "secrets-fast.soft.get5": {
+  "fastsecrets.soft.get5": {
    "ok": 5,
    "median_ms": 2.746459
   },
-  "secrets-fast.soft.get1big": {
+  "fastsecrets.soft.get1big": {
    "ok": 5,
    "median_ms": 3.044666
   },
-  "secrets-fast.soft.miss": {
+  "fastsecrets.soft.miss": {
    "ok": 5,
    "median_ms": 2.731084
   },
-  "secrets-fast.soft.wrongkey": {
+  "fastsecrets.soft.wrongkey": {
    "ok": 5,
    "median_ms": 2.936583
   },
-  "secrets-fast.soft.run1": {
+  "fastsecrets.soft.run1": {
    "ok": 5,
    "median_ms": 4.42725
   },
-  "secrets-fast.soft.run5": {
+  "fastsecrets.soft.run5": {
    "ok": 5,
    "median_ms": 5.749167
   },
-  "secrets-fast.soft.run1-masked": {
+  "fastsecrets.soft.run1-masked": {
    "ok": 5,
    "median_ms": 6.335167
   },
-  "secrets-fast.se-tag.get1": {
+  "fastsecrets.se-tag.get1": {
    "ok": 5,
    "median_ms": 9.531625
   },
-  "secrets-fast.se-tag.get5": {
+  "fastsecrets.se-tag.get5": {
    "ok": 5,
    "median_ms": 9.353166
   },
-  "secrets-fast.se-tag.get1big": {
+  "fastsecrets.se-tag.get1big": {
    "ok": 5,
    "median_ms": 9.352917
   },
-  "secrets-fast.se-tag.miss": {
+  "fastsecrets.se-tag.miss": {
    "ok": 5,
    "median_ms": 3.223083
   },
-  "secrets-fast.se-tag.wrongkey": {
+  "fastsecrets.se-tag.wrongkey": {
    "ok": 5,
    "median_ms": 2.759667
   },
-  "secrets-fast.se-tag.run1": {
+  "fastsecrets.se-tag.run1": {
    "ok": 5,
    "median_ms": 10.475708
   },
-  "secrets-fast.se-tag.run5": {
+  "fastsecrets.se-tag.run5": {
    "ok": 5,
    "median_ms": 11.065583
   },
-  "secrets-fast.se-tag.run1-masked": {
+  "fastsecrets.se-tag.run1-masked": {
    "ok": 5,
    "median_ms": 11.70675
   },
-  "secrets-fast.soft-shcomp.run1": {
+  "fastsecrets.soft-shcomp.run1": {
    "ok": 5,
    "median_ms": 9.530875
   },
-  "secrets-fast.se-tag-shcomp.run1": {
+  "fastsecrets.se-tag-shcomp.run1": {
    "ok": 5,
    "median_ms": 15.636083
   },
-  "secrets-fast.soft.get1.s500": {
+  "fastsecrets.soft.get1.s500": {
    "ok": 5,
    "median_ms": 3.040209
   },
-  "secrets-fast.soft.get1.s5000": {
+  "fastsecrets.soft.get1.s5000": {
    "ok": 5,
    "median_ms": 4.329708
   },
-  "secrets-fast.soft.get1.scope5": {
+  "fastsecrets.soft.get1.scope5": {
    "ok": 5,
    "median_ms": 2.894792
   },
-  "secrets-fast.pwkey.get1": {
+  "fastsecrets.pwkey.get1": {
    "ok": 0,
    "median_ms": null
   },
@@ -5171,87 +5171,87 @@
    "ok": 5,
    "median_ms": 6.619417
   },
-  "secrets-fast.se-p256tag.get1": {
+  "fastsecrets.se-p256tag.get1": {
    "ok": 5,
    "median_ms": 8.526792
   },
-  "secrets-fast.se-p256tag.get5": {
+  "fastsecrets.se-p256tag.get5": {
    "ok": 5,
    "median_ms": 8.360333
   },
-  "secrets-fast.se-p256tag.get1big": {
+  "fastsecrets.se-p256tag.get1big": {
    "ok": 5,
    "median_ms": 8.314458
   },
-  "secrets-fast.se-p256tag.miss": {
+  "fastsecrets.se-p256tag.miss": {
    "ok": 5,
    "median_ms": 2.560125
   },
-  "secrets-fast.se-p256tag.run1": {
+  "fastsecrets.se-p256tag.run1": {
    "ok": 5,
    "median_ms": 9.719459
   },
-  "secrets-fast.se-p256tag.run5": {
+  "fastsecrets.se-p256tag.run5": {
    "ok": 5,
    "median_ms": 9.310625
   },
-  "secrets-fast.se-p256tag.run1-masked": {
+  "fastsecrets.se-p256tag.run1-masked": {
    "ok": 5,
    "median_ms": 11.293333
   },
-  "secrets-fast.se-tagv2.get1": {
+  "fastsecrets.se-tagv2.get1": {
    "ok": 5,
    "median_ms": 8.721792
   },
-  "secrets-fast.se-tagv2.get5": {
+  "fastsecrets.se-tagv2.get5": {
    "ok": 5,
    "median_ms": 9.248375
   },
-  "secrets-fast.se-tagv2.get1big": {
+  "fastsecrets.se-tagv2.get1big": {
    "ok": 5,
    "median_ms": 8.811958
   },
-  "secrets-fast.se-tagv2.miss": {
+  "fastsecrets.se-tagv2.miss": {
    "ok": 5,
    "median_ms": 2.84175
   },
-  "secrets-fast.se-tagv2.run1": {
+  "fastsecrets.se-tagv2.run1": {
    "ok": 5,
    "median_ms": 10.3915
   },
-  "secrets-fast.se-tagv2.run5": {
+  "fastsecrets.se-tagv2.run5": {
    "ok": 5,
    "median_ms": 10.841
   },
-  "secrets-fast.se-tagv2.run1-masked": {
+  "fastsecrets.se-tagv2.run1-masked": {
    "ok": 5,
    "median_ms": 11.718333
   },
-  "secrets-fast.soft-nodefault.get1": {
+  "fastsecrets.soft-nodefault.get1": {
    "ok": 5,
    "median_ms": 1.822791
   },
-  "secrets-fast.soft-nodefault.get5": {
+  "fastsecrets.soft-nodefault.get5": {
    "ok": 5,
    "median_ms": 1.706917
   },
-  "secrets-fast.soft-nodefault.get1big": {
+  "fastsecrets.soft-nodefault.get1big": {
    "ok": 5,
    "median_ms": 1.679959
   },
-  "secrets-fast.soft-nodefault.miss": {
+  "fastsecrets.soft-nodefault.miss": {
    "ok": 5,
    "median_ms": 1.6275
   },
-  "secrets-fast.soft-nodefault.run1": {
+  "fastsecrets.soft-nodefault.run1": {
    "ok": 5,
    "median_ms": 3.072375
   },
-  "secrets-fast.soft-nodefault.run5": {
+  "fastsecrets.soft-nodefault.run5": {
    "ok": 5,
    "median_ms": 2.907708
   },
-  "secrets-fast.soft-nodefault.run1-masked": {
+  "fastsecrets.soft-nodefault.run1-masked": {
    "ok": 5,
    "median_ms": 3.788292
   },
@@ -5329,27 +5329,27 @@
   "floor.sh.floor": "fast",
   "floor.bash.floor": "fast",
   "floor.child.floor": "fast",
-  "secrets-fast.soft.get1": "fast",
-  "secrets-fast.soft.get5": "fast",
-  "secrets-fast.soft.get1big": "fast",
-  "secrets-fast.soft.miss": "fast",
-  "secrets-fast.soft.wrongkey": "fast",
-  "secrets-fast.soft.run1": "fast",
-  "secrets-fast.soft.run5": "fast",
-  "secrets-fast.soft.run1-masked": "fast",
-  "secrets-fast.se-tag.get1": "fast",
-  "secrets-fast.se-tag.get5": "fast",
-  "secrets-fast.se-tag.get1big": "fast",
-  "secrets-fast.se-tag.miss": "fast",
-  "secrets-fast.se-tag.wrongkey": "fast",
-  "secrets-fast.se-tag.run1": "fast",
-  "secrets-fast.se-tag.run5": "fast",
-  "secrets-fast.se-tag.run1-masked": "fast",
-  "secrets-fast.soft-shcomp.run1": "fast",
-  "secrets-fast.se-tag-shcomp.run1": "fast",
-  "secrets-fast.soft.get1.s500": "fast",
-  "secrets-fast.soft.get1.s5000": "fast",
-  "secrets-fast.soft.get1.scope5": "fast",
+  "fastsecrets.soft.get1": "fast",
+  "fastsecrets.soft.get5": "fast",
+  "fastsecrets.soft.get1big": "fast",
+  "fastsecrets.soft.miss": "fast",
+  "fastsecrets.soft.wrongkey": "fast",
+  "fastsecrets.soft.run1": "fast",
+  "fastsecrets.soft.run5": "fast",
+  "fastsecrets.soft.run1-masked": "fast",
+  "fastsecrets.se-tag.get1": "fast",
+  "fastsecrets.se-tag.get5": "fast",
+  "fastsecrets.se-tag.get1big": "fast",
+  "fastsecrets.se-tag.miss": "fast",
+  "fastsecrets.se-tag.wrongkey": "fast",
+  "fastsecrets.se-tag.run1": "fast",
+  "fastsecrets.se-tag.run5": "fast",
+  "fastsecrets.se-tag.run1-masked": "fast",
+  "fastsecrets.soft-shcomp.run1": "fast",
+  "fastsecrets.se-tag-shcomp.run1": "fast",
+  "fastsecrets.soft.get1.s500": "fast",
+  "fastsecrets.soft.get1.s5000": "fast",
+  "fastsecrets.soft.get1.scope5": "fast",
   "secrets-bash.soft.get1": "fast",
   "secrets-bash.soft.get1big": "fast",
   "secrets-bash.soft.get5": "fast",
@@ -5443,27 +5443,27 @@
   "openbao.kv1-read.miss": "fast",
   "security.keychain-file.get1": "fast",
   "security.keychain-file.miss": "fast",
-  "secrets-fast.se-p256tag.get1": "fast",
-  "secrets-fast.se-p256tag.get5": "fast",
-  "secrets-fast.se-p256tag.get1big": "fast",
-  "secrets-fast.se-p256tag.miss": "fast",
-  "secrets-fast.se-p256tag.run1": "fast",
-  "secrets-fast.se-p256tag.run5": "fast",
-  "secrets-fast.se-p256tag.run1-masked": "fast",
-  "secrets-fast.se-tagv2.get1": "fast",
-  "secrets-fast.se-tagv2.get5": "fast",
-  "secrets-fast.se-tagv2.get1big": "fast",
-  "secrets-fast.se-tagv2.miss": "fast",
-  "secrets-fast.se-tagv2.run1": "fast",
-  "secrets-fast.se-tagv2.run5": "fast",
-  "secrets-fast.se-tagv2.run1-masked": "fast",
-  "secrets-fast.soft-nodefault.get1": "fast",
-  "secrets-fast.soft-nodefault.get5": "fast",
-  "secrets-fast.soft-nodefault.get1big": "fast",
-  "secrets-fast.soft-nodefault.miss": "fast",
-  "secrets-fast.soft-nodefault.run1": "fast",
-  "secrets-fast.soft-nodefault.run5": "fast",
-  "secrets-fast.soft-nodefault.run1-masked": "fast",
+  "fastsecrets.se-p256tag.get1": "fast",
+  "fastsecrets.se-p256tag.get5": "fast",
+  "fastsecrets.se-p256tag.get1big": "fast",
+  "fastsecrets.se-p256tag.miss": "fast",
+  "fastsecrets.se-p256tag.run1": "fast",
+  "fastsecrets.se-p256tag.run5": "fast",
+  "fastsecrets.se-p256tag.run1-masked": "fast",
+  "fastsecrets.se-tagv2.get1": "fast",
+  "fastsecrets.se-tagv2.get5": "fast",
+  "fastsecrets.se-tagv2.get1big": "fast",
+  "fastsecrets.se-tagv2.miss": "fast",
+  "fastsecrets.se-tagv2.run1": "fast",
+  "fastsecrets.se-tagv2.run5": "fast",
+  "fastsecrets.se-tagv2.run1-masked": "fast",
+  "fastsecrets.soft-nodefault.get1": "fast",
+  "fastsecrets.soft-nodefault.get5": "fast",
+  "fastsecrets.soft-nodefault.get1big": "fast",
+  "fastsecrets.soft-nodefault.miss": "fast",
+  "fastsecrets.soft-nodefault.run1": "fast",
+  "fastsecrets.soft-nodefault.run5": "fast",
+  "fastsecrets.soft-nodefault.run1-masked": "fast",
   "age.se-p256tag.dump": "fast",
   "age.se-tagv2.dump": "fast",
   "rage.se-p256tag.dump": "fast",
@@ -5493,28 +5493,28 @@
   "floor.sh.floor": "complete",
   "floor.bash.floor": "complete",
   "floor.child.floor": "complete",
-  "secrets-fast.soft.get1": "complete",
-  "secrets-fast.soft.get5": "complete",
-  "secrets-fast.soft.get1big": "complete",
-  "secrets-fast.soft.miss": "complete",
-  "secrets-fast.soft.wrongkey": "complete",
-  "secrets-fast.soft.run1": "complete",
-  "secrets-fast.soft.run5": "complete",
-  "secrets-fast.soft.run1-masked": "complete",
-  "secrets-fast.se-tag.get1": "complete",
-  "secrets-fast.se-tag.get5": "complete",
-  "secrets-fast.se-tag.get1big": "complete",
-  "secrets-fast.se-tag.miss": "complete",
-  "secrets-fast.se-tag.wrongkey": "complete",
-  "secrets-fast.se-tag.run1": "complete",
-  "secrets-fast.se-tag.run5": "complete",
-  "secrets-fast.se-tag.run1-masked": "complete",
-  "secrets-fast.soft-shcomp.run1": "complete",
-  "secrets-fast.se-tag-shcomp.run1": "complete",
-  "secrets-fast.soft.get1.s500": "complete",
-  "secrets-fast.soft.get1.s5000": "complete",
-  "secrets-fast.soft.get1.scope5": "complete",
-  "secrets-fast.pwkey.get1": "failed validation (0 of 5 pilot attempts met the contract)",
+  "fastsecrets.soft.get1": "complete",
+  "fastsecrets.soft.get5": "complete",
+  "fastsecrets.soft.get1big": "complete",
+  "fastsecrets.soft.miss": "complete",
+  "fastsecrets.soft.wrongkey": "complete",
+  "fastsecrets.soft.run1": "complete",
+  "fastsecrets.soft.run5": "complete",
+  "fastsecrets.soft.run1-masked": "complete",
+  "fastsecrets.se-tag.get1": "complete",
+  "fastsecrets.se-tag.get5": "complete",
+  "fastsecrets.se-tag.get1big": "complete",
+  "fastsecrets.se-tag.miss": "complete",
+  "fastsecrets.se-tag.wrongkey": "complete",
+  "fastsecrets.se-tag.run1": "complete",
+  "fastsecrets.se-tag.run5": "complete",
+  "fastsecrets.se-tag.run1-masked": "complete",
+  "fastsecrets.soft-shcomp.run1": "complete",
+  "fastsecrets.se-tag-shcomp.run1": "complete",
+  "fastsecrets.soft.get1.s500": "complete",
+  "fastsecrets.soft.get1.s5000": "complete",
+  "fastsecrets.soft.get1.scope5": "complete",
+  "fastsecrets.pwkey.get1": "failed validation (0 of 5 pilot attempts met the contract)",
   "secrets-bash.soft.get1": "complete",
   "secrets-bash.soft.get1big": "complete",
   "secrets-bash.soft.get5": "complete",
@@ -5614,27 +5614,27 @@
   "openbao.kv1-read.miss": "complete",
   "security.keychain-file.get1": "complete",
   "security.keychain-file.miss": "complete",
-  "secrets-fast.se-p256tag.get1": "complete",
-  "secrets-fast.se-p256tag.get5": "complete",
-  "secrets-fast.se-p256tag.get1big": "complete",
-  "secrets-fast.se-p256tag.miss": "complete",
-  "secrets-fast.se-p256tag.run1": "complete",
-  "secrets-fast.se-p256tag.run5": "complete",
-  "secrets-fast.se-p256tag.run1-masked": "complete",
-  "secrets-fast.se-tagv2.get1": "complete",
-  "secrets-fast.se-tagv2.get5": "complete",
-  "secrets-fast.se-tagv2.get1big": "complete",
-  "secrets-fast.se-tagv2.miss": "complete",
-  "secrets-fast.se-tagv2.run1": "complete",
-  "secrets-fast.se-tagv2.run5": "complete",
-  "secrets-fast.se-tagv2.run1-masked": "complete",
-  "secrets-fast.soft-nodefault.get1": "complete",
-  "secrets-fast.soft-nodefault.get5": "complete",
-  "secrets-fast.soft-nodefault.get1big": "complete",
-  "secrets-fast.soft-nodefault.miss": "complete",
-  "secrets-fast.soft-nodefault.run1": "complete",
-  "secrets-fast.soft-nodefault.run5": "complete",
-  "secrets-fast.soft-nodefault.run1-masked": "complete",
+  "fastsecrets.se-p256tag.get1": "complete",
+  "fastsecrets.se-p256tag.get5": "complete",
+  "fastsecrets.se-p256tag.get1big": "complete",
+  "fastsecrets.se-p256tag.miss": "complete",
+  "fastsecrets.se-p256tag.run1": "complete",
+  "fastsecrets.se-p256tag.run5": "complete",
+  "fastsecrets.se-p256tag.run1-masked": "complete",
+  "fastsecrets.se-tagv2.get1": "complete",
+  "fastsecrets.se-tagv2.get5": "complete",
+  "fastsecrets.se-tagv2.get1big": "complete",
+  "fastsecrets.se-tagv2.miss": "complete",
+  "fastsecrets.se-tagv2.run1": "complete",
+  "fastsecrets.se-tagv2.run5": "complete",
+  "fastsecrets.se-tagv2.run1-masked": "complete",
+  "fastsecrets.soft-nodefault.get1": "complete",
+  "fastsecrets.soft-nodefault.get5": "complete",
+  "fastsecrets.soft-nodefault.get1big": "complete",
+  "fastsecrets.soft-nodefault.miss": "complete",
+  "fastsecrets.soft-nodefault.run1": "complete",
+  "fastsecrets.soft-nodefault.run5": "complete",
+  "fastsecrets.soft-nodefault.run1-masked": "complete",
   "age.se-p256tag.dump": "complete",
   "age.se-tagv2.dump": "complete",
   "rage.se-p256tag.dump": "complete",

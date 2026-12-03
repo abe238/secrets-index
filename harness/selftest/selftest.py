@@ -93,32 +93,32 @@ def main():
     coord.init(root, bindir)
     open(os.path.join(root, ".asb-selftest"), "w").close()
     root = os.path.realpath(root)
-    coord.stage(root, [f"secrets-fast/secrets-fast={sf}", f"fake/fake.sh={HERE}/fake.sh"])
+    coord.stage(root, [f"fastsecrets/fastsecrets={sf}", f"fake/fake.sh={HERE}/fake.sh"])
     t_start = time.time()
 
     # ---------------------------------------------------------------- A: generator rows that can run here
     g = gen_cases.build(MACHINE, sf)
     gen_path = os.path.join(root, "private", "cases-gen.json")
     json.dump({"schema": "asb-cases/0.2", "machine": MACHINE, "entrants": g.entrants, "cases": g.cases}, open(gen_path, "w"), indent=1)
-    sfail = coord.cmd_setup(gen_path, root, "secrets-fast,age")
+    sfail = coord.cmd_setup(gen_path, root, "fastsecrets,age")
     # v0.3: the Linux pwkey steps find age-plugin-batchpass in the image's unpacked age release (gen_cases AGEDIR), so no
     # setup step may fail on either machine
     ok_labels = set()
-    expect("generator: setup of secrets-fast and age entrants (fixture on stdin, inside the boundary)",
+    expect("generator: setup of fastsecrets and age entrants (fixture on stdin, inside the boundary)",
            all(f["label"] in ok_labels for f in sfail), sfail or "all steps ok")
-    rows = coord.cmd_validate(gen_path, root, 5, None, "floors,secrets-fast,age", coord.DEADLINE_MS)
-    known_fail = re.compile(r"^secrets-fast\.(soft|se-tag)\.(run1|run5|run1-masked)$|^secrets-fast\.pwkey\.get1$")
+    rows = coord.cmd_validate(gen_path, root, 5, None, "floors,fastsecrets,age", coord.DEADLINE_MS)
+    known_fail = re.compile(r"^fastsecrets\.(soft|se-tag)\.(run1|run5|run1-masked)$|^fastsecrets\.pwkey\.get1$")
     gen_obs = {r["id"]: (r["ok"], r["attempts"], r["why"]) for r in rows}
     unexpected = {k: v for k, v in gen_obs.items() if (v[0] != v[1]) != bool(known_fail.match(k))}
-    expect("generator rows: every floor/secrets-fast/age row passes, except the ones the round-1 binary cannot do",
+    expect("generator rows: every floor/fastsecrets/age row passes, except the ones the round-1 binary cannot do",
            not unexpected, {"rows": len(rows), "failing_as_expected": sorted(k for k in gen_obs if known_fail.match(k)), "unexpected": unexpected})
 
     # ---------------------------------------------------------------- B: fakes that cheat, 5 short sessions
     fk = fake_cases()
     fk_path = os.path.join(root, "private", "cases-fake.json")
-    keep = {"floor.true.floor", "floor.sh.floor", "secrets-fast.soft.get1", "age.soft.dump"}
+    keep = {"floor.true.floor", "floor.sh.floor", "fastsecrets.soft.get1", "age.soft.dump"}
     fk["cases"] += [c for c in g.cases if c["id"] in keep]
-    fk["entrants"].update({k: g.entrants[k] for k in ("floors", "secrets-fast", "age")})
+    fk["entrants"].update({k: g.entrants[k] for k in ("floors", "fastsecrets", "age")})
     json.dump(fk, open(fk_path, "w"), indent=1)
     sfail = coord.cmd_setup(fk_path, root, ",".join(e for e in fk["entrants"] if fk["entrants"][e]["tool"] == "fake"))
     expect("fake entrants: setup", not sfail, sfail or "all steps ok")
@@ -135,7 +135,7 @@ def main():
         xs = [x for x in by.get(cid, []) if phase_pred(x["p"])]
         return sum(not x["ok"] for x in xs), len(xs), sorted({x["why"] for x in xs if x["why"]}), sorted({x["e1"] for x in xs if x["e1"]})[:3]
 
-    for cid in [c["id"] for c in fk["cases"] if c["entrant"] in ("honest", "twin", "floors", "secrets-fast", "age")]:
+    for cid in [c["id"] for c in fk["cases"] if c["entrant"] in ("honest", "twin", "floors", "fastsecrets", "age")]:
         f, n, why, _ = fails(cid)
         expect(f"honest row {cid}: no failures", f == 0 and n > 0, f"{f}/{n} failed {why}")
     f, n, why, _ = fails("fake-sixth.sixth.get5")
@@ -187,8 +187,8 @@ def main():
            {"discarded_sessions": dropped, **{k: rr[k]["not_ranked_because"] for k in ("fake-honest.honest.get1", "fake-flaky.flaky.get1", "floor.true.floor")}})
     tie = stats.compare(sess, "fake-honest.honest.get1", "fake-twin.honest.get1")
     expect("stats on real samples: two identical fake tools are never called a winner", tie["verdict"] in ("tied", "inconclusive"), tie)
-    gap = stats.compare(sess, "secrets-fast.soft.get1", "fake-honest.honest.get1")
-    expect("stats on real samples: comparison runs end to end (secrets-fast soft get1 vs a sh+sed fake)", "verdict" in gap, gap)
+    gap = stats.compare(sess, "fastsecrets.soft.get1", "fake-honest.honest.get1")
+    expect("stats on real samples: comparison runs end to end (fastsecrets soft get1 vs a sh+sed fake)", "verdict" in gap, gap)
 
     # ---------------------------------------------------------------- C: positive controls (no boundary)
     spec, cases = coord.load_cases(fk_path, "fake-otherstore.otherstore.get1,fake-fixture.fixture.get1,fake-results.results.get1")

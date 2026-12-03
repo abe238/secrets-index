@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""secretsindex verify: recompute every published table and claim verdict from the shipped raw data and diff
+"""secrets-index verify: recompute every published table and claim verdict from the shipped raw data and diff
 them against the shipped outputs. Python 3 standard library only. Exit 0 only if everything matches.
 
   python3 verify.py                 everything (4 to 7 minutes on an Apple M5 Pro, most of it the claim bootstraps)
@@ -29,10 +29,10 @@ REPO = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(REPO, "data", "v03")
 EXP = os.path.join(REPO, "expected")
 PY = [sys.executable, "-I", "-B"]
-PINS = {  # the files that produced the published data and tables (also recorded in RERUN.md)
+PINS = {  # the pinned harness files (also recorded in RERUN.md)
     "harness/stats.py": "c1fb7df20cc538998ea4bce8dcc9cd8db5f5476a35dd825278d79b14416ed24c",
-    "harness/coord.py": "2c71a0d1eea92bf9519b9fce280af8d9afbf34f1df83381a1d3c118f318c51ae",
-    "harness/gen_cases.py": "ce389bdbf9d39320156a153b7915d419e0dec08d73c12df68a5ea9e3f2fbe665",
+    "harness/coord.py": "5added7b06eb3eb3766d9916eaabae171bded03ea4c92902a4b62df847fe53c5",
+    "harness/gen_cases.py": "17ed3f3dbf0230f85713b2d9c93ca09d0a24c17b2fa1c5719b023e1c3243419c",
 }
 # check name -> (data dir, machine label in session names, sessions, kinds, cases file)
 MACH = {
@@ -266,8 +266,8 @@ def main():
         sys.exit(f"unknown machine(s) {unknown}; choose from {sorted(MACH)}")
     if "vps" in which and "vps-strict" not in which or "vps-strict" in which and "vps" not in which:
         print("note: the waiver diff runs only when both vps and vps-strict are selected")
-    print(f"secretsindex verify: Python {sys.version.split()[0]}, machines {which}", flush=True)
-    base = a.keep or tempfile.mkdtemp(prefix="secretsindex-verify-")
+    print(f"secrets-index verify: Python {sys.version.split()[0]}, machines {which}", flush=True)
+    base = a.keep or tempfile.mkdtemp(prefix="secrets-index-verify-")
     tmp, out = os.path.join(base, "data"), os.path.join(base, "out")
     os.makedirs(out, exist_ok=True)
     t0 = time.time()

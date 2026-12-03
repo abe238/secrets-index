@@ -1,6 +1,6 @@
 # agent-secrets-bench harness v0.2 (with the v0.3 notes below)
 
-> secretsindex note: this is the harness README as written during development, lightly sanitized. Links to `../v03/*`,
+> secrets-index note: this is the harness README as written during development, lightly sanitized. Links to `../v03/*`,
 > `RIVALS.md` and `SELFTEST.md` point to workspace notes that are not published (GAPS.md). For running it today use
 > RERUN.md; `<bench-host-dir>` and `<round-1 image>` below stand for a host directory and the base image of that time.
 > The sentence below saying nothing here ran the real benchmark predates the v0.3 runs: `coord.py`, `stats.py` and
@@ -22,7 +22,7 @@ entrant env gets `__CF_USER_TEXT_ENCODING` as a login session has it (`spawn_env
 par20 sessions and other rows only from non-par20 sessions. A session without a kind counts as in v0.2. Row fixes:
 `../v03/FIXES.md`. Unattended driver: `../v03/drive-idle.sh`. Copy commands: `../v03/LAUNCH.md`. Every file changed
 in v0.3 has its v0.2 copy beside it as `<file>.v02`. Items 2 and 4 below, and the failing-row notes in `RIVALS.md`, are
-superseded: dotenvx run1/run1-masked, secretspec run1 and the Linux pwkey rows now pass. `secrets-fast.pwkey.get1` still
+superseded: dotenvx run1/run1-masked, secretspec run1 and the Linux pwkey rows now pass. `fastsecrets.pwkey.get1` still
 fails, because of the product's `is_file()` check.
 
 ## What is still missing (read first)
@@ -30,7 +30,7 @@ fails, because of the product's `is_file()` check.
 1. **Rival setup is now written for every entrant (harness-next, 2026-12-02), but piloted only on the M5 and
    the VPS, 3 attempts per row: not a benchmark.** See `RIVALS.md` for per-row results, argv, versions and
    sha256. On the Mac, stage the rivals with `sh stage_rivals.sh RUNROOT SRC` after `coord.py stage` for
-   secrets-fast; on Linux the rows use the image's own `/opt/tools` install. The Air was NOT piloted: a RUNROOT
+   fastsecrets; on Linux the rows use the image's own `/opt/tools` install. The Air was NOT piloted: a RUNROOT
    under `~/asb-bench` breaks the per-entrant sandbox profile (it denies the home folder), see `RIVALS.md`.
 2. **Provenance labels were not changed by the pilot.** Each row carries `provenance`:
    `self-tested` (ran here), `round-1 argv` (same argv shape that validated in round 1, new layout),
@@ -38,17 +38,17 @@ fails, because of the product's `is_file()` check.
    Mac-only: no node in the bench image). The pilot record per row is in `RIVALS.md`, not in these labels.
    Rows that fail their contract by tool behavior (all values injected): `dotenvx.file.run1`,
    `dotenvx.file.run1-masked`, `secretspec.sops.run1`.
-3. **The secrets-fast `run` rows assume a CLI** (`run NAME... -- CMD`, `run --mask`) that the rebuilt product
+3. **The fastsecrets `run` rows assume a CLI** (`run NAME... -- CMD`, `run --mask`) that the rebuilt product
    may or may not have. The round-1 binary has no `run` and fails those rows (exit 2), as it should.
-4. **secrets-fast cannot use a passphrase-wrapped identity.** The equal-protection row
-   (`secrets-fast.pwkey.get1`) fails on the round-1 binary ("no age identity at /dev/stdin"). Shown as a
+4. **fastsecrets cannot use a passphrase-wrapped identity.** The equal-protection row
+   (`fastsecrets.pwkey.get1`) fails on the round-1 binary ("no age identity at /dev/stdin"). Shown as a
    failure, not faked. The Linux image has no `age-plugin-batchpass`, so both pwkey rows fail there too.
 5. **Linux image changes are needed before a Linux run:** the coordinator must run as root inside the
    `--network none` container (to drop each helper to its own uid); the baked `/bench/fixture.env` from round 1
    is owned by uid 1000 and readable by the old entrants, so it must not be used (`coord.py init` writes new
    fixtures under `RUNROOT/private`, mode 0700, root-owned).
 6. **Cold rows** need their own config dir and daemon instance per tool so that stopping a daemon for a cold
-   sample cannot chill a warm row. Only secrets-fast (no daemon) is set up for that today.
+   sample cannot chill a warm row. Only fastsecrets (no daemon) is set up for that today.
 
 ## Files
 
@@ -60,7 +60,7 @@ fails, because of the product's `is_file()` check.
 | `stats.py` | Tables (one per op; median of session medians, min/max session median, pooled p90/p99, failures) and paired comparisons: per-round A-B inside each session, block bootstrap over sessions and 10-round blocks, 95% interval, fixed tie rule. Ranking rules in its docstring. |
 | `test_stats.py` | Unit tests for `stats.py` on synthetic sessions (null, known shift, sub-margin shift, relative margin, session drift, noisy/short, pairing, 99% rule, 5-session rule, load discard, different passes, determinism). |
 | `selftest/fake.sh` | Fake entrants: honest, and cheats (sixth value, empty output, hang, hang every 3rd call, 2% failures, other entrant's store, fixture read, results write, over-injection, fake child output, no masking, miss exits 0). |
-| `cases-mac.json`, `cases-linux.json` | Generator output (secrets-fast path = round-1 copy; regenerate with the rebuilt binary). |
+| `cases-mac.json`, `cases-linux.json` | Generator output (fastsecrets path = round-1 copy; regenerate with the rebuilt binary). |
 | `selftest/selftest.py` | Runs everything above end to end and checks that each cheat is caught, with positive controls. Writes `selftest/last-<machine>.json`. |
 
 ## Layout of a run root (must be outside `$HOME` on macOS)
@@ -103,8 +103,8 @@ CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=rust-lld \
 ```sh
 R=/private/tmp/asb-run   # outside $HOME
 python3 -I coord.py init  $R --bin native/target/release
-python3 -I coord.py stage $R secrets-fast/secrets-fast=/path/to/any-build fnox=/path/to/fnox ...   # NAME=SRC or NAME/FILE=SRC
-python3 -I gen_cases.py mac cases-mac.json --secrets-fast /path/to/secrets-fast
+python3 -I coord.py stage $R fastsecrets/fastsecrets=/path/to/any-build fnox=/path/to/fnox ...   # NAME=SRC or NAME/FILE=SRC
+python3 -I gen_cases.py mac cases-mac.json --fastsecrets /path/to/fastsecrets
 python3 -I coord.py setup    cases-mac.json $R
 python3 -I coord.py validate cases-mac.json $R --attempts 5       # every row, every failure reason printed
 for s in 1 2 3 4 5; do python3 -I coord.py session cases-mac.json $R --seed $s; done   # 5 independently started sessions

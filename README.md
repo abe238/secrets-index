@@ -1,11 +1,11 @@
-# secretsindex
+# secrets-index
 
 A public, peer-checkable benchmark of local secrets tools: how fast a command-line agent can read one secret, five
 secrets, a 4 KB secret, or start a child process with secrets in its environment, using tools that keep the key on
 the same machine (a key file, a Secure Enclave key, the OS keychain, a local server). Every timed attempt is
 shipped, so anyone can recompute every table and verdict below with one command and Python 3.
 
-**Conflict of interest:** the benchmark's author also wrote one entrant, `secrets-fast`. It is tagged `[author]`
+**Conflict of interest:** the benchmark's author also wrote one entrant, `fastsecrets`. It is tagged `[author]`
 in every table. The protocol (PROTOCOL.md) was frozen before the round-2 product changes were measured; every later
 change is dated in its change log, including two made after data was seen (v0.3 and v0.3.1).
 
@@ -15,13 +15,13 @@ Read these with their qualifiers; they are part of the result, not footnotes:
 
 1. **Per measured op, no dump row, default build named.** Verdicts are per operation (get1, get5, get1big, miss,
    wrongkey, run1, run5, run1-masked, par20, cold and the scale variants); there is no blended score.
-   `secrets-fast` has no dump op, so it has no dump row. Counts below are for the default build (`secrets-fast`);
+   `fastsecrets` has no dump op, so it has no dump row. Counts below are for the default build (`fastsecrets`);
    the `--no-default-features` build has its own rows in the full tables.
 2. **Software mode = an unencrypted key file at rest plus a names-only index.** Anyone who can read the key file can
    read every secret. That is the same key-at-rest class as the rivals it is compared with.
 3. **Chip mode is compared with the cache-free field, fnox and sops.** (The age and rage chip rows exist only as dump
-   rows, which have no secrets-fast counterpart.) fnox's daemon row `fnox.se-tag-daemon`, which keeps resolved values
-   in memory as plaintext with no expiry, is shown beside it, and `secrets-fast` loses to it on 7 ops per machine.
+   rows, which have no fastsecrets counterpart.) fnox's daemon row `fnox.se-tag-daemon`, which keeps resolved values
+   in memory as plaintext with no expiry, is shown beside it, and `fastsecrets` loses to it on 7 ops per machine.
 4. **Linux: the load rule was waived on a shared VPS.** 9 of 11 Linux main sessions broke the protocol's load rule
    (CPU steal by other tenants of the host). The published Linux numbers count them anyway; the strict result
    (2 sessions, nothing in main sessions rankable) is shown next to it. See PROTOCOL.md v0.3.1.
@@ -35,25 +35,25 @@ session medians. No cross-machine comparisons.
 
 ### macOS, Apple M5 Pro (18 cores)
 
-- **Software mode** (unencrypted key file at rest plus a names-only index), default build `secrets-fast` vs every rival row with a plaintext key file, per measured op (13 ops; secrets-fast has no dump row): 39 win, 4 no paired comparison out of 43 comparisons. get1 median: secrets-fast 3.24 ms, fnox 6.74 ms, fnox daemon 7.93 ms, sops 12.82 ms. 4 not paired because the two rows ran in different passes (rows with a median over 250 ms run in a separate slow pass; pass.gpg.get5 fell in different passes in different sessions): dotenvx.file.get1 (455.92 ms), dotenvx.npm-node.get1 (531.84 ms), pass.gpg.cold (453.67 ms), pass.gpg.get5 (207.57 ms).
-- **Chip mode** (Secure Enclave key, no prompt), default build vs the cache-free field (fnox and sops chip rows): 25 win out of 25 comparisons. Beside it, vs fnox's plaintext-cache daemon row `fnox.se-tag-daemon`: 2 win, 7 LOSS out of 9. get1 median: secrets-fast 9.02 ms, fnox 17.90 ms, sops 25.68 ms, fnox daemon (cache) 8.00 ms.
+- **Software mode** (unencrypted key file at rest plus a names-only index), default build `fastsecrets` vs every rival row with a plaintext key file, per measured op (13 ops; fastsecrets has no dump row): 39 win, 4 no paired comparison out of 43 comparisons. get1 median: fastsecrets 3.24 ms, fnox 6.74 ms, fnox daemon 7.93 ms, sops 12.82 ms. 4 not paired because the two rows ran in different passes (rows with a median over 250 ms run in a separate slow pass; pass.gpg.get5 fell in different passes in different sessions): dotenvx.file.get1 (455.92 ms), dotenvx.npm-node.get1 (531.84 ms), pass.gpg.cold (453.67 ms), pass.gpg.get5 (207.57 ms).
+- **Chip mode** (Secure Enclave key, no prompt), default build vs the cache-free field (fnox and sops chip rows): 25 win out of 25 comparisons. Beside it, vs fnox's plaintext-cache daemon row `fnox.se-tag-daemon`: 2 win, 7 LOSS out of 9. get1 median: fastsecrets 9.02 ms, fnox 17.90 ms, sops 25.68 ms, fnox daemon (cache) 8.00 ms.
 - Sessions used: 15 of 15.
 
 ### macOS, MacBook Air, Apple M4 (10 cores)
 
-- **Software mode** (unencrypted key file at rest plus a names-only index), default build `secrets-fast` vs every rival row with a plaintext key file, per measured op (13 ops; secrets-fast has no dump row): 41 win, 2 no paired comparison out of 43 comparisons. get1 median: secrets-fast 2.92 ms, fnox 5.88 ms, fnox daemon 7.18 ms, sops 11.62 ms. 2 not paired because the two rows ran in different passes (rows with a median over 250 ms run in a separate slow pass; pass.gpg.get5 fell in different passes in different sessions): dotenvx.file.get1 (476.08 ms), dotenvx.npm-node.get1 (564.70 ms).
-- **Chip mode** (Secure Enclave key, no prompt), default build vs the cache-free field (fnox and sops chip rows): 25 win out of 25 comparisons. Beside it, vs fnox's plaintext-cache daemon row `fnox.se-tag-daemon`: 2 win, 7 LOSS out of 9. get1 median: secrets-fast 8.52 ms, fnox 16.27 ms, sops 23.61 ms, fnox daemon (cache) 7.15 ms.
+- **Software mode** (unencrypted key file at rest plus a names-only index), default build `fastsecrets` vs every rival row with a plaintext key file, per measured op (13 ops; fastsecrets has no dump row): 41 win, 2 no paired comparison out of 43 comparisons. get1 median: fastsecrets 2.92 ms, fnox 5.88 ms, fnox daemon 7.18 ms, sops 11.62 ms. 2 not paired because the two rows ran in different passes (rows with a median over 250 ms run in a separate slow pass; pass.gpg.get5 fell in different passes in different sessions): dotenvx.file.get1 (476.08 ms), dotenvx.npm-node.get1 (564.70 ms).
+- **Chip mode** (Secure Enclave key, no prompt), default build vs the cache-free field (fnox and sops chip rows): 25 win out of 25 comparisons. Beside it, vs fnox's plaintext-cache daemon row `fnox.se-tag-daemon`: 2 win, 7 LOSS out of 9. get1 median: fastsecrets 8.52 ms, fnox 16.27 ms, sops 23.61 ms, fnox daemon (cache) 7.15 ms.
 - Sessions used: 15 of 15.
 
 ### Linux VPS, AMD EPYC 9354P (8 cores), as published: load rule waived on a shared VPS (all 11 main sessions)
 
-- **Software mode** (unencrypted key file at rest plus a names-only index), default build `secrets-fast` vs every rival row with a plaintext key file, per measured op (13 ops; secrets-fast has no dump row): 41 win, 3 no paired comparison out of 44 comparisons. get1 median: secrets-fast 1.59 ms, fnox 11.59 ms, fnox daemon 12.77 ms, sops 36.64 ms. 3 not paired because the two rows ran in different passes (rows with a median over 250 ms run in a separate slow pass; pass.gpg.get5 fell in different passes in different sessions): dotenvx.file.get1 (1501.39 ms), dotenvx.file.run1 (353.40 ms), dotenvx.file.run1-masked (350.44 ms).
+- **Software mode** (unencrypted key file at rest plus a names-only index), default build `fastsecrets` vs every rival row with a plaintext key file, per measured op (13 ops; fastsecrets has no dump row): 41 win, 3 no paired comparison out of 44 comparisons. get1 median: fastsecrets 1.59 ms, fnox 11.59 ms, fnox daemon 12.77 ms, sops 36.64 ms. 3 not paired because the two rows ran in different passes (rows with a median over 250 ms run in a separate slow pass; pass.gpg.get5 fell in different passes in different sessions): dotenvx.file.get1 (1501.39 ms), dotenvx.file.run1 (353.40 ms), dotenvx.file.run1-masked (350.44 ms).
 - **Chip mode**: not measured (no Secure Enclave on Linux).
 - Sessions used: 21 of 21.
 
 ### Linux VPS, strict protocol: load rule applied (2 of 11 main sessions kept, so main-session rows cannot be ranked; the wins are the par20 and cold rows, which come from their own sessions)
 
-- **Software mode** (unencrypted key file at rest plus a names-only index), default build `secrets-fast` vs every rival row with a plaintext key file, per measured op (13 ops; secrets-fast has no dump row): 5 win, 36 unresolved, 3 no paired comparison out of 44 comparisons. get1 median: secrets-fast 1.44 ms, fnox 10.47 ms, fnox daemon 11.34 ms, sops 33.06 ms. 3 not paired because the two rows ran in different passes (rows with a median over 250 ms run in a separate slow pass; pass.gpg.get5 fell in different passes in different sessions): dotenvx.file.get1 (1420.83 ms), dotenvx.file.run1 (324.75 ms), dotenvx.file.run1-masked (333.49 ms).
+- **Software mode** (unencrypted key file at rest plus a names-only index), default build `fastsecrets` vs every rival row with a plaintext key file, per measured op (13 ops; fastsecrets has no dump row): 5 win, 36 unresolved, 3 no paired comparison out of 44 comparisons. get1 median: fastsecrets 1.44 ms, fnox 10.47 ms, fnox daemon 11.34 ms, sops 33.06 ms. 3 not paired because the two rows ran in different passes (rows with a median over 250 ms run in a separate slow pass; pass.gpg.get5 fell in different passes in different sessions): dotenvx.file.get1 (1420.83 ms), dotenvx.file.run1 (324.75 ms), dotenvx.file.run1-masked (333.49 ms).
 - **Chip mode**: not measured (no Secure Enclave on Linux).
 - Sessions used: 12 of 21 (dropped by the load rule: 9).
 <!-- headline:end -->
@@ -72,8 +72,8 @@ Macs (`expected/claims_tables.md`). Medians, ms:
 | row | M5 | Air |
 |---|---|---|
 | `security.keychain-file` get1 / miss / par20 | 6.64 / 8.18 / 24.97 | 6.31 / 7.61 / 23.36 |
-| `secrets-fast.soft` get1 / miss / par20 `[author]` | 3.24 / 3.02 / 8.31 | 2.92 / 2.74 / 10.18 |
-| `secrets-fast.se-p256tag.get1` (chip) `[author]` | 9.05 | 8.54 |
+| `fastsecrets.soft` get1 / miss / par20 `[author]` | 3.24 / 3.02 / 8.31 | 2.92 / 2.74 / 10.18 |
+| `fastsecrets.se-p256tag.get1` (chip) `[author]` | 9.05 | 8.54 |
 | `secrets-bash.keychain-cache.get1` `[author]` | 40.53 | 33.38 |
 
 The keychain row has a lower get1 median than the chip rows (not a paired verdict): `securityd` holds the keychain
@@ -85,7 +85,7 @@ show an access or password prompt, which a session with no screen cannot answer.
 ## Verify the published numbers
 
 ```sh
-git clone <this repo> secretsindex && cd secretsindex
+git clone <this repo> secrets-index && cd secrets-index
 python3 verify.py            # 4 to 7 minutes on an Apple M5 Pro (241 s on Python 3.14.4, 393 s on 3.9.6)
 python3 verify.py --quick    # about 10 s: everything except the claim bootstraps and the headline check
 ```
@@ -109,8 +109,10 @@ from this kit).
 
 ## Add a tool
 
-See "Adding a tool" in RERUN.md: a pinned install, a generator entry with its documented default mode and exact
-argv, 5 of 5 on validate, and a new session set (new harness hashes are never pooled with these).
+To request a tool, open a "Request a tool" issue at
+https://github.com/abe238/secrets-index/issues/new?template=request-a-tool.yml. To add it yourself, follow "Adding a
+tool" in RERUN.md (a pinned install, a generator entry with its documented default mode and exact argv, 5 of 5 on
+validate, and a new session set; new harness hashes are never pooled with these) and open a pull request.
 
 ## Layout
 
@@ -120,7 +122,7 @@ argv, 5 of 5 on validate, and a new session set (new harness hashes are never po
 | `verify.py` | the one-command check |
 | `data/v03/` | raw sessions: `m5`, `air`, `vps` (waived, as published), `vps-raw` (as recorded) |
 | `expected/` | published outputs, plus the packaging-time strict-Linux and Linux claim tables |
-| `harness/` | coord.py, gen_cases.py, stats.py (byte-identical to the measured runs), test_stats.py, overlay_cases.py, drive-idle.sh, stage_rivals.sh, native spawner source, selftest |
+| `harness/` | stats.py (byte-identical to the measured runs), coord.py, gen_cases.py, test_stats.py, overlay_cases.py, drive-idle.sh, stage_rivals.sh, native spawner source, selftest |
 | `analysis/` | claims, independent recomputes, waiver diff, headline generator, VPS steal investigation |
 | `rerun/` | Linux Docker build contexts, the macOS download-and-verify script, and `check_staged.py` |
 
