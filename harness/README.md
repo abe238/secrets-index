@@ -1,4 +1,4 @@
-# agent-secrets-bench harness v0.2 (with the v0.3 notes below)
+# secrets-index harness v0.2 (with the v0.3 notes below)
 
 > secrets-index note: this is the harness README as written during development, lightly sanitized. Links to `../v03/*`,
 > `RIVALS.md` and `SELFTEST.md` point to workspace notes that are not published (GAPS.md). For running it today use

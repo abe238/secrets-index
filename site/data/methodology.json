@@ -36,7 +36,7 @@
   ],
   [
    "Author's entrant",
-   "The benchmark's author also wrote fastsecrets. It is tagged author everywhere and measured by the same harness and rules as every other row."
+   "The benchmark's author also wrote fastsecrets and the bash tool in the secrets-bash rows. Both are tagged author everywhere and measured by the same harness and rules as every other row."
   ],
   [
    "Check it yourself",

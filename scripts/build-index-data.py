@@ -9,8 +9,8 @@ Writes site/data/index.json, site/data/methodology.json and site/data/editions/<
   python3 scripts/build-index-data.py --check   write nothing; exit 1 if the committed files differ
 
 Every number shown on the site comes from a stats_*.txt line, and the build asserts it against a second source:
-the median of the same row in claims_<machine>.json (all machines) and every column of stats_<machine>.json
-(Linux). After writing, it reads index.json back from disk and re-derives every number again.
+the median of the same row in claims_<machine>.json (all machines), every column of stats_<machine>.json (Linux)
+and every column of the independent recompute table in recompute_<machine>.md (Macs). After writing, it reads index.json back from disk and re-derives every number again.
 """
 import json, os, re, sys
 
@@ -71,6 +71,8 @@ SECTIONS = {
     "anchor": "Internal check: two recipient types of the author's chip rows",
 }
 FINAL = {"win": "A faster", "LOSS": "B faster", "tie": "tie"}
+# Independent recomputes (full per-row table) used as the second source for every column on the Macs.
+RECOMPUTE = {"m5": "recompute_m5.md", "air": "recompute_air.md"}
 
 ROW_RE = re.compile(
     r"^(?P<id>\S+)(?P<author> \[author\])?\s+(?P<med>[\d.]+|-)\s+(?P<min>[\d.]+|-)\.\.(?P<max>[\d.]+|-)\s+"
@@ -149,6 +151,26 @@ def result_lines(path, results):
     return out
 
 
+def recompute_rows(path):
+    """{row id: (median, min, max, p90, p99, "fail/attempts")} from the full table in expected/recompute_<m>.md."""
+    lines = open(path).read().split("\n")
+    i = next(i for i, l in enumerate(lines) if l.startswith("| row |"))
+    head = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+    out = {}
+    for l in lines[i + 2:]:
+        if not l.startswith("| "):
+            break
+        c = dict(zip(head, [x.strip() for x in l.strip().strip("|").split("|")]))
+        if "min..max" in c:  # m5 layout
+            mn, mx = c["min..max"].split("..") if c["min..max"] != "-" else ("-", "-")
+            v = (c["med"], mn, mx, c["p90"], c["p99"], c["fail"])
+        else:  # air layout
+            v = (c["med of sess med"], c["min sess"], c["max sess"], c["p90"], c["p99"], c["fail/total"])
+        assert c["row"] not in out, (path, c["row"])
+        out[c["row"]] = v
+    return out
+
+
 def headline_labels():
     heads = [l[4:].strip() for l in open(os.path.join(EXP, "headline.md")) if l.startswith("### ")]
     assert len(heads) == 4, heads
@@ -171,6 +193,10 @@ def build():
         if sj:
             sjrows = {r["id"]: r for r in json.load(open(os.path.join(EXP, sj)))["rows"]}
             assert set(sjrows) == set(ids), f"{mid}: stats json rows differ"
+        rcrows = None
+        if mid in RECOMPUTE:
+            rcrows = recompute_rows(os.path.join(EXP, RECOMPUTE[mid]))
+            assert set(rcrows) == set(ids), f"{mid}: recompute table rows differ"
         for r in parsed:
             c = crow[r["id"]]
             # second source: claims json median and ranked flag
@@ -182,6 +208,10 @@ def build():
                     assert f2(s[k]) == f2(r[k]), (mid, r["id"], k, s[k], r[k])
                 assert (s["failures"], s["attempts"], s["key_at_rest"], s["resident"], s["author"]) == (
                     r["failures"], r["attempts"], r["key_at_rest"], r["resident"], r["author"]), (mid, r["id"])
+            if rcrows:
+                want = tuple(f2(r[k]) for k in ("median_ms", "min_session_median_ms", "max_session_median_ms", "p90_ms",
+                                                "p99_ms")) + (f"{r['failures']}/{r['attempts']}",)
+                assert rcrows[r["id"]] == want, (mid, r["id"], rcrows[r["id"]], want)
             r["bucket"] = bucket[r["id"]]
             assert r["mode"] in bucket_mode_ok(r["bucket"], r["mode"]), (mid, r["id"], r["bucket"], r["mode"])
             r["machine"] = mid
@@ -227,8 +257,8 @@ def build():
         "units": "milliseconds; median of session medians (min and max session median shown); p90 and p99 pooled, "
                  "nearest rank",
         "author_entrant": "fastsecrets",
-        "conflict_of_interest": "The benchmark's author also wrote one entrant, fastsecrets. It is tagged author in "
-                                "every table.",
+        "conflict_of_interest": "The benchmark's author also wrote fastsecrets and the bash tool in the secrets-bash "
+                                "rows. Both are tagged author in every table.",
         "machines": machines,
         "modes": [{"id": i, "label": l, "description": d} for i, l, d in MODES],
         "ops": [{"id": o, "description": OPS[o]} for o in OP_ORDER if o in ops_present],
@@ -265,8 +295,8 @@ METHODOLOGY = {
         ["Linux", "On the shared Linux server, 9 of 11 main sessions broke the load rule because of CPU steal from "
          "other tenants. The protocol requires both views: as published (rule waived) and strict (rule applied, "
          "so main-session rows cannot be ranked)."],
-        ["Author's entrant", "The benchmark's author also wrote fastsecrets. It is tagged author everywhere and "
-         "measured by the same harness and rules as every other row."],
+        ["Author's entrant", "The benchmark's author also wrote fastsecrets and the bash tool in the secrets-bash "
+         "rows. Both are tagged author everywhere and measured by the same harness and rules as every other row."],
         ["Check it yourself", "Every timed attempt is in the repository. python3 verify.py recomputes every table "
          "and verdict with Python 3 and checks them byte for byte."],
     ],

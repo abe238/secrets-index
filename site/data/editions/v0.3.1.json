@@ -7,7 +7,7 @@
  "source_base": "https://github.com/abe238/secrets-index/blob/main/",
  "units": "milliseconds; median of session medians (min and max session median shown); p90 and p99 pooled, nearest rank",
  "author_entrant": "fastsecrets",
- "conflict_of_interest": "The benchmark's author also wrote one entrant, fastsecrets. It is tagged author in every table.",
+ "conflict_of_interest": "The benchmark's author also wrote fastsecrets and the bash tool in the secrets-bash rows. Both are tagged author in every table.",
  "machines": [
   {
    "id": "m5",

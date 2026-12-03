@@ -1,4 +1,4 @@
-"""Independent recompute of the agent-secrets-bench v0.3 m5 tables.
+"""Independent recompute of the secrets-index v0.3 m5 tables.
 
 Reads only session.json and attempts.jsonl under results/v03/m5/session-*-m5-v03-*, plus the
 stats.py output text (stats_m5.txt) for the comparison. Does not import stats.py.
