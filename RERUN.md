@@ -1,6 +1,7 @@
 # RERUN: measure on your own machine
 
-This is a best-effort kit. Read GAPS.md first: the product under test is not public yet, the Linux images were never
+This is a best-effort kit. Read GAPS.md first: the measured product build (0.3.1) is not in the public history (the public 0.4.0 was
+checked against it, see `checks/v0.4.0-ab/`), the Linux images were never
 built from this kit (only the macOS download and staging steps were exercised end to end). Results from a rerun are
 yours to publish as a new session set; they are not comparable across machines (the protocol forbids
 cross-machine comparisons).

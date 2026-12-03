@@ -1,0 +1,12 @@
+
+== get1
+case                                              med   min..max sess      p90      p99      fail key at rest                resident rank
+fastsecrets040.soft.get1 [author]                3.12      3.03..3.20     3.54     4.37    0/1500 plaintext file             none     yes
+fastsecrets.soft.get1 [author]                   3.13      3.06..3.20     3.57     4.77    0/1500 plaintext file             none     yes
+fastsecrets040.se-p256tag.get1 [author]          8.68      8.59..8.88     9.33    10.94    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-p256tag.get1 [author]             8.68      8.63..8.85     9.35    10.65    0/1500 Secure Enclave no prompt   none     yes
+
+== get5
+case                                              med   min..max sess      p90      p99      fail key at rest                resident rank
+fastsecrets.se-p256tag.get5 [author]             8.69      8.65..8.86     9.36    10.97    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets040.se-p256tag.get5 [author]          8.69      8.63..8.80     9.32    11.21    0/1500 Secure Enclave no prompt   none     yes

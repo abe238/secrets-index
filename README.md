@@ -104,8 +104,8 @@ attempts are byte-identical and stored once. Tested with Python 3.9.6 and 3.14.4
 ## Rerun it
 
 RERUN.md has the exact commands, time estimates and hardware notes for macOS and Linux; GAPS.md lists what still
-blocks a stranger (most importantly: the product under test is not public yet, and the Linux image was never built
-from this kit).
+blocks a stranger (most importantly: the measured product build, 0.3.1, is not in the public history, and the Linux
+image was never built from this kit). `checks/v0.4.0-ab/` shows the public 0.4.0 reads as fast as the measured build.
 
 ## Add a tool
 

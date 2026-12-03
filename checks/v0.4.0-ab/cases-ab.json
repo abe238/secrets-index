@@ -1,0 +1,303 @@
+{
+ "schema": "asb-cases/0.2",
+ "protocol": "v0.2",
+ "machine": "mac",
+ "generator": "gen_cases.py",
+ "note": "v0.4.0 A/B: published fastsecrets get1/get5 rows (0.3.1) plus clones running the 0.4.0 binary",
+ "entrants": {
+  "fastsecrets": {
+   "tool": "fastsecrets",
+   "author": true,
+   "setup": [
+    {
+     "argv": [
+      "/bin/sh",
+      "-c",
+      "mkdir -p {entrant}/keys {entrant}/soft/store && /opt/homebrew/bin/age-keygen -o {entrant}/keys/soft.key 2>/dev/null && /opt/homebrew/bin/age -e -i {entrant}/keys/soft.key -o {entrant}/soft/store/all.env.age"
+     ],
+     "stdin": "fixture:main"
+    }
+   ],
+   "daemons": [],
+   "setup_status": "written"
+  },
+  "fastsecrets-p256tag": {
+   "tool": "fastsecrets",
+   "author": true,
+   "setup_status": "written",
+   "daemons": [],
+   "setup": [
+    {
+     "argv": [
+      "/bin/sh",
+      "-c",
+      "mkdir -p {entrant}/keys && { [ -f {entrant}/keys/se.key ] || /opt/homebrew/bin/age-plugin-se keygen --access-control none --recipient-type tag -o {entrant}/keys/se.key >/dev/null 2>&1; } && sepub=$(/usr/bin/sed -n 's/^# public key: //p' {entrant}/keys/se.key | /usr/bin/head -1) && [ -n \"$sepub\" ] && mkdir -p {entrant}/se/store && /opt/homebrew/bin/age -r \"$sepub\" -o {entrant}/se/store/all.env.age"
+     ],
+     "env": {
+      "PATH": "/opt/homebrew/bin:/usr/bin:/bin"
+     },
+     "stdin": "fixture:main",
+     "label": "se"
+    }
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "fastsecrets.soft.get1",
+   "machine": "mac",
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
+   "config": "soft",
+   "op": "get1",
+   "shape": null,
+   "version": "pluggable: version from --version at session start",
+   "artifact": "{tools}/fastsecrets/fastsecrets",
+   "artifact_sha256": null,
+   "key_at_rest": "plaintext file",
+   "resident": "none",
+   "store_encrypted": true,
+   "mode": "default",
+   "argv": [
+    "{tools}/fastsecrets/fastsecrets",
+    "get",
+    "BENCH_TOKEN_01"
+   ],
+   "env": {
+    "SECRETS_DIR": "{entrant}/soft",
+    "AGE_KEY": "{entrant}/keys/soft.key",
+    "SECRETS_STATE_DIR": "{state}",
+    "HOME": "{home}",
+    "TMPDIR": "{tmp}",
+    "PATH": "/usr/bin:/bin"
+   },
+   "cwd": "",
+   "names": [
+    "BENCH_TOKEN_01"
+   ],
+   "fixture": "main",
+   "mark": null,
+   "pre": null,
+   "composition": false,
+   "author": true,
+   "provenance": "published row, unchanged (0.3.1 control)",
+   "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case)"
+  },
+  {
+   "id": "fastsecrets040.soft.get1",
+   "machine": "mac",
+   "entrant": "fastsecrets",
+   "tool": "fastsecrets",
+   "config": "soft",
+   "op": "get1",
+   "shape": null,
+   "version": "pluggable: version from --version at session start",
+   "artifact": "{tools}/fs040/fastsecrets",
+   "artifact_sha256": null,
+   "key_at_rest": "plaintext file",
+   "resident": "none",
+   "store_encrypted": true,
+   "mode": "default",
+   "argv": [
+    "{tools}/fs040/fastsecrets",
+    "get",
+    "BENCH_TOKEN_01"
+   ],
+   "env": {
+    "SECRETS_DIR": "{entrant}/soft",
+    "AGE_KEY": "{entrant}/keys/soft.key",
+    "SECRETS_STATE_DIR": "{state}",
+    "HOME": "{home}",
+    "TMPDIR": "{tmp}",
+    "PATH": "/usr/bin:/bin"
+   },
+   "cwd": "",
+   "names": [
+    "BENCH_TOKEN_01"
+   ],
+   "fixture": "main",
+   "mark": null,
+   "pre": null,
+   "composition": false,
+   "author": true,
+   "provenance": "clone of published row, 0.4.0 binary, same entrant/store/key",
+   "notes": "X25519 identity file (no passphrase); one scope file, 51 values; per-case state dir (fresh access.log and index per case)"
+  },
+  {
+   "id": "fastsecrets.se-p256tag.get1",
+   "machine": "mac",
+   "entrant": "fastsecrets-p256tag",
+   "tool": "fastsecrets",
+   "config": "se-p256tag",
+   "op": "get1",
+   "shape": null,
+   "version": "pluggable: version from --version at session start",
+   "artifact": "{tools}/fastsecrets/fastsecrets",
+   "artifact_sha256": null,
+   "key_at_rest": "Secure Enclave no prompt",
+   "resident": "none",
+   "store_encrypted": true,
+   "mode": "default",
+   "argv": [
+    "{tools}/fastsecrets/fastsecrets",
+    "get",
+    "BENCH_TOKEN_01"
+   ],
+   "env": {
+    "SECRETS_DIR": "{entrant}/se",
+    "AGE_KEY": "{entrant}/keys/se.key",
+    "SECRETS_STATE_DIR": "{state}",
+    "HOME": "{home}",
+    "TMPDIR": "{tmp}",
+    "PATH": "/usr/bin:/bin"
+   },
+   "cwd": "",
+   "names": [
+    "BENCH_TOKEN_01"
+   ],
+   "fixture": "main",
+   "mark": null,
+   "pre": null,
+   "composition": false,
+   "author": true,
+   "provenance": "published row, unchanged (0.3.1 control)",
+   "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); store written by age 1.3.2 with -r age1tag1 (stanza p256tag), key from age-plugin-se 0.2.1"
+  },
+  {
+   "id": "fastsecrets040.se-p256tag.get1",
+   "machine": "mac",
+   "entrant": "fastsecrets-p256tag",
+   "tool": "fastsecrets",
+   "config": "se-p256tag",
+   "op": "get1",
+   "shape": null,
+   "version": "pluggable: version from --version at session start",
+   "artifact": "{tools}/fs040/fastsecrets",
+   "artifact_sha256": null,
+   "key_at_rest": "Secure Enclave no prompt",
+   "resident": "none",
+   "store_encrypted": true,
+   "mode": "default",
+   "argv": [
+    "{tools}/fs040/fastsecrets",
+    "get",
+    "BENCH_TOKEN_01"
+   ],
+   "env": {
+    "SECRETS_DIR": "{entrant}/se",
+    "AGE_KEY": "{entrant}/keys/se.key",
+    "SECRETS_STATE_DIR": "{state}",
+    "HOME": "{home}",
+    "TMPDIR": "{tmp}",
+    "PATH": "/usr/bin:/bin"
+   },
+   "cwd": "",
+   "names": [
+    "BENCH_TOKEN_01"
+   ],
+   "fixture": "main",
+   "mark": null,
+   "pre": null,
+   "composition": false,
+   "author": true,
+   "provenance": "clone of published row, 0.4.0 binary, same entrant/store/key",
+   "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); store written by age 1.3.2 with -r age1tag1 (stanza p256tag), key from age-plugin-se 0.2.1"
+  },
+  {
+   "id": "fastsecrets.se-p256tag.get5",
+   "machine": "mac",
+   "entrant": "fastsecrets-p256tag",
+   "tool": "fastsecrets",
+   "config": "se-p256tag",
+   "op": "get5",
+   "shape": null,
+   "version": "pluggable: version from --version at session start",
+   "artifact": "{tools}/fastsecrets/fastsecrets",
+   "artifact_sha256": null,
+   "key_at_rest": "Secure Enclave no prompt",
+   "resident": "none",
+   "store_encrypted": true,
+   "mode": "default",
+   "argv": [
+    "{tools}/fastsecrets/fastsecrets",
+    "get",
+    "BENCH_TOKEN_01",
+    "BENCH_TOKEN_02",
+    "BENCH_TOKEN_03",
+    "BENCH_TOKEN_04",
+    "BENCH_TOKEN_05"
+   ],
+   "env": {
+    "SECRETS_DIR": "{entrant}/se",
+    "AGE_KEY": "{entrant}/keys/se.key",
+    "SECRETS_STATE_DIR": "{state}",
+    "HOME": "{home}",
+    "TMPDIR": "{tmp}",
+    "PATH": "/usr/bin:/bin"
+   },
+   "cwd": "",
+   "names": [
+    "BENCH_TOKEN_01",
+    "BENCH_TOKEN_02",
+    "BENCH_TOKEN_03",
+    "BENCH_TOKEN_04",
+    "BENCH_TOKEN_05"
+   ],
+   "fixture": "main",
+   "mark": null,
+   "pre": null,
+   "composition": false,
+   "author": true,
+   "provenance": "published row, unchanged (0.3.1 control)",
+   "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); store written by age 1.3.2 with -r age1tag1 (stanza p256tag), key from age-plugin-se 0.2.1"
+  },
+  {
+   "id": "fastsecrets040.se-p256tag.get5",
+   "machine": "mac",
+   "entrant": "fastsecrets-p256tag",
+   "tool": "fastsecrets",
+   "config": "se-p256tag",
+   "op": "get5",
+   "shape": null,
+   "version": "pluggable: version from --version at session start",
+   "artifact": "{tools}/fs040/fastsecrets",
+   "artifact_sha256": null,
+   "key_at_rest": "Secure Enclave no prompt",
+   "resident": "none",
+   "store_encrypted": true,
+   "mode": "default",
+   "argv": [
+    "{tools}/fs040/fastsecrets",
+    "get",
+    "BENCH_TOKEN_01",
+    "BENCH_TOKEN_02",
+    "BENCH_TOKEN_03",
+    "BENCH_TOKEN_04",
+    "BENCH_TOKEN_05"
+   ],
+   "env": {
+    "SECRETS_DIR": "{entrant}/se",
+    "AGE_KEY": "{entrant}/keys/se.key",
+    "SECRETS_STATE_DIR": "{state}",
+    "HOME": "{home}",
+    "TMPDIR": "{tmp}",
+    "PATH": "/usr/bin:/bin"
+   },
+   "cwd": "",
+   "names": [
+    "BENCH_TOKEN_01",
+    "BENCH_TOKEN_02",
+    "BENCH_TOKEN_03",
+    "BENCH_TOKEN_04",
+    "BENCH_TOKEN_05"
+   ],
+   "fixture": "main",
+   "mark": null,
+   "pre": null,
+   "composition": false,
+   "author": true,
+   "provenance": "clone of published row, 0.4.0 binary, same entrant/store/key",
+   "notes": "Secure Enclave tag key (age-plugin-se 0.2.1 keygen --access-control none --recipient-type tag), store written by age 1.3.2; one scope file, 51 values; per-case state dir (fresh access.log and index per case); store written by age 1.3.2 with -r age1tag1 (stanza p256tag), key from age-plugin-se 0.2.1"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "a": "fastsecrets040.soft.get1",
+ "b": "fastsecrets.soft.get1",
+ "median_diff_ms_a_minus_b": -0.0126,
+ "ci95": [
+  -0.0293,
+  0.0033
+ ],
+ "pairs": 3000,
+ "sessions": 10,
+ "margin_ms": 0.5,
+ "verdict": "tied",
+ "caveats": []
+}
+{
+ "a": "fastsecrets040.se-p256tag.get1",
+ "b": "fastsecrets.se-p256tag.get1",
+ "median_diff_ms_a_minus_b": -0.0058,
+ "ci95": [
+  -0.029,
+  0.017
+ ],
+ "pairs": 3000,
+ "sessions": 10,
+ "margin_ms": 0.5,
+ "verdict": "tied",
+ "caveats": []
+}
+{
+ "a": "fastsecrets040.se-p256tag.get5",
+ "b": "fastsecrets.se-p256tag.get5",
+ "median_diff_ms_a_minus_b": -0.0145,
+ "ci95": [
+  -0.0315,
+  0.0071
+ ],
+ "pairs": 3000,
+ "sessions": 10,
+ "margin_ms": 0.5,
+ "verdict": "tied",
+ "caveats": []
+}

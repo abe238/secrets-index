@@ -5,12 +5,15 @@ Read this before quoting a number. Ordered by how much it limits a peer. "Verifi
 
 ## Blocks a rerun
 
-1. **The product under test is not public yet.** The published runs used `fastsecrets` 0.3.1 built from a commit
-   of the author's product repo that is not public (commit `15b0658`). The Macs ran sha256 `6563a1b9...` (default
+1. **The measured build is not in the public product history.** The published runs used `fastsecrets` 0.3.1
+   built from commit `15b0658` of the author's development repo. The public repo
+   (https://github.com/abe238/fastsecrets) starts at the 0.4.0 release with a fresh history, so that commit is not
+   public. `checks/v0.4.0-ab/` runs 0.4.0 against the exact measured 0.3.1 binary in the same harness: no
+   difference above noise (about ±0.03 ms). The Macs ran sha256 `6563a1b9...` (default
    features) and `a5aa40a8...` (`--no-default-features`); the VPS ran `2e226e27...` (built inside its image); each is
    recorded per row as `artifact_sha256` in every `session.json`. RERUN.md gives the recorded Mac build recipe. The `secrets-bash` rows use the author's bash tool (round-1 lock: commit `b2d45801`). The kit
    takes the product repo URL and ref as arguments (`rerun/linux/build.sh`, `rerun/mac/fetch_rivals.py
-   --product-git`) and has no default, because no public URL exists. A rebuild from any public commit will
+   --product-git`) and has no default; pass https://github.com/abe238/fastsecrets and a release tag. A rebuild from any public commit will
    not match the recorded hashes unless the source and toolchain are byte-identical. The product binaries are
    not shipped in this repo.
 2. **The Linux images were never built from this kit.** `rerun/linux/base` is the round-1 recipe (sanitized: names,
