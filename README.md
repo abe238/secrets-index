@@ -62,6 +62,26 @@ Full tables: `expected/stats_*.txt` (every row, ranked or not, with p90, p99 and
 `expected/claims_tables*.md` (every comparison, every non-win), `analysis/CLAIMS.md` and `analysis/FAIRNESS.md`
 (how the claim set was chosen and audited). Known gaps and what is not proven: GAPS.md.
 
+### OS keychain reference rows
+
+Shown separately, outside the headline claim. `security.keychain-file` reads a throwaway keychain file through
+`/usr/bin/security` (served by the resident `securityd`), not the login keychain, to avoid GUI prompts; rivals that
+need the login keychain were skipped (`analysis/FAIRNESS.md`). Software mode wins every keychain comparison on both
+Macs (`expected/claims_tables.md`). Medians, ms:
+
+| row | M5 | Air |
+|---|---|---|
+| `security.keychain-file` get1 / miss / par20 | 6.64 / 8.18 / 24.97 | 6.31 / 7.61 / 23.36 |
+| `secrets-fast.soft` get1 / miss / par20 `[author]` | 3.24 / 3.02 / 8.31 | 2.92 / 2.74 / 10.18 |
+| `secrets-fast.se-p256tag.get1` (chip) `[author]` | 9.05 | 8.54 |
+| `secrets-bash.keychain-cache.get1` `[author]` | 40.53 | 33.38 |
+
+The keychain row has a lower get1 median than the chip rows (not a paired verdict): `securityd` holds the keychain
+unlocked, while every chip read goes to the Secure Enclave. `secrets-bash.keychain-cache` is labeled resident
+"none" in the stats tables, but `securityd` is resident (FAIRNESS.md L6(b)); its time over `security.keychain-file` is the
+bash tool itself (shell start and script loading, not separately timed). The login keychain was not measured: reasoning says it can be no faster than a keychain file, and it can
+show an access or password prompt, which a session with no screen cannot answer.
+
 ## Verify the published numbers
 
 ```sh
