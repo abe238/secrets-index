@@ -1,0 +1,345 @@
+#!/usr/bin/env python3
+"""Build the leaderboard data (site/data/*.json) from the published outputs in expected/.
+
+Standard library only. Reads expected/stats_<machine>.txt (every row), expected/claims_<machine>.json (paired
+verdicts and full-precision medians), expected/stats_vps*.json and expected/headline.md (machine labels).
+Writes site/data/index.json, site/data/methodology.json and site/data/editions/<edition>.json.
+
+  python3 scripts/build-index-data.py           write the files
+  python3 scripts/build-index-data.py --check   write nothing; exit 1 if the committed files differ
+
+Every number shown on the site comes from a stats_*.txt line, and the build asserts it against a second source:
+the median of the same row in claims_<machine>.json (all machines) and every column of stats_<machine>.json
+(Linux). After writing, it reads index.json back from disk and re-derives every number again.
+"""
+import json, os, re, sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXP = os.path.join(REPO, "expected")
+OUT = os.path.join(REPO, "site", "data")
+GH = "https://github.com/abe238/secrets-index/blob/main/"
+EDITION = "v0.3.1"
+DATA_DATE = "2026-12-02"
+
+# (view id, stats txt, claims json, stats json or None, claims tables md, short label)
+MACHINES = [
+    ("m5", "stats_m5.txt", "claims_m5.json", None, "claims_tables.md", "M5 Pro"),
+    ("air", "stats_air.txt", "claims_air.json", None, "claims_tables.md", "MacBook Air M4"),
+    ("vps", "stats_vps.txt", "claims_vps.json", "stats_vps.json", "claims_tables_vps.md", "Linux server (as published)"),
+    ("vps-strict", "stats_vps_strict.txt", "claims_vps_strict.json", "stats_vps_strict.json",
+     "claims_tables_vps_strict.md", "Linux server (strict)"),
+]
+
+MODES = [
+    ("software", "Software key", "The key is an unencrypted file on disk (plaintext file at rest). Anyone who can read "
+     "the key file can read every secret."),
+    ("chip", "Chip key", "The key lives in the Secure Enclave and is used with no prompt (macOS only). Rows with a "
+     "resident daemon keep resolved values in memory and are compared separately."),
+    ("keychain", "OS keychain", "Reference rows: a throwaway macOS keychain file read through /usr/bin/security "
+     "(served by the resident securityd). Shown outside the headline claim."),
+    ("other", "Other key storage", "Passphrase-wrapped keys and local servers (Vault, OpenBao). Informational, outside "
+     "the claim."),
+    ("floor", "Floors", "Reference rows: true, sh -c true, bash -c true and the shared child program alone. Never "
+     "ranked."),
+]
+
+OPS = {
+    "get1": "Print one named value.",
+    "get1.s500": "Print one value from a 500-value store.",
+    "get1.s5000": "Print one value from a 5000-value store.",
+    "get1.scope5": "Print one value from a 5-scope store where 2 scopes cannot be decrypted on this machine.",
+    "get5": "Print five named values, and nothing else.",
+    "get1big": "Print the 4 KB value.",
+    "dump": "Print the whole store (its own table, never mixed with get5).",
+    "miss": "Ask for a name that does not exist: non-zero exit, empty output.",
+    "wrongkey": "Read a store this machine's key cannot decrypt: non-zero exit, empty output.",
+    "run1": "Start a child program with exactly one secret in its environment.",
+    "run1-masked": "As run1, and the tool must redact the value when the child prints it.",
+    "run5": "Start a child program with five secrets in its environment.",
+    "par20": "20 concurrent get1 from one parent; wall time until all exit.",
+    "cold": "First read after the tool's daemon or agent is stopped and its caches are deleted.",
+    "floor": "Reference floors (process start, shells, the shared child).",
+}
+OP_ORDER = list(OPS)
+
+SECTIONS = {
+    "soft": "Software key vs every plaintext-key rival",
+    "soft-vs-keychain": "Software key vs OS keychain rows (reference)",
+    "soft-vs-other": "Software key vs passphrase and server rows (informational)",
+    "chip": "Chip key vs the cache-free chip field",
+    "chip-vs-cache": "Chip key vs the cache row fnox.se-tag-daemon",
+    "anchor": "Internal check: two recipient types of the author's chip rows",
+}
+FINAL = {"win": "A faster", "LOSS": "B faster", "tie": "tie"}
+
+ROW_RE = re.compile(
+    r"^(?P<id>\S+)(?P<author> \[author\])?\s+(?P<med>[\d.]+|-)\s+(?P<min>[\d.]+|-)\.\.(?P<max>[\d.]+|-)\s+"
+    r"(?P<p90>[\d.]+|-)\s+(?P<p99>[\d.]+|-)\s+(?P<fail>\d+)/(?P<att>\d+)\s+(?P<key>\S+(?: \S+)*)\s{2,}"
+    r"(?P<res>\S+)\s+(?P<rank>yes|no: .*)$")
+
+
+def num(s):
+    return None if s == "-" else float(s)
+
+
+def mode_of(op, key):
+    if op == "floor":
+        return "floor"
+    if key == "plaintext file":
+        return "software"
+    if key.startswith("Secure Enclave"):
+        return "chip"
+    if key == "OS keychain":
+        return "keychain"
+    return "other"
+
+
+def parse_stats_txt(path):
+    rows, section, discarded = [], None, []
+    with open(path) as f:
+        lines = f.read().split("\n")
+    for i, line in enumerate(lines, 1):
+        if not line.strip() or line.startswith("case "):
+            continue
+        if line.startswith("DISCARDED sessions"):
+            discarded = [s.strip() for s in line.split(":", 1)[1].split(",")]
+            continue
+        if line.startswith("== "):
+            section = line[3:].strip()
+            continue
+        m = ROW_RE.match(line)
+        assert m and section, f"{path}:{i}: unparsed line: {line!r}"
+        rid = m["id"]
+        shape = rid.split(".", 2)[2]
+        assert shape == section or shape.startswith(section + "."), f"{path}:{i}: {rid} under == {section}"
+        rank = m["rank"]
+        rows.append({
+            "id": rid, "tool": rid.split(".")[0], "config": rid.split(".")[1], "op": shape, "table": section,
+            "author": bool(m["author"]), "key_at_rest": m["key"], "resident": m["res"],
+            "mode": mode_of(section, m["key"]),
+            "median_ms": num(m["med"]), "min_session_median_ms": num(m["min"]),
+            "max_session_median_ms": num(m["max"]), "p90_ms": num(m["p90"]), "p99_ms": num(m["p99"]),
+            "failures": int(m["fail"]), "attempts": int(m["att"]),
+            "ranked": rank == "yes", "not_ranked_because": [] if rank == "yes" else rank[4:].split("; "),
+            "source": {"path": "expected/" + os.path.basename(path), "line": i},
+        })
+    return rows, discarded
+
+
+def f2(x):
+    return "-" if x is None else f"{x:.2f}"
+
+
+def bucket_mode_ok(bucket, mode):
+    return {"floor": ("floor",), "ours-soft": ("software",), "ours-chip": ("chip",), "rival-soft": ("software",),
+            "rival-chip": ("chip",), "rival-chip-cache": ("chip",), "rival-keychain": ("keychain",),
+            "rival-other": ("other",), "author-other": ("software", "keychain", "other")}[bucket]
+
+
+def result_lines(path, results):
+    """Line in claims_<m>.json where each results[] entry starts (its "section" key), matched in order."""
+    lines = open(path).read().split("\n")
+    out, j = [], 0
+    for r in results:
+        while not (lines[j].strip() == f'"section": "{r["section"]}",' and lines[j + 1].strip() == f'"a": "{r["a"]}",'
+                   and lines[j + 2].strip() == f'"b": "{r["b"]}",'):
+            j += 1
+        out.append(j + 1)
+        j += 1
+    return out
+
+
+def headline_labels():
+    heads = [l[4:].strip() for l in open(os.path.join(EXP, "headline.md")) if l.startswith("### ")]
+    assert len(heads) == 4, heads
+    return dict(zip([m[0] for m in MACHINES], heads))
+
+
+def build():
+    labels = headline_labels()
+    machines, rows, comps = [], [], []
+    for mid, txt, cj, sj, tables, short in MACHINES:
+        parsed, discarded = parse_stats_txt(os.path.join(EXP, txt))
+        claims = json.load(open(os.path.join(EXP, cj)))
+        crow = claims["rows"]
+        # completeness: the txt and the claims json list exactly the same rows, each once
+        ids = [r["id"] for r in parsed]
+        assert len(ids) == len(set(ids)) == len(crow) and set(ids) == set(crow), f"{mid}: row sets differ"
+        bucket = {cid: b for b, cids in claims["buckets"].items() for cid in cids}
+        assert set(bucket) == set(ids), f"{mid}: buckets do not cover every row"
+        sjrows = None
+        if sj:
+            sjrows = {r["id"]: r for r in json.load(open(os.path.join(EXP, sj)))["rows"]}
+            assert set(sjrows) == set(ids), f"{mid}: stats json rows differ"
+        for r in parsed:
+            c = crow[r["id"]]
+            # second source: claims json median and ranked flag
+            assert f2(c["median_ms"]) == f2(r["median_ms"]), (mid, r["id"], c["median_ms"], r["median_ms"])
+            assert c["ranked"] == r["ranked"] and c["op"] == r["table"], (mid, r["id"])
+            if sjrows:
+                s = sjrows[r["id"]]
+                for k in ("median_ms", "min_session_median_ms", "max_session_median_ms", "p90_ms", "p99_ms"):
+                    assert f2(s[k]) == f2(r[k]), (mid, r["id"], k, s[k], r[k])
+                assert (s["failures"], s["attempts"], s["key_at_rest"], s["resident"], s["author"]) == (
+                    r["failures"], r["attempts"], r["key_at_rest"], r["resident"], r["author"]), (mid, r["id"])
+            r["bucket"] = bucket[r["id"]]
+            assert r["mode"] in bucket_mode_ok(r["bucket"], r["mode"]), (mid, r["id"], r["bucket"], r["mode"])
+            r["machine"] = mid
+            rows.append(r)
+        # rank within (machine, op) among ranked rows, by median; equal medians share a rank
+        for op in {r["op"] for r in parsed}:
+            ranked = sorted((r for r in parsed if r["op"] == op and r["ranked"]), key=lambda r: r["median_ms"])
+            for r in parsed:
+                if r["op"] == op:
+                    r["rank"] = None
+            prev, prank = None, 0
+            for n, r in enumerate(ranked, 1):
+                if r["median_ms"] != prev:
+                    prank, prev = n, r["median_ms"]
+                r["rank"] = prank
+        clines = result_lines(os.path.join(EXP, cj), claims["results"])
+        for res, line in zip(claims["results"], clines):
+            st = res["stats"]
+            final = res["final"]
+            comps.append({
+                "machine": mid, "section": res["section"], "op": res["shape"], "a": res["a"], "b": res["b"],
+                "a_median_ms": round(res["a_med"], 4), "b_median_ms": round(res["b_med"], 4),
+                "diff_ms": st.get("median_diff_ms_a_minus_b"), "ci95_ms": st.get("ci95"),
+                "result": FINAL.get(final, final), "final": final,
+                "source": {"path": "expected/" + cj, "line": line},
+            })
+        kept = len(claims["sessions"]) - len(claims["dropped"])
+        machines.append({
+            "id": mid, "label": short, "heading": labels[mid], "sessions_used": kept,
+            "sessions_recorded": len(claims["sessions"]), "discarded_sessions": discarded,
+            "stats_file": "expected/" + txt, "claims_file": "expected/" + cj, "claims_tables": "expected/" + tables,
+            "has_chip": any(r["mode"] == "chip" for r in parsed),
+        })
+    ops_present = {r["op"] for r in rows}
+    assert ops_present <= set(OPS), ops_present - set(OPS)
+    index = {
+        "name": "secrets-index",
+        "edition": EDITION,
+        "protocol": "v0.3.1",
+        "data_date": DATA_DATE,
+        "repo": "https://github.com/abe238/secrets-index",
+        "source_base": GH,
+        "units": "milliseconds; median of session medians (min and max session median shown); p90 and p99 pooled, "
+                 "nearest rank",
+        "author_entrant": "fastsecrets",
+        "conflict_of_interest": "The benchmark's author also wrote one entrant, fastsecrets. It is tagged author in "
+                                "every table.",
+        "machines": machines,
+        "modes": [{"id": i, "label": l, "description": d} for i, l, d in MODES],
+        "ops": [{"id": o, "description": OPS[o]} for o in OP_ORDER if o in ops_present],
+        "sections": [{"id": k, "label": v} for k, v in SECTIONS.items()],
+        "editions": [{"id": EDITION, "date": DATA_DATE, "file": f"data/editions/{EDITION}.json"}],
+        "rows": rows,
+        "comparisons": comps,
+    }
+    return index
+
+
+METHODOLOGY = {
+    "edition": EDITION,
+    "protocol_file": GH + "PROTOCOL.md",
+    "summary": [
+        ["What is measured", "How fast a command-line agent can read secrets with tools that keep the key on the "
+         "same machine: one secret, five secrets, a 4 KB secret, a missing name, a store it cannot decrypt, and "
+         "starting a child process with secrets in its environment. Cloud services are not measured."],
+        ["One table per operation", "Every operation has its own table on each machine. There is no blended score "
+         "and no comparison across machines."],
+        ["Default mode first", "Every tool runs in its documented default mode for the platform. Any other mode is an "
+         "extra row labeled with its exact setting. Each row records key at rest, resident process, version, the "
+         "sha256 of the binary and the exact command."],
+        ["Timing", "A fresh process per sample, wall time from spawn to exit with output captured, a 10 s deadline. "
+         "A session is 20 warmup rounds and 300 timed rounds in a seeded random order; at least 5 independently "
+         "started sessions per machine. Slow rows (median over 250 ms) run in their own pass of 60 rounds."],
+        ["Every attempt counts", "Every attempt is recorded with its outcome. A row is ranked only if at least 99% of "
+         "its attempts met the contract and it has at least 5 kept sessions; failures are printed."],
+        ["Load rule", "A session is discarded if the 1-minute load exceeds half the cores in more than 5% of rounds. "
+         "par20 sessions are judged on load from outside the benchmark, read in quiet pauses."],
+        ["Statistics", "Medians are the median of session medians. Two rows on one machine are compared with paired "
+         "per-round differences and a block bootstrap; a win needs the 95% interval to exclude zero and the "
+         "difference to exceed both 0.5 ms and 5% of the faster row. Otherwise it is a tie."],
+        ["Linux", "On the shared Linux server, 9 of 11 main sessions broke the load rule because of CPU steal from "
+         "other tenants. The protocol requires both views: as published (rule waived) and strict (rule applied, "
+         "so main-session rows cannot be ranked)."],
+        ["Author's entrant", "The benchmark's author also wrote fastsecrets. It is tagged author everywhere and "
+         "measured by the same harness and rules as every other row."],
+        ["Check it yourself", "Every timed attempt is in the repository. python3 verify.py recomputes every table "
+         "and verdict with Python 3 and checks them byte for byte."],
+    ],
+    "links": {
+        "protocol": GH + "PROTOCOL.md",
+        "fairness": GH + "analysis/FAIRNESS.md",
+        "claims": GH + "analysis/CLAIMS.md",
+        "gaps": GH + "GAPS.md",
+        "rerun": GH + "RERUN.md",
+        "verify": GH + "verify.py",
+    },
+}
+
+
+def render(obj):
+    return json.dumps(obj, indent=1, ensure_ascii=False) + "\n"
+
+
+def recheck(index_text):
+    """Independent pass: read the written index.json and compare every number with expected/ again."""
+    idx = json.loads(index_text)
+    n = 0
+    for r in idx["rows"]:
+        src = r["source"]
+        line = open(os.path.join(REPO, src["path"])).read().split("\n")[src["line"] - 1]
+        cols = line.split()
+        assert cols[0] == r["id"], (src, cols[0], r["id"])
+        if r["author"]:
+            cols.pop(1)
+        mn, mx = cols[2].split("..")
+        fail, att = cols[5].split("/")
+        assert [cols[1], mn, mx, cols[3], cols[4]] == [f2(r[k]) for k in (
+            "median_ms", "min_session_median_ms", "max_session_median_ms", "p90_ms", "p99_ms")], (src, line)
+        assert (int(fail), int(att)) == (r["failures"], r["attempts"]), (src, line)
+        n += 1
+    for c in idx["comparisons"]:
+        lines = open(os.path.join(REPO, c["source"]["path"])).read().split("\n")
+        ln = c["source"]["line"]
+        assert lines[ln - 1].strip() == f'"section": "{c["section"]}",' and c["a"] in lines[ln] and c["b"] in lines[ln + 1]
+        n += 1
+    return n
+
+
+def main():
+    check = "--check" in sys.argv[1:]
+    index = build()
+    edition = dict(index)
+    edition.pop("editions")
+    files = {
+        "index.json": render(index),
+        "methodology.json": render(METHODOLOGY),
+        f"editions/{EDITION}.json": render(edition),
+    }
+    n = recheck(files["index.json"])
+    stale = []
+    for rel, text in files.items():
+        p = os.path.join(OUT, rel)
+        if check:
+            if not os.path.exists(p) or open(p).read() != text:
+                stale.append(rel)
+        else:
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w") as f:
+                f.write(text)
+    if check:
+        if stale:
+            print("site data is stale: " + ", ".join(stale) + " (run python3 scripts/build-index-data.py)")
+            sys.exit(1)
+        print(f"site data up to date; {n} numbers and verdicts re-checked against expected/")
+    else:
+        print(f"wrote {len(files)} files to site/data; {len(index['rows'])} rows, {len(index['comparisons'])} "
+              f"comparisons; {n} re-checked against expected/")
+
+
+if __name__ == "__main__":
+    main()
