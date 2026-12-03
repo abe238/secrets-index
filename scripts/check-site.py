@@ -107,7 +107,7 @@ def check_view(page, D, machine, op, tag):
             bad("%s %s: mark at %.1f left of a faster row at %.1f" % (tag, r["id"], c["x"], last[1]))
         last = (r["median_ms"], c["x"])
     # No link whose text is a bare dash, no "0/0" anywhere on the page.
-    dead = page.evaluate("""() => Array.from(document.querySelectorAll('a')).filter(a => /^[-–—]?$/.test(a.textContent.trim())
+    dead = page.evaluate("""() => Array.from(document.querySelectorAll('a')).filter(a => /^[-\\u2013\\u2014]?$/.test(a.textContent.trim())
         && !a.querySelector('img')).map(a => a.outerHTML.slice(0, 80)).concat(
         Array.from(document.querySelectorAll('td, .val')).filter(e => /(^|\\s)0\\/0(\\s|$)/.test(e.textContent)).map(e => e.textContent))""")
     if dead:
@@ -144,6 +144,29 @@ def check_view(page, D, machine, op, tag):
         bad("%s %s/%s: comparisons differ from data" % (tag, machine, op))
 
 
+def layout(page, w, tag):
+    """Table layout regressions found by eye once: each now fails the run."""
+    L = page.evaluate("""() => {
+        const sc = document.querySelector('#board').closest('.table-scroll');
+        const rows = Array.from(document.querySelectorAll('#board-main tr'));
+        const overlap = rows.filter(tr => { const t = tr.querySelector('td.id .tag'), c = tr.querySelector('td.id');
+            return t && t.getBoundingClientRect().right > c.getBoundingClientRect().right + 1; }).length;
+        const first = rows[0] ? Array.from(rows[0].children).slice(0, 2).reduce((a, td) => a + td.getBoundingClientRect().width, 0) : 0;
+        return { sw: sc.scrollWidth, cw: sc.clientWidth, heights: Array.from(new Set(rows.map(tr => Math.round(tr.getBoundingClientRect().height)))),
+                 overlap: overlap, pinned: first };
+    }""")
+    if L["overlap"]:
+        bad("%s: %d author tags run past the row-name cell" % (tag, L["overlap"]))
+    if w >= 1024 and max(L["heights"] or [0]) - min(L["heights"] or [0]) > 1:  # 1px: subpixel rounding
+        bad("%s: table rows of different heights %s" % (tag, L["heights"]))
+    # Known: the run1-masked views (38-character row ids plus an author tag) are about 20px wider than the panel and
+    # scroll inside it. Anything wider fails.
+    if w >= 1280 and L["sw"] > L["cw"] + 24:
+        bad("%s: table wider than its panel (%d > %d)" % (tag, L["sw"], L["cw"]))
+    if w <= 760 and L["pinned"] > 0.6 * L["cw"]:
+        bad("%s: pinned columns take %d of %d px" % (tag, L["pinned"], L["cw"]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--browsers", default="chrome,webkit")
@@ -174,6 +197,7 @@ def main():
                             views = pairs if (w == 1440 and scheme == "light") else [("m5", "get1"), ("vps", "get1"), ("air", "par20"), ("vps-strict", "dump")]
                             for m, o in views:
                                 check_view(page, D, m, o, tag)
+                                layout(page, w, "%s %s/%s" % (tag, m, o))
                                 sw = page.evaluate("document.documentElement.scrollWidth")
                                 if sw > w:
                                     bad("%s %s/%s: page scrolls sideways (%d > %d)" % (tag, m, o, sw, w))

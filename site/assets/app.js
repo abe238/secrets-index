@@ -64,9 +64,13 @@
     return { label: "Not ranked: " + (rs[0] || "see the published table"), measured: true };
   }
   function nrNode(r) {
+    /* The short label is itself the tap target, with "why" inside it, so a closed row keeps the table's row height. */
     var info = nrInfo(r), wrap = el("span", { class: "nr" });
-    wrap.appendChild(el("span", { class: "nr-label" }, info.label));
-    var d = el("details"), s = el("summary", { "aria-label": "All reasons for " + r.id }, "why"), ul = el("ul");
+    var d = el("details"), s = el("summary", { title: r.not_ranked_because.join("; ") }), ul = el("ul");
+    var lab = el("span", { class: "nr-label" }, info.label + " ");
+    lab.appendChild(el("span", { class: "nr-cue" }, "why"));
+    s.appendChild(lab);
+    s.appendChild(el("span", { class: "sr" }, ": show all reasons for " + r.id));
     r.not_ranked_because.forEach(function (t) { ul.appendChild(el("li", null, t)); });
     d.appendChild(s); d.appendChild(ul); wrap.appendChild(d);
     return wrap;
