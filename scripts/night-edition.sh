@@ -51,7 +51,7 @@ cleanup() { rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null; }
 trap 'say "stopped by signal"; [ -n "$DRV" ] && kill -TERM "$DRV" 2>/dev/null; cleanup; exit 130' INT TERM HUP
 
 # ---------------------------------------------------------------- already done?
-if [ -f "$REPO/expected-v0.4/SUMMARY.md" ] && [ -f "$H/DRIVE_DONE" ]; then
+if [ -f "$H/EDITION_DONE" ]; then   # written only after verify_edition.py passed (a failed verify is never "done")
   say "edition already complete: $REPO/expected-v0.4/SUMMARY.md"; cleanup; exit 0
 fi
 
@@ -161,5 +161,6 @@ else
   say "DONE. Bypass beats fastsecrets on no compared row."
 fi
 say "nothing was committed or published; files: data/v04/m5, expected-v0.4"
+date '+%F %T %Z' > "$H/EDITION_DONE"
 cleanup
 exit 0

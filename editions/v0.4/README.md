@@ -145,6 +145,11 @@ Each run root has its own random fixtures, so no vault is committed.
   - Without the `/bin/ps` exception, all Bypass rows were 0/5: "cannot identify IPC peer". A sandboxed process
     cannot exec setuid `/bin/ps` under any profile without `(with no-sandbox)`.
   - `get5` was 0/5 with `printenv` given five names: macOS `printenv` prints one.
+- **Night-scale check (2026-12-03):** `validate --attempts 325 --entrants bypass` passed 325/325 on all 6 Bypass
+  rows. That is one TUI answering about 1,600 requests, plus 6,500 par20 connections. The machine was busy (medians
+  45 to 61 ms, par20 656 ms), so these are not results. If `bypass.session.par20` pilots over 250 ms at night, it
+  runs in the slow pass (60 rounds). Then it has no paired comparison with the fastsecrets par20 rows, and the
+  summary prints that pair as "no paired comparison", never as "no".
 - **Soak (2026-12-03):** the daemon was started exactly as `coord.py` starts it (same profile and env), and the TUI
   was left untouched for 16 min. The default idle lock is 15 min. A sandboxed request then still returned the value
   (41 bytes), no screen line mentioned "locked", and no Bypass process was left after TERM. The TUI is started fresh

@@ -1,0 +1,7 @@
+validate bypass.session.get1                          325/325 ok  median    57.25 ms
+validate bypass.session.get5                          325/325 ok  median    48.68 ms
+validate bypass.session.get1big                       325/325 ok  median    60.84 ms
+validate bypass.session.par20                         325/325 ok  median   655.53 ms
+validate bypass.session.run1                          325/325 ok  median    45.38 ms
+validate bypass.session.run5                          325/325 ok  median    44.40 ms
+wrote /private/tmp/si-v04-run/private/results/validate-20261203T104531.json
