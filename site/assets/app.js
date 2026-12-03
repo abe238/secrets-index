@@ -121,7 +121,8 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll("#board th button"), function (b) {
       var k = b.getAttribute("data-sort");
-      b.setAttribute("aria-sort", k === state.sort ? (state.dir === 1 ? "ascending" : "descending") : "none");
+      // aria-sort belongs on the column header, not the button inside it.
+      b.closest("th").setAttribute("aria-sort", k === state.sort ? (state.dir === 1 ? "ascending" : "descending") : "none");
     });
   }
 

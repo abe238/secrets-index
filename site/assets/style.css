@@ -9,6 +9,7 @@
   --row-hover: #f3f0e8;
   --tag-bg: #efe7d4;
   --tag-text: #5a4511;
+  --scroll-shadow: rgba(28, 27, 25, 0.16);
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
@@ -24,6 +25,7 @@
     --row-hover: #23262a;
     --tag-bg: #3b321d;
     --tag-text: #f1d99b;
+    --scroll-shadow: rgba(0, 0, 0, 0.55);
   }
 }
 * { box-sizing: border-box; }
@@ -81,6 +83,14 @@ select {
 .table-scroll {
   overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
   margin: 12px 0 8px; max-width: 100%;
+  /* Scroll shadows: a soft edge shows there are more columns to the side (phone width). The
+     "local" covers move with the content and hide each shadow once that edge is reached. */
+  background:
+    linear-gradient(to right, var(--surface) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 30%, transparent) right / 40px 100% no-repeat local,
+    linear-gradient(to right, var(--scroll-shadow), transparent) left / 14px 100% no-repeat scroll,
+    linear-gradient(to left, var(--scroll-shadow), transparent) right / 14px 100% no-repeat scroll,
+    var(--surface);
 }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
 th, td { padding: 7px 8px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
@@ -90,9 +100,9 @@ th { font-weight: 600; color: var(--muted); background: var(--surface); position
 th button {
   font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap;
 }
-th button[aria-sort]::after { content: " \2195"; opacity: 0.35; }
-th button[aria-sort="ascending"]::after { content: " \2191"; opacity: 1; }
-th button[aria-sort="descending"]::after { content: " \2193"; opacity: 1; }
+th[aria-sort] button::after { content: " \2195"; opacity: 0.35; }
+th[aria-sort="ascending"] button::after { content: " \2191"; opacity: 1; }
+th[aria-sort="descending"] button::after { content: " \2193"; opacity: 1; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 td.num a, td.ci a { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
 td.num a:hover, td.ci a:hover { color: var(--accent); }
