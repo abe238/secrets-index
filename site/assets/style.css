@@ -9,8 +9,6 @@
   --row-hover: #f3f0e8;
   --tag-bg: #efe7d4;
   --tag-text: #5a4511;
-  --good: #1d6b3a;
-  --bad: #a3261b;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
@@ -26,8 +24,6 @@
     --row-hover: #23262a;
     --tag-bg: #3b321d;
     --tag-text: #f1d99b;
-    --good: #7fd49b;
-    --bad: #ff9a8f;
   }
 }
 * { box-sizing: border-box; }
@@ -41,7 +37,7 @@ body {
 }
 a { color: var(--accent); }
 code { font-family: var(--mono); font-size: 0.92em; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
 
 .top { border-bottom: 1px solid var(--line); padding: 40px 0 28px; }
 .kicker { margin: 0; color: var(--muted); font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
@@ -87,7 +83,7 @@ select {
   margin: 12px 0 8px; max-width: 100%;
 }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
-th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th, td { padding: 7px 8px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
 tbody tr:last-child td { border-bottom: 0; }
 tbody tr:hover { background: var(--row-hover); }
 th { font-weight: 600; color: var(--muted); background: var(--surface); position: sticky; top: 0; }
@@ -101,9 +97,8 @@ th button[aria-sort="descending"]::after { content: " \2193"; opacity: 1; }
 td.num a, td.ci a { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
 td.num a:hover, td.ci a:hover { color: var(--accent); }
 td.id { font-family: var(--mono); font-size: 13px; }
+td.why { white-space: normal; min-width: 8rem; max-width: 15rem; }
 .unranked { color: var(--muted); }
-.res-good { color: var(--good); font-weight: 600; }
-.res-bad { color: var(--bad); font-weight: 600; }
 .empty { padding: 16px; color: var(--muted); }
 
 .method { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 8px 24px; margin: 16px 0; }

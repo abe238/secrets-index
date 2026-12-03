@@ -203,7 +203,7 @@ def build():
             final = res["final"]
             comps.append({
                 "machine": mid, "section": res["section"], "op": res["shape"], "a": res["a"], "b": res["b"],
-                "a_median_ms": round(res["a_med"], 4), "b_median_ms": round(res["b_med"], 4),
+                "a_median_ms": res["a_med"], "b_median_ms": res["b_med"],
                 "diff_ms": st.get("median_diff_ms_a_minus_b"), "ci95_ms": st.get("ci95"),
                 "result": FINAL.get(final, final), "final": final,
                 "source": {"path": "expected/" + cj, "line": line},
@@ -302,11 +302,29 @@ def recheck(index_text):
             "median_ms", "min_session_median_ms", "max_session_median_ms", "p90_ms", "p99_ms")], (src, line)
         assert (int(fail), int(att)) == (r["failures"], r["attempts"]), (src, line)
         n += 1
+    med = {(r["machine"], r["id"]): f2(r["median_ms"]) for r in idx["rows"]}
+    claims = {}
     for c in idx["comparisons"]:
-        lines = open(os.path.join(REPO, c["source"]["path"])).read().split("\n")
+        path = c["source"]["path"]
+        if path not in claims:
+            claims[path] = (json.load(open(os.path.join(REPO, path)))["results"], iter(range(10 ** 6)))
+        results, counter = claims[path]
+        res = results[next(counter)]  # comparisons are written in the claims file's order
+        lines = open(os.path.join(REPO, path)).read().split("\n")
         ln = c["source"]["line"]
         assert lines[ln - 1].strip() == f'"section": "{c["section"]}",' and c["a"] in lines[ln] and c["b"] in lines[ln + 1]
+        st = res["stats"]
+        assert (res["section"], res["a"], res["b"], res["shape"], res["final"]) == (
+            c["section"], c["a"], c["b"], c["op"], c["final"]), (path, ln)
+        assert c["result"] == FINAL.get(res["final"], res["final"]), (path, ln)
+        assert c["a_median_ms"] == res["a_med"] and c["b_median_ms"] == res["b_med"], (path, ln)
+        assert c["diff_ms"] == st.get("median_diff_ms_a_minus_b") and c["ci95_ms"] == st.get("ci95"), (path, ln)
+        # the medians shown beside each pair equal the leaderboard's medians for the same rows
+        assert f2(c["a_median_ms"]) == med[(c["machine"], c["a"])], (path, ln, c["a"])
+        assert f2(c["b_median_ms"]) == med[(c["machine"], c["b"])], (path, ln, c["b"])
         n += 1
+    for path, (results, counter) in claims.items():
+        assert next(counter) == len(results), f"{path}: not every result was published"
     return n
 
 
@@ -335,10 +353,10 @@ def main():
         if stale:
             print("site data is stale: " + ", ".join(stale) + " (run python3 scripts/build-index-data.py)")
             sys.exit(1)
-        print(f"site data up to date; {n} numbers and verdicts re-checked against expected/")
+        print(f"site data up to date; {n} rows and comparisons re-checked field by field against expected/")
     else:
         print(f"wrote {len(files)} files to site/data; {len(index['rows'])} rows, {len(index['comparisons'])} "
-              f"comparisons; {n} re-checked against expected/")
+              f"comparisons; {n} rows and comparisons re-checked field by field against expected/")
 
 
 if __name__ == "__main__":

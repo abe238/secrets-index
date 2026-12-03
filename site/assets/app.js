@@ -116,7 +116,7 @@
         td.appendChild(srcLink(v[0], r.source));
         tr.appendChild(td);
       });
-      tr.appendChild(el("td", null, r.ranked ? "yes" : "no: " + r.not_ranked_because.join("; ")));
+      tr.appendChild(el("td", { class: "why" }, r.ranked ? "yes" : "no: " + r.not_ranked_because.join("; ")));
       tb.appendChild(tr);
     });
     Array.prototype.forEach.call(document.querySelectorAll("#board th button"), function (b) {
@@ -147,8 +147,7 @@
         (c.ci95_ms ? " [" + c.ci95_ms[0].toFixed(2) + ", " + c.ci95_ms[1].toFixed(2) + "]" : "");
       ci.appendChild(srcLink(txt, c.source));
       tr.appendChild(ci);
-      var cls = c.final === "win" || c.final === "LOSS" ? (c.final === "win" ? "res-good" : "res-bad") : "";
-      var rs = el("td", cls ? { class: "ci " + cls } : { class: "ci" });
+      var rs = el("td", { class: "ci" });
       rs.appendChild(srcLink(c.result, c.source));
       tr.appendChild(rs);
       tr.appendChild(el("td", null, label[c.section] || c.section));
