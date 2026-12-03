@@ -7,7 +7,8 @@ body:
     attributes:
       value: |
         Tell us which tool to measure and how it is meant to be used. A tool is run in its documented default
-        mode first; any other mode becomes an extra row labeled with its setting (PROTOCOL.md "Eligibility").
+        mode first; any other mode becomes an extra row labeled with its setting (PROTOCOL.md, "Eligibility and configuration":
+        https://github.com/abe238/secrets-index/blob/main/PROTOCOL.md#eligibility-and-configuration).
         To add it yourself instead, follow "Adding a tool" in RERUN.md and open a pull request.
   - type: input
     id: tool-name

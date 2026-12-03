@@ -13,7 +13,7 @@ hardcoded one machine's absolute path). verify.py proves the outputs still match
 import glob, json, math, os, random, statistics, sys
 
 sys.dont_write_bytecode = True
-ROOT = os.environ.get("SECRETSINDEX_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get("SECRETS_INDEX_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + "/harness")
 import stats  # noqa: E402
 

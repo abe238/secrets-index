@@ -1,6 +1,6 @@
 # secrets-index protocol v0.3.1
 
-Version history in one line: v0.2 frozen 2026-12-01, before any round-2 product change was measured; v0.3 and v0.3.1 amended 2026-12-02, after data was seen (see "Change log" at the bottom). The benchmark was called agent-secrets-bench before it was published as secrets-index; the rules did not change with the name.
+Version history in one line: v0.2 frozen 2026-12-01, before any round-2 product change was measured; v0.3 and v0.3.1 amended 2026-12-02, after data was seen (see "Change log" at the bottom).
 
 Changes to this file after this date must be listed at the bottom with a date and a reason. The author of the benchmark also authors one entrant ("fastsecrets"); that entrant is tagged "author" everywhere.
 
@@ -145,3 +145,7 @@ Also in v0.3 (setup and argv fixes, listed per row with before and after in `v03
 **Pooling caveat, not resolved.** Seeds 28, 29 and 30 ran after the VPS container was recreated with `--init`; the others ran before. Same harness hashes, same rule; the only difference is the container's PID 1. They are pooled in the published Linux tables. The post-recreate sessions are the three slowest (ratio 1.16 to 1.26 against the kept pair, versus 0.98 to 1.13 before), which matches the rising steal through the night as well as it matches the recreate; the two cannot be separated from this data. Listed in GAPS.md.
 
 **Other v0.3.1 changes (packaging only, no rule change).** File references in this protocol to `v03/REVIEW.md`, `v03/FIXES.md`, `v03/OLDNEW.md`, `v03/LAUNCH.md`, `helper/...` and `results/mac/...` point to the authoring workspace, which is not published (see GAPS.md); `v03/verify/FAIRNESS.md` is published as `analysis/FAIRNESS.md`. The percentile definition is unchanged: nearest rank, as stated under "Statistics".
+
+### Editorial (2026-12-03, no rule change)
+
+One sentence was removed from the version-history line at the top of this file. No rule, number or reference changed.

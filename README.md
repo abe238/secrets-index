@@ -128,5 +128,4 @@ validate, and a new session set; new harness hashes are never pooled with these)
 
 ## License
 
-Code (everything except `data/` and `expected/`): MIT OR Apache-2.0, at your option (LICENSE-MIT,
-LICENSE-APACHE). Data and published outputs (`data/`, `expected/`): CC-BY-4.0 (LICENSE-DATA-CC-BY-4.0).
+Apache-2.0 (LICENSE-APACHE), for the code, the data (`data/`) and the published outputs (`expected/`).
