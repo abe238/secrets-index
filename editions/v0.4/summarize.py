@@ -103,7 +103,15 @@ def main():
          f"{kept.get('par20', [0, 0])[1]}, cold {kept.get('cold', [0, 0])[0]}/{kept.get('cold', [0, 0])[1]}).", "",
          "## Bad news first", ""]
     L += [f"- {x}" for x in bad] or ["- none found by this script"]
-    L += ["", f"## Does {rival} beat {author} on any row?", ""]
+    L += ["", f"## Does {rival} beat {author} on any row?", "",
+          "Every edition needs the owner's go before publishing, whatever the result. This section only says whether "
+          f"the {author} site headline would need changing.", ""]
+    counts = {}
+    for c in comps:
+        counts[c["verdict"]] = counts.get(c["verdict"], 0) + 1
+    L.append("Verdict counts: " + (", ".join(f"{k} {v}" for k, v in sorted(counts.items())) or "none") + ".")
+    L.append("")
+    unresolved = [c for c in comps if c["verdict"] not in ("A faster", "B faster", "tied")]
     if beats or maybe:
         L.append(f"**YES or POSSIBLY: ask Abe before publishing.**")
         for c in beats:
@@ -115,6 +123,12 @@ def main():
                      f"{c['verdict']}{' (' + c['why'] + ')' if c.get('why') else ''}")
     elif not comps:
         L.append("**UNKNOWN: no comparison ran. Ask Abe.**")
+    elif unresolved:
+        # A pair the protocol cannot compare (e.g. rows in different passes) is never counted as a win or a tie.
+        L.append(f"**NOT SETTLED: no compared row has {rival} faster, but {len(unresolved)} of {len(comps)} pairs have no "
+                 "paired verdict:**")
+        for c in unresolved:
+            L.append(f"- {c['a']} vs {c['b']}: {c['verdict']}{' (' + c['why'] + ')' if c.get('why') else ''}")
     else:
         L.append(f"No: in all {len(comps)} same-op comparisons the verdict is '{author} faster' or 'tied' (stats.py tie rule).")
     L += ["", "## Every comparison (A = rival row, B = author row)", "", "| A | B | A med | B med | A-B ms | 95% CI | verdict |", "|---|---|---|---|---|---|---|"]
@@ -129,7 +143,7 @@ def main():
     text = "\n".join(L) + "\n"
     open(os.path.join(out, "SUMMARY.md"), "w").write(text)
     print(text)
-    sys.exit(10 if (beats or maybe or not comps) else 0)
+    sys.exit(10 if (beats or maybe or unresolved or not comps) else 0)
 
 
 if __name__ == "__main__":
