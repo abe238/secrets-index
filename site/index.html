@@ -7,18 +7,32 @@
 <meta name="description" content="A peer-checkable benchmark of local secrets tools: how fast an agent can read a secret when the key stays on the same machine. Every timed attempt is published.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/ga.js" defer></script>
 <script src="assets/app.js" defer></script>
 </head>
 <body>
-<header class="top">
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="secrets-index, back to top"><img src="assets/icon.svg" alt="" width="22" height="22"> secrets-index</a>
+    <nav class="toplinks" aria-label="Related">
+      <span class="from">From the author of <a data-fastsecrets href="https://fastsecrets.abediaz.ai">fastsecrets</a>
+        <a class="gh-mini" data-fastsecrets href="https://github.com/abe238/fastsecrets" aria-label="fastsecrets on GitHub">GitHub</a></span>
+      <a class="toprepo" href="https://github.com/abe238/secrets-index">Source and data</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top" data-ga-place="header">
   <div class="wrap">
-    <p class="kicker">Benchmark <span id="edition-label">v0.3.1</span></p>
-    <h1>secrets-index</h1>
-    <p class="lede">How fast a command-line agent can read secrets with tools that keep the key on the same machine.
+    <p class="kicker"><span class="pill">Benchmark <span id="edition-label">v0.3.1</span></span> <span id="hero-date" class="mono"></span></p>
+    <h1>secrets-<mark>index</mark></h1>
+    <p class="lede">How fast can a command-line agent read a secret when the key stays on the same machine?
       One table per operation and machine, no blended score. Every timed attempt is published, and
       <code>python3 verify.py</code> recomputes every number here.</p>
+    <p class="meta mono" id="hero-meta"></p>
     <div class="actions">
       <a class="btn primary" data-request-tool href="https://github.com/abe238/secrets-index/issues/new?template=request-a-tool.yml">Request a tool</a>
       <a class="btn" href="https://github.com/abe238/secrets-index">Source and data on GitHub</a>
@@ -26,28 +40,65 @@
     <p class="coi"><strong>Conflict of interest:</strong> the benchmark's author also wrote <code>fastsecrets</code>
       and the bash tool in the <code>secrets-bash</code> rows. Both are tagged <span class="tag">author</span> in every row and measured by the same harness and rules as the rest.</p>
   </div>
-</header>
+</div>
+
+<nav class="subnav" aria-label="Sections">
+  <a href="#leaderboard">Leaderboard</a><a href="#charts">Charts</a><a href="#entrants">Entrants</a><a href="#methodology">Methodology</a><a href="#data">Data</a>
+</nav>
 
 <main class="wrap">
   <section id="leaderboard" aria-labelledby="lb-title">
-    <h2 id="lb-title">Leaderboard</h2>
-    <form class="controls" onsubmit="return false">
-      <label class="field" data-filter="machine">Machine
-        <select id="f-machine" name="machine"></select>
-      </label>
-      <label class="field" data-filter="op">Operation
-        <select id="f-op" name="op"></select>
-      </label>
-      <fieldset class="modes" data-filter="mode">
-        <legend>Key mode</legend>
-        <div id="f-mode" class="seg"></div>
-      </fieldset>
-    </form>
-    <p id="machine-note" class="note"></p>
-    <p id="op-note" class="note small"></p>
-    <p id="mode-note" class="note small"></p>
+    <div class="head">
+      <h2 id="lb-title">Leaderboard</h2>
+      <p>Pick a machine and an operation. Every chart and table below follows these filters.</p>
+    </div>
+    <div class="panel controls-panel">
+      <form class="controls" onsubmit="return false">
+        <label class="field" data-filter="machine"><span class="lbl">Machine</span>
+          <select id="f-machine" name="machine"></select>
+        </label>
+        <label class="field" data-filter="op"><span class="lbl">Operation</span>
+          <select id="f-op" name="op"></select>
+        </label>
+        <fieldset class="modes" data-filter="mode">
+          <legend class="lbl">Key mode</legend>
+          <div id="f-mode" class="seg"></div>
+        </fieldset>
+      </form>
+      <div class="notes">
+        <p id="machine-note" class="note"></p>
+        <p id="op-note" class="note small"></p>
+        <p id="mode-note" class="note small"></p>
+      </div>
+    </div>
 
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Leaderboard table">
+    <ol id="podium" class="podium" aria-label="Top three ranked rows for this view"></ol>
+
+    <figure class="panel fig" id="fig-bars" aria-labelledby="fig-bars-title">
+      <div class="fig-head">
+        <figcaption>
+          <span class="fig-title" id="fig-bars-title">Median read time, with p90 and p99</span>
+          <span class="fig-sub" data-sub></span>
+        </figcaption>
+        <div class="fig-tools">
+          <fieldset class="toggles" aria-label="Show on the chart">
+            <label><input type="checkbox" data-layer="p90" checked> <i class="lg lg-p90"></i>p90</label>
+            <label><input type="checkbox" data-layer="p99" checked> <i class="lg lg-p99"></i>p99</label>
+            <label><input type="checkbox" data-layer="unranked" checked> <i class="lg lg-un"></i>not ranked</label>
+          </fieldset>
+          <fieldset class="scale-tg" aria-label="Scale">
+            <label><input type="radio" name="scale" value="log"> Log</label>
+            <label><input type="radio" name="scale" value="linear"> Linear</label>
+          </fieldset>
+        </div>
+      </div>
+      <div class="mode-legend" data-legend></div>
+      <div class="chart" id="chart-bars"></div>
+      <p class="fig-note">Shorter is faster. Hover or focus a row for exact values; click it for every result of that tool. The value at the end of each row links to the line of the published table it comes from. Arrow keys move between rows.</p>
+    </figure>
+
+    <h3 class="h3" id="tbl-title">The table</h3>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tbl-title">
       <table id="board">
         <thead>
           <tr>
@@ -63,13 +114,15 @@
             <th scope="col"><button type="button" data-sort="ranked">Ranked</button></th>
           </tr>
         </thead>
-        <tbody></tbody>
+        <tbody id="board-main"></tbody>
+        <tbody id="board-nm-head"></tbody>
+        <tbody id="board-nm" hidden></tbody>
       </table>
     </div>
     <p class="note small">Every number links to the line of the published table it comes from. Ranks are per machine and
       operation, over ranked rows of every key mode; filtering a mode leaves the ranks as they are.</p>
 
-    <h3 id="cmp-title">Paired comparisons for this operation</h3>
+    <h3 class="h3" id="cmp-title">Paired comparisons for this operation</h3>
     <p class="note small">The benchmark's verdicts, as published. Row A is the author's entrant in each pair, because those
       are the comparisons the claim set makes. "A faster" or "B faster" needs the 95% interval to exclude zero and the
       difference to exceed both 0.5 ms and 5% of the faster row.</p>
@@ -87,13 +140,88 @@
         <tbody></tbody>
       </table>
     </div>
+    <p class="more" id="cmp-more"></p>
+  </section>
+
+  <section id="charts" aria-labelledby="ch-title">
+    <div class="head">
+      <h2 id="ch-title">Charts</h2>
+      <p>Four more ways to read the same numbers. Machines are never put on one scale: each machine is its own panel.</p>
+    </div>
+
+    <figure class="panel fig" id="fig-tails" aria-labelledby="fig-tails-title">
+      <div class="fig-head">
+        <figcaption>
+          <span class="fig-title" id="fig-tails-title">How steady is each row?</span>
+          <span class="fig-sub" data-sub></span>
+        </figcaption>
+      </div>
+      <div class="tail-legend mono small" aria-hidden="true">
+        <span><i class="lg lg-range"></i>range of session medians</span>
+        <span><i class="lg lg-dot"></i>median (1×)</span>
+        <span><i class="lg lg-p90"></i>p90</span>
+        <span><i class="lg lg-p99"></i>p99</span>
+      </div>
+      <div class="chart" id="chart-tails"></div>
+      <p class="fig-note">Each value divided by the row's own median, so rows of any speed share one axis. The published data has session medians, p90 and p99 per row; there are no quartiles, so this is a strip plot, not a box plot.</p>
+    </figure>
+
+    <figure class="panel fig" id="fig-modes" aria-labelledby="fig-modes-title">
+      <div class="fig-head">
+        <figcaption>
+          <span class="fig-title" id="fig-modes-title">Key modes side by side</span>
+          <span class="fig-sub" data-sub></span>
+        </figcaption>
+      </div>
+      <div class="multiples" id="chart-modes"></div>
+      <p class="fig-note">One panel per key mode on this machine and operation, all on the same scale. Compare like with like: a chip key does more work than a key file.</p>
+    </figure>
+
+    <figure class="panel fig" id="fig-machines" aria-labelledby="fig-machines-title">
+      <div class="fig-head">
+        <figcaption>
+          <span class="fig-title" id="fig-machines-title">The same operation on each machine</span>
+          <span class="fig-sub" data-sub></span>
+        </figcaption>
+      </div>
+      <div class="multiples" id="chart-machines"></div>
+      <p class="fig-note">Each panel has its own scale and its own ranks; bar lengths are not comparable across panels. Hover a row to find the same row on the other machines.</p>
+    </figure>
+
+    <figure class="panel fig" id="fig-par" aria-labelledby="fig-par-title">
+      <div class="fig-head">
+        <figcaption>
+          <span class="fig-title" id="fig-par-title">One read vs 20 reads at once</span>
+          <span class="fig-sub" data-sub></span>
+        </figcaption>
+      </div>
+      <div class="chart" id="chart-par"></div>
+      <p class="fig-note">Each point is one row measured both ways on this machine: get1 median across, par20 median (wall time until all 20 concurrent reads exit) up. Points near the lower line finish 20 reads in the time of one; points near the upper line took as long as 20 reads in a row. Both axes are log scale.</p>
+    </figure>
+  </section>
+
+  <section id="entrants" aria-labelledby="en-title">
+    <div class="head">
+      <h2 id="en-title">Entrants</h2>
+      <p>Every tool on the selected machine. Open one for all its rows, across operations and machines.</p>
+    </div>
+    <ul class="entrants" id="entrant-list"></ul>
+    <div class="panel cta">
+      <div>
+        <h3>Missing a tool?</h3>
+        <p>Any local secrets tool can be added: a pinned install, its documented default mode, and 5 of 5 pilot attempts that meet the contract. The steps are in <a href="https://github.com/abe238/secrets-index/blob/main/RERUN.md">RERUN.md</a>.</p>
+      </div>
+      <a class="btn primary" data-request-tool href="https://github.com/abe238/secrets-index/issues/new?template=request-a-tool.yml">Request a tool</a>
+    </div>
   </section>
 
   <section id="methodology" aria-labelledby="m-title">
-    <h2 id="m-title">Methodology</h2>
-    <p>A short version of the rules in plain words. The full rules, with a dated change log, are in
-      <a id="protocol-link" href="https://github.com/abe238/secrets-index/blob/main/PROTOCOL.md">PROTOCOL.md</a>.</p>
-    <dl id="method-list" class="method"></dl>
+    <div class="head">
+      <h2 id="m-title">Methodology</h2>
+      <p>A short version of the rules in plain words. The full rules, with a dated change log, are in
+        <a id="protocol-link" href="https://github.com/abe238/secrets-index/blob/main/PROTOCOL.md">PROTOCOL.md</a>.</p>
+    </div>
+    <ol id="method-list" class="method"></ol>
     <p class="small">More: <a href="https://github.com/abe238/secrets-index/blob/main/analysis/FAIRNESS.md">fairness audit</a>,
       <a href="https://github.com/abe238/secrets-index/blob/main/analysis/CLAIMS.md">claim checks</a>,
       <a href="https://github.com/abe238/secrets-index/blob/main/GAPS.md">known gaps</a>,
@@ -101,13 +229,15 @@
   </section>
 
   <section id="data" aria-labelledby="d-title">
-    <h2 id="d-title">Data</h2>
-    <p>Generated from the published outputs in <code>expected/</code> by <code>scripts/build-index-data.py</code>,
-      which checks every number against a second published source before writing.</p>
+    <div class="head">
+      <h2 id="d-title">Data</h2>
+      <p>Generated from the published outputs in <code>expected/</code> by <code>scripts/build-index-data.py</code>,
+        which checks every number against a second published source before writing.</p>
+    </div>
     <ul class="downloads">
-      <li><a data-file="index.json" href="data/index.json" download>index.json</a>: every row and paired verdict, all machines</li>
-      <li><a data-file="methodology.json" href="data/methodology.json" download>methodology.json</a>: the rules summary above</li>
-      <li><a data-file="editions/v0.3.1.json" href="data/editions/v0.3.1.json" download>editions/v0.3.1.json</a>: this edition, frozen</li>
+      <li><a data-file="index.json" href="data/index.json" download><span class="mono">index.json</span><span>every row and paired verdict, all machines</span></a></li>
+      <li><a data-file="methodology.json" href="data/methodology.json" download><span class="mono">methodology.json</span><span>the rules summary above</span></a></li>
+      <li><a data-file="editions/v0.3.1.json" href="data/editions/v0.3.1.json" download><span class="mono">editions/v0.3.1.json</span><span>this edition, frozen</span></a></li>
     </ul>
     <p class="small">Raw attempts, one line per timed run: <a href="https://github.com/abe238/secrets-index/tree/main/data/v03">data/v03</a>
       in the repository. Apache-2.0.</p>
@@ -119,5 +249,25 @@
     <p>Made by <a href="https://abediaz.com">abe238</a>.</p>
   </div>
 </footer>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<dialog id="drawer" class="drawer" aria-labelledby="dr-title">
+  <div class="dr-in">
+    <div class="dr-head">
+      <span class="mono-badge" id="dr-mono" aria-hidden="true"></span>
+      <div>
+        <h2 id="dr-title"></h2>
+        <p class="dr-links" id="dr-links"></p>
+      </div>
+      <button type="button" class="dr-close" id="dr-close" autofocus>Close</button>
+    </div>
+    <div class="dr-machines" id="dr-machines" role="radiogroup" aria-label="Machine"></div>
+    <p class="small" id="dr-summary"></p>
+    <div id="dr-body"></div>
+    <p class="small">Version, binary sha256 and the exact command of every row are recorded in each session; see
+      <a href="https://github.com/abe238/secrets-index/blob/main/RERUN.md">RERUN.md</a> and the raw data.</p>
+  </div>
+</dialog>
 </body>
 </html>
