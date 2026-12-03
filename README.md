@@ -1,4 +1,46 @@
-# secrets-index
+<p align="center">
+  <a href="https://secrets-index.abediaz.ai">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/charts/banner-dark.svg">
+      <img src=".github/assets/charts/banner-light.svg" width="880" alt="secrets-index: How fast can an agent read a secret? 20 tools, 14 operations, 3 machines, edition v0.3.1, every attempt published.">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <strong>A public benchmark of local secrets tools.</strong><br>
+  One table per operation and machine, no blended score. Every timed attempt is published, and one command recomputes every number.
+</p>
+
+<p align="center">
+  <a href="https://secrets-index.abediaz.ai"><img src="https://img.shields.io/badge/leaderboard-live-1f5fbf" alt="Live leaderboard"></a>
+  <a href="https://huggingface.co/spaces/abe238/secrets-index"><img src="https://img.shields.io/badge/Hugging%20Face-mirror-ffcc4d?logo=huggingface&logoColor=black" alt="Hugging Face mirror"></a>
+  <a href="site/data/editions/v0.3.1.json"><img src="https://img.shields.io/badge/latest%20edition-v0.3.1%20(2026--12--02)-1f5fbf" alt="Latest edition: v0.3.1, 2026-12-02"></a>
+  <a href="PROTOCOL.md"><img src="https://img.shields.io/badge/protocol-v0.3.1-5f5b53" alt="Protocol v0.3.1"></a>
+  <a href="#verify-the-published-numbers"><img src="https://img.shields.io/badge/verify-python3%20verify.py-5c8f6b" alt="Verify with python3 verify.py"></a>
+  <a href="LICENSE-APACHE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://secrets-index.abediaz.ai"><strong>Leaderboard</strong></a> ·
+  <a href="https://huggingface.co/spaces/abe238/secrets-index">Hugging Face mirror</a> ·
+  <a href="PROTOCOL.md">Protocol</a> ·
+  <a href="RERUN.md">Rerun it</a> ·
+  <a href="https://github.com/abe238/secrets-index/issues/new?template=request-a-tool.yml"><strong>Request a tool</strong></a>
+</p>
+
+<p align="center">
+  <sub>From the author of <a href="https://fastsecrets.abediaz.ai">fastsecrets</a>, one of the entrants, tagged <code>[author]</code> in every table and chart.</sub>
+</p>
+
+<p align="center">
+  <a href="https://secrets-index.abediaz.ai/#machine=m5&op=get1&mode=software">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/leaderboard-dark.webp">
+      <img src=".github/assets/leaderboard-light.webp" width="880" alt="The live leaderboard filtered to the Apple M5 Pro, get1, software key: fastsecrets.soft-nodefault 2.13 ms and fastsecrets.soft 3.24 ms (both tagged author), secretspec.dotenv-plaintext 5.14, fnox.soft 6.74, fnox.soft-daemon 7.93, age.soft-sed 8.49 (not ranked: composition), sops.soft 12.82, secretspec.sops 18.54, with session medians, p90, p99 and failures for each row.">
+    </picture>
+  </a>
+</p>
 
 A public, peer-checkable benchmark of local secrets tools: how fast a command-line agent can read one secret, five
 secrets, a 4 KB secret, or start a child process with secrets in its environment, using tools that keep the key on
@@ -29,6 +71,111 @@ Read these with their qualifiers; they are part of the result, not footnotes:
 A verdict is "win" only if the 95% bootstrap interval of the paired median difference excludes zero and the
 difference exceeds both 0.5 ms and 5% of the faster row; otherwise "tie". Medians are milliseconds, median of
 session medians. No cross-machine comparisons.
+
+### Charts
+
+Drawn from `site/data/` by `scripts/readme-charts.py` (standard library only; rerun it for each edition). Each
+chart states which rows it shows. Bars show the median, the thin line runs to the p90, and each panel has its own
+scale. Rows that were not ranked are left out; a row that was not measured (for example `fastsecrets.pwkey.get1`,
+which failed validation) is labeled "not measured", never drawn as zero. Click a chart for the interactive
+leaderboard with every row.
+
+<p align="center">
+  <a href="https://secrets-index.abediaz.ai/#machine=m5&op=get1&mode=software">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/charts/reads-m5-dark.svg">
+      <img src=".github/assets/charts/reads-m5-light.svg" width="880" alt="Reading secrets with a software key on the Apple M5 Pro: for get1, get5, get1big and miss, the five fastest ranked rows with median and p90 in milliseconds. fastsecrets.soft-nodefault and fastsecrets.soft (author) are the two fastest rows in each. get1: 2.13 and 3.24 ms, then secretspec.dotenv-plaintext 5.14, fnox.soft 6.74, fnox.soft-daemon 7.93; fastsecrets.pwkey.get1 is labeled not measured (failed validation).">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://secrets-index.abediaz.ai/#machine=m5&op=run1&mode=software">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/charts/runs-m5-dark.svg">
+      <img src=".github/assets/charts/runs-m5-light.svg" width="880" alt="Starting programs, parallel and cold reads with a software key on the Apple M5 Pro: for run1, run5, par20 and cold, the five fastest ranked rows with median and p90 in milliseconds.">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://secrets-index.abediaz.ai/#machine=m5&op=par20&mode=all">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/charts/key-modes-m5-dark.svg">
+      <img src=".github/assets/charts/key-modes-m5-light.svg" width="880" alt="Key modes side by side on the Apple M5 Pro for get1 and par20: the four fastest software-key rows, every ranked Secure Enclave chip row and every ranked OS keychain row. fnox's daemon with a plaintext cache (8.00 ms get1) and the keychain file row (6.64 ms get1, 24.97 ms par20) are faster than the fastsecrets chip rows (8.99 to 9.05 ms get1, 93.11 to 93.32 ms par20); the cache-free chip rows of fnox and sops are slower.">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://secrets-index.abediaz.ai/#machine=vps&op=get1&mode=software">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/charts/machines-get1-dark.svg">
+      <img src=".github/assets/charts/machines-get1-light.svg" width="880" alt="get1 with a software key on three machines, each on its own scale, the six fastest ranked rows per machine. Apple M5 Pro: fastsecrets.soft-nodefault 2.13 ms, fastsecrets.soft 3.24, fnox.soft 6.74, sops.soft 12.82. MacBook Air M4: 1.98, 2.92, fnox.soft 5.88, sops.soft 11.62. Linux VPS as published (load rule waived): fastsecrets.soft 1.59, fnox.soft 11.59, passage.soft 23.97. fastsecrets.pwkey.get1 is labeled not measured on each machine.">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://secrets-index.abediaz.ai/#machine=m5&op=par20&mode=all">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/charts/parallel-m5-dark.svg">
+      <img src=".github/assets/charts/parallel-m5-light.svg" width="880" alt="One read (get1) vs 20 reads at once (par20) on the Apple M5 Pro, every ranked par20 row with its get1 row, one scale. fastsecrets.soft-nodefault 2.13 vs 6.06 ms, fastsecrets.soft 3.24 vs 8.31, fnox.soft 6.74 vs 16.04, fnox.se-tag-daemon (plaintext cache) 8.00 vs 19.83, fnox.soft-daemon 7.93 vs 20.21, security.keychain-file 6.64 vs 24.97, fastsecrets chip rows 8.99 to 9.05 vs 93.11 to 93.32, fnox chip rows 17.88 to 17.90 vs 118.68 to 119.56.">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://secrets-index.abediaz.ai/#machine=m5&op=get1.s5000&mode=software">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/charts/store-size-dark.svg">
+      <img src=".github/assets/charts/store-size-light.svg" width="880" alt="Store size on three machines, each on its own scale: one read from 51, 500 and 5000 values and from a 5-scope store, for fastsecrets.soft and fnox.soft. Apple M5 Pro: fastsecrets 3.24, 3.34, 4.56, 3.27 ms; fnox 6.74, 8.07, 23.11, 6.76. MacBook Air M4: fastsecrets 2.92, 3.07, 4.31, 3.01; fnox 5.88, 7.38, 22.64, 6.00. Linux VPS as published: fastsecrets 1.59, 2.07, 6.61, 2.27; fnox 11.59, 18.04, 83.47, 12.22.">
+    </picture>
+  </a>
+</p>
+
+<details>
+<summary><strong>Per-machine charts: MacBook Air M4 and Linux VPS</strong> (reads, program starts, parallel and cold reads)</summary>
+
+<p align="center">
+  <a href="https://secrets-index.abediaz.ai/#machine=air&op=get1&mode=software">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/charts/reads-air-dark.svg">
+      <img src=".github/assets/charts/reads-air-light.svg" width="880" alt="Reading secrets with a software key on the MacBook Air M4: for get1, get5, get1big and miss, the five fastest ranked rows with median and p90 in milliseconds.">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://secrets-index.abediaz.ai/#machine=air&op=run1&mode=software">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/charts/runs-air-dark.svg">
+      <img src=".github/assets/charts/runs-air-light.svg" width="880" alt="Starting programs, parallel and cold reads with a software key on the MacBook Air M4: for run1, run5, par20 and cold, the five fastest ranked rows with median and p90 in milliseconds.">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://secrets-index.abediaz.ai/#machine=vps&op=get1&mode=software">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/charts/reads-vps-dark.svg">
+      <img src=".github/assets/charts/reads-vps-light.svg" width="880" alt="Reading secrets with a software key on the Linux VPS, as published with the load rule waived: for get1, get5, get1big and miss, the five fastest ranked rows with median and p90 in milliseconds.">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://secrets-index.abediaz.ai/#machine=vps&op=run1&mode=software">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/charts/runs-vps-dark.svg">
+      <img src=".github/assets/charts/runs-vps-light.svg" width="880" alt="Starting programs, parallel and cold reads with a software key on the Linux VPS, as published with the load rule waived: run1, run5, par20 and cold, the five fastest ranked rows. fastsecrets.soft 1.95, 2.02, 7.85 and 1.49 ms.">
+    </picture>
+  </a>
+</p>
+
+</details>
+
+Headline counts per machine, generated from `expected/claims_*.json`:
 
 <!-- headline:start -->
 <!-- generated by analysis/headline.py from expected/claims_*.json; verify.py checks it -->
@@ -84,6 +231,15 @@ show an access or password prompt, which a session with no screen cannot answer.
 
 ## Verify the published numbers
 
+<p align="center">
+  <a href="https://secrets-index.abediaz.ai/#methodology">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/benchmark-setup-dark.webp">
+      <img src=".github/assets/benchmark-setup-light.webp" width="880" alt="How secrets-index measures. Fixtures of 51 dummy values go by stdin to coord.py, the coordinator and judge, which runs seeded rounds through sb-spawner, one sandboxed helper per entrant, against the pinned entrant tool and the sb-child program that prints names and a digest. On macOS each helper has its own sandbox-exec profile; on Linux each entrant has its own uid in a container with no network. Every attempt goes into the session data of 300 timed rounds; the load rule discards sessions over cores/2. stats.py computes paired, bootstrapped comparisons per op, verdicts are win or tie, and expected/ holds the published tables. verify.py checks the sha256 manifest, recomputes and diffs byte for byte.">
+    </picture>
+  </a>
+</p>
+
 ```sh
 git clone <this repo> secrets-index && cd secrets-index
 python3 verify.py            # 4 to 7 minutes on an Apple M5 Pro (241 s on Python 3.14.4, 393 s on 3.9.6)
@@ -108,6 +264,8 @@ blocks a stranger (most importantly: the measured product build, 0.3.1, is not i
 image was never built from this kit). `checks/v0.4.0-ab/` shows the public 0.4.0 reads as fast as the measured build.
 
 ## Add a tool
+
+> **[Request a tool](https://github.com/abe238/secrets-index/issues/new?template=request-a-tool.yml)**: the form asks for its name, its install command, its documented default mode and how it reads one secret.
 
 To request a tool, open a "Request a tool" issue at
 https://github.com/abe238/secrets-index/issues/new?template=request-a-tool.yml. To add it yourself, follow "Adding a
