@@ -82,7 +82,9 @@
   /* A short human label for a row that is not ranked, from its published reasons. The full list stays one tap away. */
   function nrInfo(r) {
     var rs = r.not_ranked_because || [], all = rs.join("; "), m;
-    if ((m = /failed validation \((\d+) of (\d+)/.exec(all))) return { label: "Not measured: failed validation (" + m[1] + " of " + m[2] + ")", measured: false };
+    if ((m = /failed validation \((\d+) of (\d+)/.exec(all))) return measured(r)
+      ? { label: "Failed validation (" + m[1] + " of " + m[2] + ")", measured: true }  /* timed in some sessions */
+      : { label: "Not measured: failed validation (" + m[1] + " of " + m[2] + ")", measured: false };
     if (!measured(r)) return { label: "Not measured", measured: false };
     if (/floor \(reference\)/.test(all)) return { label: "Reference floor, never ranked", measured: true };
     if (/timeouts already exceed/.test(all)) return { label: "Not ranked: timeouts over 1%", measured: true };
