@@ -1,0 +1,1626 @@
+{
+ "machine": {
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "cores": 18,
+  "python": "3.15.2",
+  "harness": "0.4.0",
+  "model": "Apple M5 Pro"
+ },
+ "spawn_env_added": {
+  "__CF_USER_TEXT_ENCODING": "0x1F5:0x0:0x0"
+ },
+ "rows": [
+  {
+   "id": "floor.true.floor",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 1.247333,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "floor.sh.floor",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 3.90325,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "floor.bash.floor",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 2.608333,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "floor.child.floor",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 2.025625,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.soft.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 5.762917,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.soft.get5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 5.219417,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.soft.get1big",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 4.906458,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.soft.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 4.909375,
+   "why": [],
+   "stderr_first_line": "fastsecrets get: 'BENCH_MISSING_99' not found in the 1 scope(s) this machine can read",
+   "stderr_bytes": 86
+  },
+  {
+   "id": "fastsecrets.soft.par20",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 11.235958,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.soft.cold",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 5.6005,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.soft.wrongkey",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 4.810792,
+   "why": [],
+   "stderr_first_line": "fastsecrets get: 'BENCH_TOKEN_01': this machine's key decrypts none of the 1 scope(s) in /private/tmp/si-v04-run/entrants/fastsecrets/wrong/store",
+   "stderr_bytes": 146
+  },
+  {
+   "id": "fastsecrets.soft.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 7.752042,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.soft.run5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 7.74225,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.soft.run1-masked",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 8.775084,
+   "why": [],
+   "stderr_first_line": "SBCHILD raw BENCH_TOKEN_01 SBRAW[[secret:BENCH_TOKEN_01]]SBRAW",
+   "stderr_bytes": 171
+  },
+  {
+   "id": "fastsecrets.se-tag.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 11.457667,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-tag.get5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 12.799166,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-tag.get1big",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 11.036083,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-tag.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 5.04725,
+   "why": [],
+   "stderr_first_line": "fastsecrets get: 'BENCH_MISSING_99' not found in the 1 scope(s) this machine can read",
+   "stderr_bytes": 86
+  },
+  {
+   "id": "fastsecrets.se-tag.par20",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 95.475583,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-tag.cold",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 11.61575,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-tag.wrongkey",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 4.965875,
+   "why": [],
+   "stderr_first_line": "fastsecrets get: 'BENCH_TOKEN_01': this machine's key decrypts none of the 1 scope(s) in /private/tmp/si-v04-run/entrants/fastsecrets/wrong/store",
+   "stderr_bytes": 146
+  },
+  {
+   "id": "fastsecrets.se-tag.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 12.958625,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-tag.run5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 13.347209,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-tag.run1-masked",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 15.845041,
+   "why": [],
+   "stderr_first_line": "SBCHILD raw BENCH_TOKEN_01 SBRAW[[secret:BENCH_TOKEN_01]]SBRAW",
+   "stderr_bytes": 171
+  },
+  {
+   "id": "fastsecrets.soft-shcomp.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 12.622958,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-tag-shcomp.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 19.537541,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.soft.get1.s500",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 4.694875,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.soft.get1.s5000",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 7.317042,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.soft.get1.scope5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 4.469542,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.pwkey.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 463.425916,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "secrets-bash.soft.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 36.936,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "secrets-bash.soft.get1big",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 37.5905,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "secrets-bash.soft.get5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 219.266625,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "secrets-bash.soft.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 27.60475,
+   "why": [],
+   "stderr_first_line": "secrets get: 'BENCH_MISSING_99' not found in the 1 scope(s) this machine can read",
+   "stderr_bytes": 82
+  },
+  {
+   "id": "secrets-bash.soft.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 53.027708,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "secrets-bash.soft.run5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 209.335166,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "secrets-bash.soft.run1-masked",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 60.565125,
+   "why": [],
+   "stderr_first_line": "SBCHILD raw BENCH_TOKEN_01 SBRAW[[secret:BENCH_TOKEN_01]]SBRAW",
+   "stderr_bytes": 163
+  },
+  {
+   "id": "secrets-bash.keychain-cache.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 44.673166,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "age.soft.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 4.380292,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "age.soft.wrongkey",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 3.838375,
+   "why": [],
+   "stderr_first_line": "age: error: no identity matched any of the recipients",
+   "stderr_bytes": 130
+  },
+  {
+   "id": "age.soft-sed.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 9.453417,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "age.pwkey.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 395.623458,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "age.se-tag.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 16.261458,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "rage.soft.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 4.929917,
+   "why": [],
+   "stderr_first_line": "Warning: The encrypted file could be decrypted by a future quantum computer. See https://age-encryption.org/pq-warning",
+   "stderr_bytes": 119
+  },
+  {
+   "id": "fnox.soft.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 6.762542,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft.get5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 7.128667,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 10.948542,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft.get1big",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 6.933958,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 7.089167,
+   "why": [],
+   "stderr_first_line": "Error: fnox::secret::not_found (https://fnox.jdx.dev/guide/what-is-fnox)",
+   "stderr_bytes": 533
+  },
+  {
+   "id": "fnox.soft.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 8.151917,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft.run5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 8.207167,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft.run1-masked",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 7.974208,
+   "why": [],
+   "stderr_first_line": "SBCHILD raw BENCH_TOKEN_01 SBRAW[[REDACTED]]SBRAW",
+   "stderr_bytes": 50
+  },
+  {
+   "id": "fnox.soft.par20",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 13.576625,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft.cold",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 6.393,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft-daemon.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 7.889333,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft-daemon.get5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 7.49025,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft-daemon.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 7.871292,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft-daemon.get1big",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 7.556084,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft-daemon.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 6.175709,
+   "why": [],
+   "stderr_first_line": "Error: fnox::secret::not_found (https://fnox.jdx.dev/guide/what-is-fnox)",
+   "stderr_bytes": 533
+  },
+  {
+   "id": "fnox.soft-daemon.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 9.272875,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft-daemon.run5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 9.191083,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft-daemon.run1-masked",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 9.313,
+   "why": [],
+   "stderr_first_line": "SBCHILD raw BENCH_TOKEN_01 SBRAW[[REDACTED]]SBRAW",
+   "stderr_bytes": 50
+  },
+  {
+   "id": "fnox.soft-daemon.par20",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 16.6025,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft-daemon.cold",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 62.69575,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft.get1.s500",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 8.377583,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft.get1.s5000",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 24.770083,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.soft.get1.scope5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 6.772792,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tag.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 17.35375,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tag.get5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 57.782542,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tag.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 537.780541,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tag.get1big",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 16.810042,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tag.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 5.794792,
+   "why": [],
+   "stderr_first_line": "Error: fnox::secret::not_found (https://fnox.jdx.dev/guide/what-is-fnox)",
+   "stderr_bytes": 533
+  },
+  {
+   "id": "fnox.se-tag.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 17.516042,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tag.run5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 60.845334,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tag.run1-masked",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 18.450917,
+   "why": [],
+   "stderr_first_line": "SBCHILD raw BENCH_TOKEN_01 SBRAW[[REDACTED]]SBRAW",
+   "stderr_bytes": 50
+  },
+  {
+   "id": "fnox.se-tag.par20",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 116.10075,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tag.cold",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 16.730625,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tag-daemon.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 6.790792,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tag-daemon.get5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 6.863958,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tag-daemon.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 7.01975,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tag-daemon.get1big",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 6.682542,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tag-daemon.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 5.521542,
+   "why": [],
+   "stderr_first_line": "Error: fnox::secret::not_found (https://fnox.jdx.dev/guide/what-is-fnox)",
+   "stderr_bytes": 533
+  },
+  {
+   "id": "fnox.se-tag-daemon.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 7.986875,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tag-daemon.run5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 8.845667,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tag-daemon.run1-masked",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 8.48475,
+   "why": [],
+   "stderr_first_line": "SBCHILD raw BENCH_TOKEN_01 SBRAW[[REDACTED]]SBRAW",
+   "stderr_bytes": 50
+  },
+  {
+   "id": "fnox.se-tag-daemon.par20",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 16.438708,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tag-daemon.cold",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 73.199,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "sops.soft.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 11.791083,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "sops.soft.get1big",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 11.884333,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "sops.soft.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 12.25825,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "sops.soft.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 16.671166,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "sops.soft.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 12.368334,
+   "why": [],
+   "stderr_first_line": "error truncating tree: component ['BENCH_MISSING_99'] not found",
+   "stderr_bytes": 64
+  },
+  {
+   "id": "sops.se-tag.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 25.022834,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "sops.se-tag.get1big",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 23.543666,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "sops.se-tag.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 23.860208,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "sops.se-tag.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 28.734333,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "sops.se-tag.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 25.581542,
+   "why": [],
+   "stderr_first_line": "error truncating tree: component ['BENCH_MISSING_99'] not found",
+   "stderr_bytes": 64
+  },
+  {
+   "id": "gopass.age-agent.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 8.411292,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "gopass.age-agent.get1big",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 8.082834,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "gopass.age-agent.get5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 47.083875,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "gopass.age-agent.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 9.446584,
+   "why": [],
+   "stderr_first_line": "\u26a0 Secret values are being injected into the subprocess environment (visible in /proc/<pid>/environ on Linux, ps eww on macOS). Use --stdin or --file to avoid this.",
+   "stderr_bytes": 166
+  },
+  {
+   "id": "gopass.age-agent.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 7.172959,
+   "why": [],
+   "stderr_first_line": "failed to retrieve secret \"BENCH_MISSING_99\": entry is not in the password store",
+   "stderr_bytes": 81
+  },
+  {
+   "id": "gopass.age-noagent.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 320.923125,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "passage.soft.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 27.058916,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "passage.soft.get5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 147.871458,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "passage.soft.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 16.499708,
+   "why": [],
+   "stderr_first_line": "Error: BENCH_MISSING_99 is not in the password store.",
+   "stderr_bytes": 54
+  },
+  {
+   "id": "pass.gpg.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 37.650083,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "pass.gpg.get5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 316.181791,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "pass.gpg.cold",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 383.096666,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "dotenvx.file.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 454.970667,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "dotenvx.file.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 507.990625,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "dotenvx.file.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 153.56625,
+   "why": [],
+   "stderr_first_line": "\u27d0 injected env (2) from .env (031 D61) via .env.keys \u26c9",
+   "stderr_bytes": 59
+  },
+  {
+   "id": "dotenvx.file.run1-masked",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 162.824125,
+   "why": [],
+   "stderr_first_line": "\u27d0 injected env (2) from .env (031 D61) via .env.keys \u26c9",
+   "stderr_bytes": 109
+  },
+  {
+   "id": "dotenvx.npm-node.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 700.877125,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "secretspec.sops.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 23.55725,
+   "why": [],
+   "stderr_first_line": "note: secretspec is now recording secret access to /private/tmp/si-v04-run/entrants/secretspec/home/.local/state/secretspec/audit.log (disable with [audit] enabled = false in ~/.config/secretspec/conf",
+   "stderr_bytes": 209
+  },
+  {
+   "id": "secretspec.sops.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 23.594291,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "secretspec.sops.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 24.443417,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "secretspec.dotenv-plaintext.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 6.05175,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "varlock.file.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 27.373542,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "varlock.file.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 35.70425,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "varlock.file.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 29.851208,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "varlock.file.run1-masked",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 30.601208,
+   "why": [],
+   "stderr_first_line": "SBCHILD raw BENCH_TOKEN_01 SBRAW[4e\u2592\u2592\u2592\u2592\u2592]SBRAW",
+   "stderr_bytes": 57
+  },
+  {
+   "id": "psst.password.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 19.211166,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "psst.password.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 21.805583,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "psst.password.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 21.328958,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "psst.password.run1-masked",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 22.120042,
+   "why": [],
+   "stderr_first_line": "SBCHILD raw BENCH_TOKEN_01 SBRAW[[REDACTED]]SBRAW",
+   "stderr_bytes": 50
+  },
+  {
+   "id": "vault.kv2-cli.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 49.686125,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "vault.kv1-read.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 49.734959,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "vault.kv2-cli.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 46.71025,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "vault.http.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 5.311708,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "vault.kv1-read.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 46.887083,
+   "why": [],
+   "stderr_first_line": "Field \"BENCH_MISSING_99\" not present in secret",
+   "stderr_bytes": 47
+  },
+  {
+   "id": "openbao.kv2-cli.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 76.882166,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "openbao.kv1-read.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 74.992166,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "openbao.kv2-cli.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 75.318541,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "openbao.http.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 5.718833,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "openbao.kv1-read.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 80.902417,
+   "why": [],
+   "stderr_first_line": "Field \"BENCH_MISSING_99\" not present in secret",
+   "stderr_bytes": 47
+  },
+  {
+   "id": "security.keychain-file.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 6.394458,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "security.keychain-file.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 7.865792,
+   "why": [],
+   "stderr_first_line": "security: SecKeychainSearchCopyNext: The specified item could not be found in the keychain.",
+   "stderr_bytes": 92
+  },
+  {
+   "id": "security.keychain-file.par20",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 23.300792,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-p256tag.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 9.414417,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-p256tag.get5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 9.423916,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-p256tag.get1big",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 9.357666,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-p256tag.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 2.983709,
+   "why": [],
+   "stderr_first_line": "fastsecrets get: 'BENCH_MISSING_99' not found in the 1 scope(s) this machine can read",
+   "stderr_bytes": 86
+  },
+  {
+   "id": "fastsecrets.se-p256tag.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 11.478583,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-p256tag.run5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 11.291125,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-p256tag.run1-masked",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 12.482542,
+   "why": [],
+   "stderr_first_line": "SBCHILD raw BENCH_TOKEN_01 SBRAW[[secret:BENCH_TOKEN_01]]SBRAW",
+   "stderr_bytes": 171
+  },
+  {
+   "id": "fastsecrets.se-p256tag.par20",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 92.44575,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-tagv2.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 9.320125,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-tagv2.get5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 9.668583,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-tagv2.get1big",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 9.374333,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-tagv2.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 3.313042,
+   "why": [],
+   "stderr_first_line": "fastsecrets get: 'BENCH_MISSING_99' not found in the 1 scope(s) this machine can read",
+   "stderr_bytes": 86
+  },
+  {
+   "id": "fastsecrets.se-tagv2.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 10.734458,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-tagv2.run5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 11.632,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fastsecrets.se-tagv2.run1-masked",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 12.933209,
+   "why": [],
+   "stderr_first_line": "SBCHILD raw BENCH_TOKEN_01 SBRAW[[secret:BENCH_TOKEN_01]]SBRAW",
+   "stderr_bytes": 171
+  },
+  {
+   "id": "fastsecrets.se-tagv2.par20",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 94.489333,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "age.se-p256tag.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 20.313083,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "age.se-tagv2.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 18.927542,
+   "why": [],
+   "stderr_first_line": "age: warning: the encrypted file could be decrypted by a future quantum computer, see https://age-encryption.org/pq-warning",
+   "stderr_bytes": 124
+  },
+  {
+   "id": "rage.se-p256tag.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 18.641875,
+   "why": [],
+   "stderr_first_line": "Warning: The encrypted file could be decrypted by a future quantum computer. See https://age-encryption.org/pq-warning",
+   "stderr_bytes": 119
+  },
+  {
+   "id": "rage.se-tagv2.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 18.30375,
+   "why": [],
+   "stderr_first_line": "Warning: The encrypted file could be decrypted by a future quantum computer. See https://age-encryption.org/pq-warning",
+   "stderr_bytes": 119
+  },
+  {
+   "id": "fnox.se-tagv2.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 18.843625,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tagv2.get5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 63.948833,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tagv2.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 559.593333,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tagv2.get1big",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 17.97,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tagv2.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 6.472333,
+   "why": [],
+   "stderr_first_line": "Error: fnox::secret::not_found (https://fnox.jdx.dev/guide/what-is-fnox)",
+   "stderr_bytes": 533
+  },
+  {
+   "id": "fnox.se-tagv2.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 19.472417,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tagv2.run5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 62.396708,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "fnox.se-tagv2.run1-masked",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 18.826083,
+   "why": [],
+   "stderr_first_line": "SBCHILD raw BENCH_TOKEN_01 SBRAW[[REDACTED]]SBRAW",
+   "stderr_bytes": 50
+  },
+  {
+   "id": "fnox.se-tagv2.par20",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 118.2855,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "sops.se-tagv2.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 27.455791,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "sops.se-tagv2.get1big",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 26.993291,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "sops.se-tagv2.dump",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 26.027084,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "sops.se-tagv2.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 30.13,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "sops.se-tagv2.miss",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 25.174334,
+   "why": [],
+   "stderr_first_line": "error truncating tree: component ['BENCH_MISSING_99'] not found",
+   "stderr_bytes": 64
+  },
+  {
+   "id": "bypass.session.get1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 25.708208,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "bypass.session.get5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 25.706125,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "bypass.session.get1big",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 27.80225,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "bypass.session.par20",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 176.619791,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "bypass.session.run1",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 33.2985,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  },
+  {
+   "id": "bypass.session.run5",
+   "ok": 5,
+   "attempts": 5,
+   "median_ms": 33.149041,
+   "why": [],
+   "stderr_first_line": "",
+   "stderr_bytes": 0
+  }
+ ]
+}

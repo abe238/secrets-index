@@ -1,0 +1,516 @@
+[
+ {
+  "a": "bypass.session.get1",
+  "b": "fastsecrets.soft.get1",
+  "median_diff_ms_a_minus_b": 22.3609,
+  "ci95": [
+   21.6221,
+   24.1845
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.get1 not ranked: composition"
+  ],
+  "a_median_ms": 25.370479500000002,
+  "b_median_ms": 3.197729
+ },
+ {
+  "a": "bypass.session.get1",
+  "b": "fastsecrets.se-tag.get1",
+  "median_diff_ms_a_minus_b": 16.525,
+  "ci95": [
+   15.8591,
+   18.2676
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.get1 not ranked: composition"
+  ],
+  "a_median_ms": 25.370479500000002,
+  "b_median_ms": 8.979728999999999
+ },
+ {
+  "a": "bypass.session.get1",
+  "b": "fastsecrets.soft.get1.s500",
+  "median_diff_ms_a_minus_b": 22.2118,
+  "ci95": [
+   21.4902,
+   24.066
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.get1 not ranked: composition"
+  ],
+  "a_median_ms": 25.370479500000002,
+  "b_median_ms": 3.3325625
+ },
+ {
+  "a": "bypass.session.get1",
+  "b": "fastsecrets.soft.get1.s5000",
+  "median_diff_ms_a_minus_b": 20.9432,
+  "ci95": [
+   20.2847,
+   22.68
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.get1 not ranked: composition"
+  ],
+  "a_median_ms": 25.370479500000002,
+  "b_median_ms": 4.5785
+ },
+ {
+  "a": "bypass.session.get1",
+  "b": "fastsecrets.soft.get1.scope5",
+  "median_diff_ms_a_minus_b": 22.24,
+  "ci95": [
+   21.5484,
+   24.1946
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.get1 not ranked: composition"
+  ],
+  "a_median_ms": 25.370479500000002,
+  "b_median_ms": 3.2807294999999996
+ },
+ {
+  "a": "bypass.session.get1",
+  "b": "fastsecrets.pwkey.get1",
+  "verdict": "no paired comparison",
+  "why": "bypass.session.get1 and fastsecrets.pwkey.get1 ran in different passes (fast vs slow); no paired comparison",
+  "a_median_ms": 25.370479500000002,
+  "b_median_ms": 333.5627915
+ },
+ {
+  "a": "bypass.session.get1",
+  "b": "fastsecrets.se-p256tag.get1",
+  "median_diff_ms_a_minus_b": 16.5774,
+  "ci95": [
+   15.7927,
+   18.3732
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.get1 not ranked: composition"
+  ],
+  "a_median_ms": 25.370479500000002,
+  "b_median_ms": 8.978208500000001
+ },
+ {
+  "a": "bypass.session.get1",
+  "b": "fastsecrets.se-tagv2.get1",
+  "median_diff_ms_a_minus_b": 16.5303,
+  "ci95": [
+   15.8567,
+   18.1405
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.get1 not ranked: composition"
+  ],
+  "a_median_ms": 25.370479500000002,
+  "b_median_ms": 9.061375
+ },
+ {
+  "a": "bypass.session.get5",
+  "b": "fastsecrets.soft.get5",
+  "median_diff_ms_a_minus_b": 22.32,
+  "ci95": [
+   21.7227,
+   24.2872
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.get5 not ranked: composition"
+  ],
+  "a_median_ms": 25.2595625,
+  "b_median_ms": 3.2525835
+ },
+ {
+  "a": "bypass.session.get5",
+  "b": "fastsecrets.se-tag.get5",
+  "median_diff_ms_a_minus_b": 16.6029,
+  "ci95": [
+   15.9248,
+   18.3632
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.get5 not ranked: composition"
+  ],
+  "a_median_ms": 25.2595625,
+  "b_median_ms": 9.0048125
+ },
+ {
+  "a": "bypass.session.get5",
+  "b": "fastsecrets.se-p256tag.get5",
+  "median_diff_ms_a_minus_b": 16.5457,
+  "ci95": [
+   15.9789,
+   18.3033
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.get5 not ranked: composition"
+  ],
+  "a_median_ms": 25.2595625,
+  "b_median_ms": 9.013729000000001
+ },
+ {
+  "a": "bypass.session.get5",
+  "b": "fastsecrets.se-tagv2.get5",
+  "median_diff_ms_a_minus_b": 16.5639,
+  "ci95": [
+   15.9429,
+   18.3654
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.get5 not ranked: composition"
+  ],
+  "a_median_ms": 25.2595625,
+  "b_median_ms": 9.069188
+ },
+ {
+  "a": "bypass.session.get1big",
+  "b": "fastsecrets.soft.get1big",
+  "median_diff_ms_a_minus_b": 22.3687,
+  "ci95": [
+   21.6042,
+   24.2678
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.get1big not ranked: composition"
+  ],
+  "a_median_ms": 25.258229,
+  "b_median_ms": 3.2353335000000003
+ },
+ {
+  "a": "bypass.session.get1big",
+  "b": "fastsecrets.se-tag.get1big",
+  "median_diff_ms_a_minus_b": 16.6243,
+  "ci95": [
+   15.8453,
+   18.3906
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.get1big not ranked: composition"
+  ],
+  "a_median_ms": 25.258229,
+  "b_median_ms": 9.044229
+ },
+ {
+  "a": "bypass.session.get1big",
+  "b": "fastsecrets.se-p256tag.get1big",
+  "median_diff_ms_a_minus_b": 16.5707,
+  "ci95": [
+   15.8491,
+   18.4236
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.get1big not ranked: composition"
+  ],
+  "a_median_ms": 25.258229,
+  "b_median_ms": 9.011792
+ },
+ {
+  "a": "bypass.session.get1big",
+  "b": "fastsecrets.se-tagv2.get1big",
+  "median_diff_ms_a_minus_b": 16.5466,
+  "ci95": [
+   15.7777,
+   18.3994
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.get1big not ranked: composition"
+  ],
+  "a_median_ms": 25.258229,
+  "b_median_ms": 9.0544795
+ },
+ {
+  "a": "bypass.session.run1",
+  "b": "fastsecrets.soft.run1",
+  "median_diff_ms_a_minus_b": 21.4591,
+  "ci95": [
+   20.7788,
+   23.3433
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [],
+  "a_median_ms": 25.8575205,
+  "b_median_ms": 4.648604000000001
+ },
+ {
+  "a": "bypass.session.run1",
+  "b": "fastsecrets.se-tag.run1",
+  "median_diff_ms_a_minus_b": 15.5713,
+  "ci95": [
+   14.9242,
+   17.3229
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5278,
+  "verdict": "B faster",
+  "caveats": [],
+  "a_median_ms": 25.8575205,
+  "b_median_ms": 10.5564375
+ },
+ {
+  "a": "bypass.session.run1",
+  "b": "fastsecrets.soft-shcomp.run1",
+  "median_diff_ms_a_minus_b": 16.6076,
+  "ci95": [
+   15.8923,
+   17.7888
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "fastsecrets.soft-shcomp.run1 not ranked: composition"
+  ],
+  "a_median_ms": 25.8575205,
+  "b_median_ms": 9.549874500000001
+ },
+ {
+  "a": "bypass.session.run1",
+  "b": "fastsecrets.se-tag-shcomp.run1",
+  "median_diff_ms_a_minus_b": 10.6359,
+  "ci95": [
+   10.048,
+   11.8143
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.7737,
+  "verdict": "B faster",
+  "caveats": [
+   "fastsecrets.se-tag-shcomp.run1 not ranked: composition"
+  ],
+  "a_median_ms": 25.8575205,
+  "b_median_ms": 15.4745205
+ },
+ {
+  "a": "bypass.session.run1",
+  "b": "fastsecrets.se-p256tag.run1",
+  "median_diff_ms_a_minus_b": 15.5437,
+  "ci95": [
+   14.8443,
+   17.3542
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5253,
+  "verdict": "B faster",
+  "caveats": [],
+  "a_median_ms": 25.8575205,
+  "b_median_ms": 10.505854
+ },
+ {
+  "a": "bypass.session.run1",
+  "b": "fastsecrets.se-tagv2.run1",
+  "median_diff_ms_a_minus_b": 15.588,
+  "ci95": [
+   14.9099,
+   17.2822
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.531,
+  "verdict": "B faster",
+  "caveats": [],
+  "a_median_ms": 25.8575205,
+  "b_median_ms": 10.619625
+ },
+ {
+  "a": "bypass.session.run5",
+  "b": "fastsecrets.soft.run5",
+  "median_diff_ms_a_minus_b": 21.5041,
+  "ci95": [
+   20.8614,
+   23.4331
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [],
+  "a_median_ms": 25.751167000000002,
+  "b_median_ms": 4.6748335
+ },
+ {
+  "a": "bypass.session.run5",
+  "b": "fastsecrets.se-tag.run5",
+  "median_diff_ms_a_minus_b": 15.6198,
+  "ci95": [
+   14.9371,
+   17.2891
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5261,
+  "verdict": "B faster",
+  "caveats": [],
+  "a_median_ms": 25.751167000000002,
+  "b_median_ms": 10.521646
+ },
+ {
+  "a": "bypass.session.run5",
+  "b": "fastsecrets.se-p256tag.run5",
+  "median_diff_ms_a_minus_b": 15.608,
+  "ci95": [
+   14.9405,
+   17.1898
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5327,
+  "verdict": "B faster",
+  "caveats": [],
+  "a_median_ms": 25.751167000000002,
+  "b_median_ms": 10.654666500000001
+ },
+ {
+  "a": "bypass.session.run5",
+  "b": "fastsecrets.se-tagv2.run5",
+  "median_diff_ms_a_minus_b": 15.5434,
+  "ci95": [
+   14.9195,
+   17.1478
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5317,
+  "verdict": "B faster",
+  "caveats": [],
+  "a_median_ms": 25.751167000000002,
+  "b_median_ms": 10.6336045
+ },
+ {
+  "a": "bypass.session.par20",
+  "b": "fastsecrets.soft.par20",
+  "median_diff_ms_a_minus_b": 169.308,
+  "ci95": [
+   150.0004,
+   217.5181
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 0.5,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.par20 not ranked: composition"
+  ],
+  "a_median_ms": 183.43927150000002,
+  "b_median_ms": 8.5830415
+ },
+ {
+  "a": "bypass.session.par20",
+  "b": "fastsecrets.se-tag.par20",
+  "median_diff_ms_a_minus_b": 84.7238,
+  "ci95": [
+   65.311,
+   134.0243
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 4.6823,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.par20 not ranked: composition"
+  ],
+  "a_median_ms": 183.43927150000002,
+  "b_median_ms": 93.64531249999999
+ },
+ {
+  "a": "bypass.session.par20",
+  "b": "fastsecrets.se-p256tag.par20",
+  "median_diff_ms_a_minus_b": 83.9715,
+  "ci95": [
+   65.1729,
+   134.5351
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 4.6889,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.par20 not ranked: composition"
+  ],
+  "a_median_ms": 183.43927150000002,
+  "b_median_ms": 93.77702049999999
+ },
+ {
+  "a": "bypass.session.par20",
+  "b": "fastsecrets.se-tagv2.par20",
+  "median_diff_ms_a_minus_b": 83.9294,
+  "ci95": [
+   64.7022,
+   133.6421
+  ],
+  "pairs": 1500,
+  "sessions": 5,
+  "margin_ms": 4.7006,
+  "verdict": "B faster",
+  "caveats": [
+   "bypass.session.par20 not ranked: composition"
+  ],
+  "a_median_ms": 183.43927150000002,
+  "b_median_ms": 94.01237449999999
+ }
+]

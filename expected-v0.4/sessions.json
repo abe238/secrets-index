@@ -1,0 +1,133 @@
+{
+ "edition": "v0.4",
+ "coord_sha256": "8120609db0d7a98a2505bd7de267518d14065bd588750934cf80574ae134c5b0",
+ "cases_sha256": "71373b85598a70258b2d3939f61d3540c462831602d177914e40418dd5d77c0e",
+ "sessions": [
+  {
+   "session": "20261203T115134-seed20-m5-v04-main",
+   "kind": "main",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360
+  },
+  {
+   "session": "20261203T121826-seed20-m5-v04-par20",
+   "kind": "par20",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 300
+  },
+  {
+   "session": "20261203T122702-seed20-m5-v04-cold",
+   "kind": "cold",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360
+  },
+  {
+   "session": "20261203T122842-seed21-m5-v04-main",
+   "kind": "main",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360
+  },
+  {
+   "session": "20261203T125204-seed21-m5-v04-par20",
+   "kind": "par20",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 300
+  },
+  {
+   "session": "20261203T125845-seed21-m5-v04-cold",
+   "kind": "cold",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360
+  },
+  {
+   "session": "20261203T130022-seed22-m5-v04-main",
+   "kind": "main",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360
+  },
+  {
+   "session": "20261203T132323-seed22-m5-v04-par20",
+   "kind": "par20",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 300
+  },
+  {
+   "session": "20261203T133030-seed22-m5-v04-cold",
+   "kind": "cold",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360
+  },
+  {
+   "session": "20261203T133206-seed23-m5-v04-main",
+   "kind": "main",
+   "discard": true,
+   "rounds_over": 22,
+   "rounds": 360
+  },
+  {
+   "session": "20261203T140058-seed23-m5-v04-par20",
+   "kind": "par20",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 300
+  },
+  {
+   "session": "20261203T140752-seed23-m5-v04-cold",
+   "kind": "cold",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360
+  },
+  {
+   "session": "20261203T140941-seed24-m5-v04-main",
+   "kind": "main",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360
+  },
+  {
+   "session": "20261203T143405-seed24-m5-v04-par20",
+   "kind": "par20",
+   "discard": true,
+   "rounds_over": 20,
+   "rounds": 300
+  },
+  {
+   "session": "20261203T144550-seed24-m5-v04-cold",
+   "kind": "cold",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360
+  },
+  {
+   "session": "20261203T144748-seed25-m5-v04-main",
+   "kind": "main",
+   "discard": true,
+   "rounds_over": 32,
+   "rounds": 360
+  },
+  {
+   "session": "20261203T152010-seed25-m5-v04-par20",
+   "kind": "par20",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 300
+  },
+  {
+   "session": "20261203T152900-seed26-m5-v04-main",
+   "kind": "main",
+   "discard": false,
+   "rounds_over": 4,
+   "rounds": 360
+  }
+ ]
+}

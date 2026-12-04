@@ -1,0 +1,47 @@
+2026-12-03 11:51:34 PST start v0.4 machine=m5 keep=5 cap=8 seed0=20 cores=18 load_gate=<cores/2-2 idle_min=0 any_hour=1 os=Darwin cases=cases-mac.json pid=70403 copy_to=~/secrets-index-runs/v0.4/results-copy
+2026-12-03 11:51:34 PST resume main: kept=0 started=0 next_seed=20
+2026-12-03 11:51:34 PST resume par20: kept=0 started=0 next_seed=20
+2026-12-03 11:51:34 PST resume cold: kept=0 started=0 next_seed=20
+2026-12-03 11:51:34 PST main seed=20 start, gates passed: OK load1=3.60 cores=18
+2026-12-03 12:18:25 PST main seed=20 rc=0 verdict=kept session 20261203T115134-seed20-m5-v04-main: main, 161 cases, load over 9 in 0/360 rounds; results in /private/tmp/si-v04-run/private/results/session-20261203T115134-seed20-m5-v04-main
+2026-12-03 12:18:26 PST par20 seed=20 start, gates passed: OK load1=3.73 cores=18
+2026-12-03 12:25:01 PST par20 seed=20 rc=0 verdict=kept session 20261203T121826-seed20-m5-v04-par20: par20, 11 cases, outside load over 9 in 0/300 rounds; results in /private/tmp/si-v04-run/private/results/session-20261203T121826-seed20-m5-v04-par20
+2026-12-03 12:25:02 PST cold gate: load1 16.43 not below 7
+2026-12-03 12:27:02 PST cold seed=20 start, gates passed: OK load1=5.93 cores=18
+2026-12-03 12:28:41 PST cold seed=20 rc=0 verdict=kept session 20261203T122702-seed20-m5-v04-cold: cold, 7 cases, load over 9 in 0/360 rounds; results in /private/tmp/si-v04-run/private/results/session-20261203T122702-seed20-m5-v04-cold
+2026-12-03 12:28:42 PST main seed=21 start, gates passed: OK load1=4.93 cores=18
+2026-12-03 12:52:04 PST main seed=21 rc=0 verdict=kept session 20261203T122842-seed21-m5-v04-main: main, 161 cases, load over 9 in 0/360 rounds; results in /private/tmp/si-v04-run/private/results/session-20261203T122842-seed21-m5-v04-main
+2026-12-03 12:52:04 PST par20 seed=21 start, gates passed: OK load1=2.74 cores=18
+2026-12-03 12:57:44 PST par20 seed=21 rc=0 verdict=kept session 20261203T125204-seed21-m5-v04-par20: par20, 11 cases, outside load over 9 in 0/300 rounds; results in /private/tmp/si-v04-run/private/results/session-20261203T125204-seed21-m5-v04-par20
+2026-12-03 12:57:45 PST cold gate: load1 7.76 not below 7
+2026-12-03 12:58:45 PST cold seed=21 start, gates passed: OK load1=4.77 cores=18
+2026-12-03 13:00:21 PST cold seed=21 rc=0 verdict=kept session 20261203T125845-seed21-m5-v04-cold: cold, 7 cases, load over 9 in 0/360 rounds; results in /private/tmp/si-v04-run/private/results/session-20261203T125845-seed21-m5-v04-cold
+2026-12-03 13:00:22 PST main seed=22 start, gates passed: OK load1=3.76 cores=18
+2026-12-03 13:23:23 PST main seed=22 rc=0 verdict=kept session 20261203T130022-seed22-m5-v04-main: main, 161 cases, load over 9 in 0/360 rounds; results in /private/tmp/si-v04-run/private/results/session-20261203T130022-seed22-m5-v04-main
+2026-12-03 13:23:23 PST par20 seed=22 start, gates passed: OK load1=2.71 cores=18
+2026-12-03 13:29:29 PST par20 seed=22 rc=0 verdict=kept session 20261203T132323-seed22-m5-v04-par20: par20, 11 cases, outside load over 9 in 0/300 rounds; results in /private/tmp/si-v04-run/private/results/session-20261203T132323-seed22-m5-v04-par20
+2026-12-03 13:29:30 PST cold gate: load1 10.24 not below 7
+2026-12-03 13:30:30 PST cold seed=22 start, gates passed: OK load1=4.81 cores=18
+2026-12-03 13:32:06 PST cold seed=22 rc=0 verdict=kept session 20261203T133030-seed22-m5-v04-cold: cold, 7 cases, load over 9 in 0/360 rounds; results in /private/tmp/si-v04-run/private/results/session-20261203T133030-seed22-m5-v04-cold
+2026-12-03 13:32:06 PST main seed=23 start, gates passed: OK load1=3.42 cores=18
+2026-12-03 14:00:58 PST main seed=23 rc=0 verdict=discard session 20261203T133206-seed23-m5-v04-main: main, 161 cases, load over 9 in 22/360 rounds -> DISCARD; results in /private/tmp/si-v04-run/private/results/session-20261203T133206-seed23-m5-v04-main
+2026-12-03 14:00:58 PST par20 seed=23 start, gates passed: OK load1=3.14 cores=18
+2026-12-03 14:06:51 PST par20 seed=23 rc=0 verdict=kept session 20261203T140058-seed23-m5-v04-par20: par20, 11 cases, outside load over 9 in 0/300 rounds; results in /private/tmp/si-v04-run/private/results/session-20261203T140058-seed23-m5-v04-par20
+2026-12-03 14:06:52 PST cold gate: load1 10.45 not below 7
+2026-12-03 14:07:52 PST cold seed=23 start, gates passed: OK load1=6.44 cores=18
+2026-12-03 14:09:41 PST cold seed=23 rc=0 verdict=kept session 20261203T140752-seed23-m5-v04-cold: cold, 7 cases, load over 9 in 0/360 rounds; results in /private/tmp/si-v04-run/private/results/session-20261203T140752-seed23-m5-v04-cold
+2026-12-03 14:09:41 PST main seed=24 start, gates passed: OK load1=5.77 cores=18
+2026-12-03 14:34:05 PST main seed=24 rc=0 verdict=kept session 20261203T140941-seed24-m5-v04-main: main, 161 cases, load over 9 in 0/360 rounds; results in /private/tmp/si-v04-run/private/results/session-20261203T140941-seed24-m5-v04-main
+2026-12-03 14:34:05 PST par20 seed=24 start, gates passed: OK load1=4.38 cores=18
+2026-12-03 14:41:48 PST par20 seed=24 rc=0 verdict=discard session 20261203T143405-seed24-m5-v04-par20: par20, 11 cases, outside load over 9 in 20/300 rounds -> DISCARD; results in /private/tmp/si-v04-run/private/results/session-20261203T143405-seed24-m5-v04-par20
+2026-12-03 14:41:49 PST cold gate: load1 32.79 not below 7
+2026-12-03 14:45:50 PST cold seed=24 start, gates passed: OK load1=6.80 cores=18
+2026-12-03 14:47:48 PST cold seed=24 rc=0 verdict=kept session 20261203T144550-seed24-m5-v04-cold: cold, 7 cases, load over 9 in 0/360 rounds; results in /private/tmp/si-v04-run/private/results/session-20261203T144550-seed24-m5-v04-cold
+2026-12-03 14:47:48 PST main seed=25 start, gates passed: OK load1=5.53 cores=18
+2026-12-03 15:20:10 PST main seed=25 rc=0 verdict=discard session 20261203T144748-seed25-m5-v04-main: main, 161 cases, load over 9 in 32/360 rounds -> DISCARD; results in /private/tmp/si-v04-run/private/results/session-20261203T144748-seed25-m5-v04-main
+2026-12-03 15:20:10 PST par20 seed=25 start, gates passed: OK load1=5.88 cores=18
+2026-12-03 15:26:59 PST par20 seed=25 rc=0 verdict=kept session 20261203T152010-seed25-m5-v04-par20: par20, 11 cases, outside load over 9 in 0/300 rounds; results in /private/tmp/si-v04-run/private/results/session-20261203T152010-seed25-m5-v04-par20
+2026-12-03 15:27:00 PST main gate: load1 16.20 not below 7
+2026-12-03 15:29:00 PST main seed=26 start, gates passed: OK load1=5.59 cores=18
+2026-12-03 15:59:14 PST main seed=26 rc=0 verdict=kept session 20261203T152900-seed26-m5-v04-main: main, 161 cases, load over 9 in 4/360 rounds; results in /private/tmp/si-v04-run/private/results/session-20261203T152900-seed26-m5-v04-main
+2026-12-03 15:59:14 PST DONE main kept=5 started=7 par20 kept=5 started=6 cold kept=5 started=5

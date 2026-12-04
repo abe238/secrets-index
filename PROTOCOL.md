@@ -149,3 +149,19 @@ Also in v0.3 (setup and argv fixes, listed per row with before and after in `v03
 ### Editorial (2026-12-03, no rule change)
 
 One sentence was removed from the version-history line at the top of this file. No rule, number or reference changed.
+
+### v0.4 (approved 2026-12-03 by the benchmark author; edition v0.4, M5 only)
+
+Proposed on 2026-12-03 in `editions/v0.4/README.md`, before the v0.4 sessions ran; approved by the benchmark author on 2026-12-03, after the sessions ran and before publishing. It applies to edition v0.4 (`editions/v0.4/harness/coord.py`) only; the v0.3.1 harness, data and tables are unchanged. The text below is the approved text, unedited.
+
+**Per-entrant sandbox exceptions (macOS).** An entrant may declare exceptions to its sandbox profile in its cases entry, and only these two kinds. Every exception is printed in `session.json` (`sandbox_exceptions`). An entrant that declares none gets the v0.3.1 profile byte for byte.
+- `sandbox_write_regex`: a path the tool hard-codes outside its own directory, anchored under `/private/tmp/`. Bypass 0.5.0: `^/private/tmp/bypass-[0-9]+-[0-9a-f]+(/|$)`, its IPC socket directory (Bypass `internal/run/protocol.go`, `SocketPath`).
+- `sandbox_exec_no_sandbox`: a setuid system binary the tool runs. It then runs outside the sandbox. Only `/bin/ps` is accepted. Bypass 0.5.0 runs `/bin/ps -p PID -o comm=` on both ends of every request to check that the peer is the same Bypass binary (`internal/run/auth_darwin.go`). A sandboxed process cannot exec a setuid binary at all, so without this rule every Bypass request fails with "cannot identify IPC peer".
+
+What the two exceptions open. The entrant can write under `/private/tmp/bypass-*`. It can run `/bin/ps`, which lists processes. The harness README already lists "can see other processes" as a residual of the sandbox. On this M5 (macOS 27.2.1), `ps -E` run that way did not show another process's environment. This was one test, not a proof.
+
+What they cost or give. `ps` adds work to every Bypass request (two `ps` runs per request at least, plus the TUI's caller-ancestry walk of up to 6 more). That work is Bypass's own and is timed. The exceptions give Bypass no access to the fixture, the results or another entrant's directory.
+
+**Entrant daemons driven by a terminal (Bypass).** A daemon may start a terminal program in a detached tmux session, with a private socket in the entrant's tmp directory. It may type a dummy password and approve a request with key presses, all inside the entrant's sandbox. It must write its ready file only after a repeat request succeeds without a key press. If any step fails, it writes no ready file, and the rows fail their contract.
+
+**Rows.** The 8 `fastsecrets.soft-nodefault.*` rows are dropped: the 0.4.1 release has no `--no-default-features` artifact. The fastsecrets rows run the 0.4.1 release binary.
