@@ -35,10 +35,10 @@
 </p>
 
 <p align="center">
-  <a href="https://secrets-index.abediaz.ai/#machine=m5&op=get1&mode=software&ed=v0.3.1">
+  <a href="https://secrets-index.abediaz.ai/#machine=m5&op=get1&mode=software">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/leaderboard-dark.webp">
-      <img src=".github/assets/leaderboard-light.webp" width="880" alt="The live leaderboard, edition v0.3.1, filtered to the Apple M5 Pro, get1, software key: fastsecrets.soft-nodefault 2.13 ms and fastsecrets.soft 3.24 ms (both tagged author), secretspec.dotenv-plaintext 5.14, fnox.soft 6.74, fnox.soft-daemon 7.93, age.soft-sed 8.49 (not ranked: composition), sops.soft 12.82, secretspec.sops 18.54, with session medians, p90, p99 and failures for each row.">
+      <img src=".github/assets/leaderboard-light.webp" width="880" alt="The live leaderboard on its default view: newest edition of each machine, here edition v0.4 on the Apple M5 Pro, get1, software key. fastsecrets.soft 3.20 ms (tagged author), secretspec.dotenv-plaintext 5.08, fnox.soft 6.53, fnox.soft-daemon 7.89, age.soft-sed 8.35 (not ranked: composition), sops.soft 12.64, secretspec.sops 18.23, varlock.file 21.87, with session medians, p90, p99 and failures for each row, and the note that this edition ran in the daytime with the owner using the Mac.">
     </picture>
   </a>
 </p>

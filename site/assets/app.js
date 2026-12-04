@@ -487,8 +487,9 @@
     var es = $("#f-edition"); es.innerHTML = "";
     es.appendChild(el("option", { value: "latest" }, "Newest of each machine"));
     D.editions.forEach(function (e) {
-      var names = e.machines.map(function (id) { return D.machines.filter(function (m) { return m.id === id; })[0].label; });
-      es.appendChild(el("option", { value: e.id }, e.id + " (" + e.date + "): " + names.join(", ")));
+      var names = {}; e.machines.forEach(function (id) { names[D.machines.filter(function (m) { return m.id === id; })[0].label.split(" (")[0]] = true; });
+      names = Object.keys(names);
+      es.appendChild(el("option", { value: e.id }, e.id + " (" + e.date + ", " + (names.length === 1 ? names[0] : names.length + " machines") + ")"));
     });
     es.value = state.edition;
     var vs = views();
