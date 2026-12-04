@@ -6,7 +6,7 @@ Usage:
 
 BUILT_DIR is the output of `scripts/build-site.sh BUILT_DIR --hf`.
 
-Without --dry-run (needs HF_TOKEN with write access to the Space):
+Without --dry-run (needs HF_TOKEN with write access to the Space; in CI it comes from the secret HF_TOKEN_SECRETS_INDEX):
   1. compares every file in BUILT_DIR with the Space's current files, byte for byte
   2. if anything differs, makes one commit that adds, replaces and deletes files so the Space matches
   3. downloads every file of the Space again at the new commit and compares once more
@@ -83,7 +83,8 @@ def main():
 
     token = os.environ.get("HF_TOKEN") or None
     if not a.dry_run and not token:
-        sys.exit("FAIL HF_TOKEN is not set: add a Hugging Face write token as the repository secret HF_TOKEN")
+        sys.exit("FAIL HF_TOKEN is not set: add a Hugging Face write token for the Space as the repository secret "
+                 "HF_TOKEN_SECRETS_INDEX (the workflow passes it in as HF_TOKEN)")
     api = HfApi(token=token)
 
     rev = api.space_info(a.space).sha
