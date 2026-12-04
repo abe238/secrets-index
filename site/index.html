@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>secrets-index</title>
-<meta name="description" content="A peer-checkable benchmark of local secrets tools: how fast an agent can read a secret when the key stays on the same machine. Every timed attempt is published.">
+<meta name="description" content="A benchmark of how fast AI agents and command-line tools can read secrets on macOS and Linux, with every tool timed and ranked. Every raw timing is public.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,9 +29,9 @@
   <div class="wrap">
     <p class="kicker"><span class="pill">Benchmark <span id="edition-label">v0.4 · v0.3.1</span></span> <span id="hero-date" class="mono"></span></p>
     <h1>secrets-<mark>index</mark></h1>
-    <p class="lede">How fast can a command-line agent read a secret when the key stays on the same machine?
-      One table per operation and machine, no blended score. Every timed attempt is published, and
-      <code>python3 verify.py</code> recomputes every number here.</p>
+    <p class="lede">A benchmark of how fast AI agents and command-line tools can read secrets stored on a Mac or
+      a Linux machine, with every tool timed and ranked. Each task gets its own ranking on each machine, and every
+      raw timing is public, so <code>python3 verify.py</code> can recheck every number here.</p>
     <p class="meta mono" id="hero-meta"></p>
     <div class="actions">
       <a class="btn primary" data-request-tool href="https://github.com/abe238/secrets-index/issues/new?template=request-a-tool.yml">Request a tool</a>

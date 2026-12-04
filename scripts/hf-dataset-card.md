@@ -49,7 +49,7 @@ configs:
 
 # secrets-index: every timed attempt
 
-**How fast can a command-line agent read a secret when the key stays on the same machine?** This dataset is the raw
+**A benchmark of how fast AI agents and command-line tools can read secrets on macOS and Linux.** This dataset is the raw
 data and the computed tables behind the [secrets-index](https://secrets-index.abediaz.ai) benchmark of local secrets
 tools: every timed attempt, every session, every case definition, and the leaderboard rows and paired verdicts
 computed from them.
