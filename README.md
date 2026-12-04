@@ -53,6 +53,9 @@ in every table. The protocol (PROTOCOL.md) was frozen before the round-2 product
 change is dated in its change log, including two made after data was seen (v0.3 and v0.3.1) and the v0.4
 amendment for edition v0.4 (approved after its sessions ran).
 
+<!-- edition-v0.5:start -->
+<!-- edition-v0.5:end -->
+
 ## Edition v0.4 (M5 only, 2026-12-03): Bypass joins
 
 Edition v0.4 adds the first outside entrant, [Bypass](https://github.com/yaroshevych/bypass) 0.5.0, and measures

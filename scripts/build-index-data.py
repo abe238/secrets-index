@@ -444,7 +444,7 @@ def build_newer(E, v031):
             dm = ef["meta"]["default_mode"]
             comp = all(sjrows[r["id"]]["not_ranked_because"] and "composition" in sjrows[r["id"]]["not_ranked_because"]
                        for r in parsed if r["tool"] == ef["meta"]["tool"])
-            text = (("Measured in its default mode: " + mode[len("default: "):] + "."
+            text = (("Measured in its default mode: " + (mode[len("default: "):] if mode.startswith("default: ") else mode) + "."
                      if mode.startswith("default") else "Measured in a labeled non-default mode: " + mode[len("non-default: "):] + ".")
                     + ("" if dm["timeable"] else " Its default is not timeable here: " + dm["what"].rstrip(".") + ".")
                     + (" Every row is a composition (the password reaches it on stdin), so none is ranked." if comp else ""))
