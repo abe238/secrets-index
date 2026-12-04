@@ -155,10 +155,12 @@ def check_view(page, D, edition, machine, op, tag):
         if c["result"] in ("A faster", "B faster"):
             win = c["a"] if c["result"] == "A faster" else c["b"]
             pill, gap = nm(win) + " faster", "by %s ms" % f2(abs(c["diff_ms"]))
-        elif c["result"] == "tie":
+        elif c["result"] in ("tie", "tied"):
             pill, gap = "Too close to call", "Gap %s ms" % f2(abs(c["diff_ms"]))
         elif c["result"] == "no paired comparison":
             pill, gap = "No verdict", "different passes"
+        elif c["result"] == "inconclusive":
+            pill, gap = "No verdict", "too wide"
         elif c["result"].startswith("unresolved"):
             pill, gap = "No verdict yet", "Fewer than 5 sessions"
         else:

@@ -41,6 +41,13 @@ finish() { echo "$(date '+%F %T %Z') $1" > "$ST/DONE"; rm -f "$L/pid"; rmdir "$L
 trap 'finish "stopped by a signal" 130' INT TERM HUP
 
 say "start pid $$ repo $REPO"
+H=${H:-/private/tmp/si-v05-h}
+for m in "$H/EDITION_DONE" "$ST/publish/PUBLISHED"; do  # left by a test or an earlier run: tonight would be skipped
+  if [ -e "$m" ]; then
+    echo "secrets-index v0.5: NOT started: stale marker $m exists (an earlier run or a test). Nothing ran." | tg
+    finish "stale marker $m" 2
+  fi
+done
 if ! sh "$REPO/scripts/publish-edition.sh" --preflight; then
   why=$(grep 'FAIL at preflight' "${PUB_LOG:-$HOME/Library/Logs/secrets-index-v05-publish.log}" | tail -1 | sed 's/.*FAIL at preflight: //')
   echo "secrets-index v0.5: publish preflight FAILED: $why. The benchmark runs anyway; publish will fail until this is fixed (then run scripts/publish-edition.sh)." | tg

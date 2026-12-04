@@ -25,7 +25,7 @@ when the edition is published.
   every fastsecrets row (B) of the same operation and the same store shape (the stats table it is printed under), with
   stats.py's paired test and tie rule. v0.4 compared Bypass only, and also against fastsecrets' store-size variants
   (`get1.s500`, `get1.s5000`, `get1.scope5`); v0.5 does not pair rows of different store shapes. On the v0.4 data the
-  generalized script gives byte-identical results for every Bypass pair it keeps. SUMMARY.md and `flags.json` sort the
+  generalized script gives byte-identical results for the 27 Bypass pairs it keeps (the other 3 were store-size pairs). SUMMARY.md and `flags.json` sort the
   pairs where another entrant is or may be faster into three groups: faster than the fastest fastsecrets row of that
   table; faster than a fastsecrets row with the same key at rest; faster than a fastsecrets row that keeps its key
   differently (for example a software-key rival against a fastsecrets chip-key row).

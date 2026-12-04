@@ -631,7 +631,7 @@
       v.ci = winMe ? ci : [-ci[1], -ci[0]];
       var fast = winMe ? me.med : them.med, slow = winMe ? them.med : me.med;
       if (fast > 0 && slow != null) v.ratio = slow / fast;
-    } else if (res === "tie") {
+    } else if (res === "tie" || res === "tied") {  /* "tied" is stats.py's word (editions v0.4 and later) */
       v.kind = "tie"; v.who = "Too close to call";
       v.gap = d == null ? null : Math.abs(d);
     } else if (res === "no paired comparison") {
@@ -640,6 +640,9 @@
     } else if (/^unresolved/.test(res)) {
       v.kind = "none"; v.who = "No verdict yet";
       v.why = "Fewer than 5 sessions on this machine, so the rule cannot be applied.";
+    } else if (res === "inconclusive") {
+      v.kind = "none"; v.who = "No verdict";
+      v.why = "The 95% interval is too wide to call either row faster or the two a tie.";
     } else { v.kind = "none"; v.who = res; }
     return v;
   }

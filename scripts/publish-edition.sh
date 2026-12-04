@@ -20,7 +20,8 @@
 #   6. send the report by Telegram (stdin of ~/.local/bin/tg-send), bad news first: discards, protocol deviations,
 #      unresolved pairs, every row where another entrant beats or may beat fastsecrets.
 # --preflight: check every external precondition (push auth with a dry-run push, HF token, Playwright and Chrome,
-#   tg-send, the Python with huggingface_hub) and exit 0 or 1; changes nothing, sends nothing.
+#   tg-send and its settings, the Python with huggingface_hub, and that the branch still merges cleanly into the remote
+#   main) and exit 0 or 1; changes nothing on any remote, sends nothing.
 #
 # DRY RUN (PUBLISH_DRYRUN=1): all three stubs at once or none. ORIGIN_URL must be a local bare repo path (never
 # github.com), HF_STUB_DIR receives the Space files, TG_STUB_FILE receives the report text; the live check reads the
@@ -92,6 +93,12 @@ if [ "$DRY" != 1 ]; then
   git -C "$SRC" push --dry-run "$ORIGIN" "$(git -C "$SRC" rev-parse HEAD):refs/heads/si-publish-preflight" > /dev/null 2>&1 \
     || fail "git push auth to $ORIGIN failed (dry-run push; credential helper under launchd?)"
 fi
+if [ "$DRY" != 1 ]; then  # tg-send is a python3 script that imports a module from another repo: check it runs here
+  /usr/bin/env python3 -c "import sys; from pathlib import Path; sys.path.insert(0, str(Path.home() / 'Developer/Github/decision-tune-web-ops')); import hourly_report as H; e = H.load_env(H.ENVF); assert e['TELEGRAM_BOT_TOKEN'] and e['TELEGRAM_HOME_CHANNEL']" 2>/dev/null \
+    || fail "tg-send cannot load its Telegram settings under this PATH"
+fi
+git -C "$SRC" fetch -q "$ORIGIN" main 2>/dev/null || fail "cannot fetch main from $ORIGIN"
+git -C "$SRC" merge-tree --write-tree FETCH_HEAD HEAD > /dev/null 2>&1 || fail "$BRANCH no longer merges cleanly into the remote main (someone changed main): merge origin/main into $BRANCH"
 [ "$PRE" = 1 ] && { say "preflight ok"; exit 0; }
 
 if ! mkdir "$LOCKD" 2>/dev/null; then
