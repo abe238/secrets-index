@@ -195,6 +195,9 @@ def main():
     for c in comps:
         counts[c["verdict"]] = counts.get(c["verdict"], 0) + 1
     L.append(f"{len(comps)} pairs. Verdict counts: " + (", ".join(f"{k} {v}" for k, v in sorted(counts.items())) or "none") + ".")
+    words = {"B faster": f"{author} faster", "A faster": "the other entrant faster", "tied": "too close to call"}
+    L.append(f"In words (A is the other entrant, B is {author}): " + (", ".join(f"{words.get(k, 'no verdict (' + k + ')')} in {v}"
+                                                                         for k, v in sorted(counts.items())) or "none") + ".")
     L.append("")
     # Groups, so a reader can tell a headline loss from a different-key-storage pair:
     #   best: A beats (or may beat) the fastest fastsecrets row of the same table (every configuration of the author's
@@ -242,11 +245,24 @@ def main():
         for c in unresolved:
             L.append(f"- {c['a']} vs {c['b']}: {c['verdict']}{' (' + c['why'] + ')' if c.get('why') else ''}")
     L += ["", f"## Every comparison (A = the other entrant's row, B = the {author} row)", "",
-          "| A | B | A med | B med | A-B ms | 95% CI | verdict |", "|---|---|---|---|---|---|---|"]
+          f"A positive A-B means the other entrant took longer, so {author} was faster. The last column says it in words.", "",
+          "| A | B | A med | B med | A-B ms | 95% CI | verdict | in words |", "|---|---|---|---|---|---|---|---|"]
+
+    def in_words(c):
+        rival = c["a"].split(".")[0]
+        am, bm, d = c.get("a_median_ms"), c.get("b_median_ms"), c.get("median_diff_ms_a_minus_b")
+        if c["verdict"] in ("A faster", "B faster") and d is not None:
+            win, fast, slow = (rival, am, bm) if c["verdict"] == "A faster" else (author, bm, am)
+            return f"{win} faster by {abs(d):.2f} ms" + (f" ({slow / fast:.1f}x as fast)" if fast and slow else "")
+        if c["verdict"] == "tied":
+            return "too close to call"
+        if None not in (am, bm):
+            return f"no verdict; on medians alone {rival if am < bm else author} is lower ({min(am, bm):.2f} vs {max(am, bm):.2f} ms)"
+        return "no verdict"
     for c in comps:
         L.append(f"| {c['a']} | {c['b']} | {c['a_median_ms'] if c['a_median_ms'] is None else round(c['a_median_ms'], 2)} | "
                  f"{c['b_median_ms'] if c['b_median_ms'] is None else round(c['b_median_ms'], 2)} | {c.get('median_diff_ms_a_minus_b', '-')} | "
-                 f"{c.get('ci95', '-')} | {c['verdict']} |")
+                 f"{c.get('ci95', '-')} | {c['verdict']} | {in_words(c)} |")
     L += ["", "## Rows of the other entrants", ""]
     for r in riv:
         L.append(f"- {r['id']}: median {r['median_ms'] if r['median_ms'] is None else round(r['median_ms'], 2)} ms, "

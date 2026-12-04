@@ -36,6 +36,7 @@
     <div class="actions">
       <a class="btn primary" data-request-tool href="https://github.com/abe238/secrets-index/issues/new?template=request-a-tool.yml">Request a tool</a>
       <a class="btn" href="https://github.com/abe238/secrets-index">Source and data on GitHub</a>
+      <a class="btn" data-hf-dataset href="https://huggingface.co/datasets/abe238/secrets-index">Dataset on Hugging Face</a>
     </div>
     <p class="coi"><strong>Conflict of interest:</strong> the benchmark's author also wrote <code>fastsecrets</code>
       and the bash tool in the <code>secrets-bash</code> rows. Both are tagged <span class="tag">author</span> in every row and measured by the same harness and rules as the rest.</p>
@@ -127,17 +128,16 @@
       operation, over ranked rows of every key mode; filtering a mode leaves the ranks as they are.</p>
 
     <h3 class="h3" id="cmp-title">Paired comparisons for this operation</h3>
-    <p class="note small" id="cmp-note">The benchmark's verdicts, as published. Row A is the author's entrant in each pair, because those
-      are the comparisons the claim set makes. "A faster" or "B faster" needs the 95% interval to exclude zero and the
-      difference to exceed both 0.5 ms and 5% of the faster row.</p>
+    <p class="note small" id="cmp-note">Each row pairs one fastsecrets row with another row on the same machine and operation.</p>
+    <p class="cmp-tally" id="cmp-tally" aria-live="polite"></p>
     <div class="table-scroll" tabindex="0" role="region" aria-labelledby="cmp-title">
       <table id="cmp">
         <thead>
           <tr>
-            <th scope="col">Row A (median ms)</th>
-            <th scope="col">Row B (median ms)</th>
-            <th scope="col" class="num">A minus B, ms [95% CI]</th>
-            <th scope="col">Result</th>
+            <th scope="col">Who is faster</th>
+            <th scope="col">By how much</th>
+            <th scope="col">fastsecrets row (median ms)</th>
+            <th scope="col">Compared with (median ms)</th>
             <th scope="col">Comparison</th>
           </tr>
         </thead>
@@ -246,6 +246,9 @@
     </ul>
     <p class="small">Raw attempts, one line per timed run: <a href="https://github.com/abe238/secrets-index/tree/main/data/v03">data/v03</a>
       (v0.3.1) and <a href="https://github.com/abe238/secrets-index/tree/main/data/v04">data/v04</a> (v0.4) in the repository. Apache-2.0.</p>
+    <p class="small">The same data as a <a data-hf-dataset href="https://huggingface.co/datasets/abe238/secrets-index">Hugging Face dataset</a>:
+      the leaderboard rows, paired verdicts, sessions, cases and every attempt, one table each, browsable in the dataset viewer
+      and loadable with <code>load_dataset("abe238/secrets-index", "attempts")</code>.</p>
   </section>
 </main>
 

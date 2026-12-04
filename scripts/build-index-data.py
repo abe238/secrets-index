@@ -83,12 +83,12 @@ SECTIONS = {
     "chip-vs-cache": "Chip key vs the cache row fnox.se-tag-daemon",
     "anchor": "Internal check: two recipient types of the author's chip rows",
 }
-SECTIONS_V04 = {"bypass": "Bypass vs fastsecrets (edition v0.4: A is Bypass, B the author's row)"}
+SECTIONS_V04 = {"bypass": "Bypass vs fastsecrets (edition v0.4)"}
 # v0.5 compares every other entrant's row (A) with every fastsecrets row (B) of the same table; the section is A's key mode.
-SECTIONS_V05 = {"v05-software": "Software-key entrant vs fastsecrets (edition v0.5: A is the other entrant, B the author's row)",
-                "v05-chip": "Chip-key entrant vs fastsecrets (edition v0.5: A is the other entrant, B the author's row)",
-                "v05-keychain": "OS-keychain entrant vs fastsecrets (edition v0.5: A is the other entrant, B the author's row)",
-                "v05-other": "Passphrase or server entrant vs fastsecrets (edition v0.5: A is the other entrant, B the author's row)"}
+SECTIONS_V05 = {"v05-software": "Software-key entrant vs fastsecrets (edition v0.5)",
+                "v05-chip": "Chip-key entrant vs fastsecrets (edition v0.5)",
+                "v05-keychain": "OS-keychain entrant vs fastsecrets (edition v0.5)",
+                "v05-other": "Passphrase or server entrant vs fastsecrets (edition v0.5)"}
 FINAL = {"win": "A faster", "LOSS": "B faster", "tie": "tie"}
 # Independent recomputes (full per-row table) used as the second source for every column on the Macs.
 RECOMPUTE = {"m5": "recompute_m5.md", "air": "recompute_air.md"}

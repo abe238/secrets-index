@@ -30,14 +30,18 @@ colorFrom: gray
 colorTo: blue
 sdk: static
 pinned: false
+header: mini
 license: apache-2.0
 short_description: Benchmark of local secrets tools for agents
+datasets:
+- abe238/secrets-index
 ---
 
 # secrets-index
 
 A peer-checkable benchmark of local secrets tools: how fast a command-line agent can read secrets when the key
 stays on the same machine. Source, raw data and the one-command check: https://github.com/abe238/secrets-index
+Every attempt as a dataset: https://huggingface.co/datasets/abe238/secrets-index
 EOF
 else
   printf 'secrets-index.abediaz.ai\n' > "$OUT/CNAME"
