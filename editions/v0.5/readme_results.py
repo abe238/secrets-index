@@ -111,6 +111,9 @@ def main():
               + (f" (rank {fs1['rank']})" if fs1 and fs1.get("rank") else "") + "; " + "; ".join(get1) + ". "
               f"**run1:** `fastsecrets.soft.run1` {f2(fsr and fsr['median_ms'])} ms" + (f" (rank {fsr['rank']})" if fsr and fsr.get("rank") else "")
               + "; " + "; ".join(run1) + ". Paired verdicts: " + ", ".join(f"{k} {v}" for k, v in flags["verdicts"].items()) + ".")
+    alt_rows = sorted((r for r in ed5["rows"] if r["op"] == "get1" and r["ranked"] and r["median_ms"] is not None
+                       and r["tool"] in {ents[n]["meta"]["tool"] for n in added}), key=lambda r: r["median_ms"])
+    chart_alt = "get1: " + "; ".join(f"{r['id']} {f2(r['median_ms'])} ms" for r in ([fs1] if fs1 and fs1.get("rank") else []) + alt_rows)
     names = ", ".join(f"[{ents[n]['meta']['tool']}]({ents[n]['meta']['homepage']}) {ents[n]['meta']['version']}" for n in added)
     sec = [f"## Edition v0.5 (M5 only, {date}): eight entrants join", "",
            f"Edition v0.5 adds {names}, each from a validated entrant file (`kit/entrants/`), to every v0.4 row, and "
@@ -126,7 +129,7 @@ def main():
             '      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/charts/added-m5-v05-dark.svg">',
             '      <img src=".github/assets/charts/added-m5-v05-light.svg" width="880" alt="Edition v0.5 on the Apple M5 Pro: '
             'every ranked row of the eight added entrants beside the fastest ranked fastsecrets row, for get1 and run1. '
-            + "; ".join(get1).replace("`", "").replace('"', "") + '.">',
+            + chart_alt + '.">',
             "    </picture>", "  </a>", "</p>", "",
             "Details, pins and modes: `editions/v0.5/README.md`. Every comparison: `expected-v0.5/SUMMARY.md`. Check it: "
             "`python3 editions/v0.5/verify_edition.py` re-derives `expected-v0.5/` from `data/v05/m5` and re-runs "
