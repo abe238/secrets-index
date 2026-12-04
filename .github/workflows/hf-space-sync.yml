@@ -1,0 +1,78 @@
+# Keep the Hugging Face Space (https://huggingface.co/spaces/abe238/secrets-index) identical to the live site.
+#
+# After every GitHub Pages deploy (a push to gh-pages that Pages built), this:
+#   1. builds the site from main with scripts/build-site.sh --hf
+#   2. fails if that build is not the deployed site (gh-pages minus CNAME and .nojekyll)
+#   3. pushes the same files to the Space, deleting any the site no longer has
+#   4. downloads every Space file again and fails on any byte that differs
+#
+# Pull requests that change this workflow or scripts/sync-hf-space.py run steps 1, 2 and 4 only (dry run): no token, nothing written.
+# Run it by hand from the Actions tab; tick "dry run" to only compare.
+#
+# Needs the repository secret HF_TOKEN_SECRETS_INDEX: a Hugging Face token with write access to the Space
+# (it reaches the script as HF_TOKEN, the name huggingface_hub reads).
+name: Sync Hugging Face Space
+
+on:
+  page_build:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only compare the Space with the site; write nothing
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - .github/workflows/hf-space-sync.yml
+      - scripts/sync-hf-space.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hf-space-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # page_build also fires when a Pages build fails; only mirror a site that was actually published.
+    if: github.event_name != 'page_build' || github.event.build.status == 'built'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DRY_RUN: ${{ github.event_name == 'pull_request' || inputs.dry_run == true }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install huggingface_hub
+        run: python -m pip install --disable-pip-version-check huggingface_hub==2.5.0
+
+      - name: Build the site for the Space
+        run: scripts/build-site.sh "$RUNNER_TEMP/site" --hf
+
+      - name: Check the build is the deployed site
+        run: |
+          git fetch --no-tags --depth=1 origin gh-pages
+          mkdir "$RUNNER_TEMP/live"
+          git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/live"
+          echo "deployed: $(git log -1 --format='%h %s' FETCH_HEAD)"
+          if ! diff -r -x CNAME -x .nojekyll -x README.md "$RUNNER_TEMP/site" "$RUNNER_TEMP/live"; then
+            echo "::error::The site built from main is not what gh-pages serves. Deploy main first (or fix main); the Space was not touched."
+            exit 1
+          fi
+          echo "build matches gh-pages: $(find "$RUNNER_TEMP/site" -type f | wc -l) files (with the Space README.md)"
+
+      - name: Push to the Space and verify
+        env:
+          HF_TOKEN: ${{ (github.event_name != 'pull_request' && secrets.HF_TOKEN_SECRETS_INDEX) || '' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python -I scripts/sync-hf-space.py "$RUNNER_TEMP/site" --dry-run
+          else
+            python -I scripts/sync-hf-space.py "$RUNNER_TEMP/site" \
+              --message "Sync from abe238/secrets-index ${GITHUB_SHA::7}"
+          fi

@@ -128,17 +128,16 @@
       operation, over ranked rows of every key mode; filtering a mode leaves the ranks as they are.</p>
 
     <h3 class="h3" id="cmp-title">Paired comparisons for this operation</h3>
-    <p class="note small" id="cmp-note">The benchmark's verdicts, as published. Row A is the author's entrant in each pair, because those
-      are the comparisons the claim set makes. "A faster" or "B faster" needs the 95% interval to exclude zero and the
-      difference to exceed both 0.5 ms and 5% of the faster row.</p>
+    <p class="note small" id="cmp-note">Each row pairs one fastsecrets row with another row on the same machine and operation.</p>
+    <p class="cmp-tally" id="cmp-tally" aria-live="polite"></p>
     <div class="table-scroll" tabindex="0" role="region" aria-labelledby="cmp-title">
       <table id="cmp">
         <thead>
           <tr>
-            <th scope="col">Row A (median ms)</th>
-            <th scope="col">Row B (median ms)</th>
-            <th scope="col" class="num">A minus B, ms [95% CI]</th>
-            <th scope="col">Result</th>
+            <th scope="col">Who is faster</th>
+            <th scope="col">By how much</th>
+            <th scope="col">fastsecrets row (median ms)</th>
+            <th scope="col">Compared with (median ms)</th>
             <th scope="col">Comparison</th>
           </tr>
         </thead>
