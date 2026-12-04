@@ -7,6 +7,7 @@
    the top window, and GitHub and most other sites refuse to load inside a frame, so a plain click on
    "Source and data on GitHub" showed an error page. Links are also built by assets/app.js after load,
    so a capturing click handler marks each off-site link as it is clicked.
+3. Point the footer's "Made by abe238" link at https://abediaz.ai (the live site keeps abediaz.com).
 Usage: scripts/hf-space-html.py DIR
 """
 import pathlib
@@ -21,11 +22,13 @@ NEW_TAB = (
     "if(a&&a.origin!==location.origin){a.target='_blank';a.rel='noopener'}},true);</script>\n"
 )
 
+MADE_BY = ('Made by <a href="https://abediaz.com">abe238</a>', 'Made by <a href="https://abediaz.ai">abe238</a>')
+
 if len(sys.argv) != 2:
     sys.exit("usage: hf-space-html.py DIR")
 for path in sorted(pathlib.Path(sys.argv[1]).rglob("*.html")):
     text = path.read_text(encoding="utf-8")
-    out = BLOCK.sub("", text)
+    out = BLOCK.sub("", text).replace(*MADE_BY)
     if "<!-- hf-space:links -->" not in out and "</body>" in out:
         out = out.replace("</body>", NEW_TAB + "</body>", 1)
     if out != text:
