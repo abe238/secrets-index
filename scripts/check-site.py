@@ -137,12 +137,28 @@ def check_view(page, D, edition, machine, op, tag):
     # Paired comparisons, including the rows behind "Show all".
     cs = [c for c in D["comparisons"] if c["machine"] == machine and c["op"] == op and c["edition"] == edition]
     got = page.evaluate("() => Array.from(document.querySelectorAll('#cmp tbody tr')).map(tr => Array.from(tr.children).map(td => td.textContent))")
+    # The table names the winner in words, puts the author's row first, and states the gap as a positive number;
+    # each of those must follow from the published result, rows and difference.
     exp = []
     for c in cs:
-        d = "none published" if c["diff_ms"] is None else ("+" if c["diff_ms"] > 0 else "") + "%.2f" % c["diff_ms"] + (
-            " [%.2f, %.2f]" % tuple(c["ci95_ms"]) if c["ci95_ms"] else "")
-        exp.append(["%s (%s)" % (c["a"], f2(c["a_median_ms"])), "%s (%s)" % (c["b"], f2(c["b_median_ms"])), d, c["result"]])
-    if cs and [g[:4] for g in got] != exp:
+        author_a = c["a"].split(".")[0] == D["author_entrant"] or c["b"].split(".")[0] != D["author_entrant"]
+        me, them = ((c["a"], c["a_median_ms"]), (c["b"], c["b_median_ms"])) if author_a else ((c["b"], c["b_median_ms"]), (c["a"], c["a_median_ms"]))
+        same = me[0].split(".")[0] == them[0].split(".")[0]
+        nm = (lambda i: i.rsplit(".", 1)[0]) if same else (lambda i: i.split(".")[0])
+        if c["result"] in ("A faster", "B faster"):
+            win = c["a"] if c["result"] == "A faster" else c["b"]
+            pill, gap = nm(win) + " faster", "by %s ms" % f2(abs(c["diff_ms"]))
+        elif c["result"] == "tie":
+            pill, gap = "Too close to call", "Gap %s ms" % f2(abs(c["diff_ms"]))
+        elif c["result"] == "no paired comparison":
+            pill, gap = "No verdict", "different passes"
+        elif c["result"].startswith("unresolved"):
+            pill, gap = "No verdict yet", "Fewer than 5 sessions"
+        else:
+            pill, gap = c["result"], ""
+        exp.append((pill, gap, "%s (%s)" % (me[0], f2(me[1])), "%s (%s)" % (them[0], f2(them[1]))))
+    ok = len(got) == len(exp) and all(g[0] == e[0] and e[1] in g[1] and g[2] == e[2] and g[3] == e[3] for g, e in zip(got, exp))
+    if cs and not ok:
         bad("%s %s/%s: comparisons differ from data" % (tag, machine, op))
 
 

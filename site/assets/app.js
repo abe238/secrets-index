@@ -604,26 +604,85 @@
     });
   }
 
+  /* Paired comparisons, told as "who is faster, by how much". The published fields stay as they are (a, b, diff_ms
+     = a minus b, ci95_ms, result); this only puts the author's row first and names the winner in words. The verdict
+     itself is never recomputed here: "A faster" or "B faster" comes from the published result. */
+  function cmpView(c) {
+    var authorIsA = c.a.split(".")[0] === D.author_entrant || c.b.split(".")[0] !== D.author_entrant;
+    var me = authorIsA ? { id: c.a, med: c.a_median_ms } : { id: c.b, med: c.b_median_ms };
+    var them = authorIsA ? { id: c.b, med: c.b_median_ms } : { id: c.a, med: c.a_median_ms };
+    var same = me.id.split(".")[0] === them.id.split(".")[0];
+    function nm(id) { return same ? short(id) : id.split(".")[0]; }
+    /* Difference as "them minus me": positive means the author's row was faster. Same numbers, sign flipped when A is the author. */
+    var sg = authorIsA ? -1 : 1, d = c.diff_ms == null ? null : sg * c.diff_ms;
+    var ci = c.ci95_ms ? [sg * c.ci95_ms[0], sg * c.ci95_ms[1]].sort(function (x, y) { return x - y; }) : null;
+    var v = { me: me, them: them, kind: "none", who: "", gap: null, ci: null, ratio: null };
+    var res = c.result;
+    if (res === "A faster" || res === "B faster") {
+      var winA = res === "A faster", winMe = winA === authorIsA;
+      v.kind = winMe ? "win" : "loss";
+      v.who = nm(winMe ? me.id : them.id) + " faster";
+      v.gap = Math.abs(d);
+      v.ci = winMe ? ci : [-ci[1], -ci[0]];
+      var fast = winMe ? me.med : them.med, slow = winMe ? them.med : me.med;
+      if (fast > 0 && slow != null) v.ratio = slow / fast;
+    } else if (res === "tie") {
+      v.kind = "tie"; v.who = "Too close to call";
+      v.gap = d == null ? null : Math.abs(d);
+    } else if (res === "no paired comparison") {
+      v.kind = "none"; v.who = "No verdict";
+      v.why = "The two rows ran in different passes, so they cannot be paired.";
+    } else if (/^unresolved/.test(res)) {
+      v.kind = "none"; v.who = "No verdict yet";
+      v.why = "Fewer than 5 sessions on this machine, so the rule cannot be applied.";
+    } else { v.kind = "none"; v.who = res; }
+    return v;
+  }
+  function fx(r) { return r >= 10 ? r.toFixed(0) : r >= 2 ? r.toFixed(1) : r.toFixed(2); }
+  function cmpWords(v) {
+    if (v.kind === "win" || v.kind === "loss") return "by " + f2(v.gap) + " ms" + (v.ratio ? ", " + fx(v.ratio) + "× as fast" : "");
+    if (v.kind === "tie") return "Gap " + f2(v.gap) + " ms is under the rule's threshold";
+    var lo = v.me.med != null && v.them.med != null ? (v.me.med < v.them.med ? v.me : v.them) : null;
+    return (v.why || "") + (lo ? " Medians alone: " + lo.id.split(".")[0] + " lower (" + f2(Math.min(v.me.med, v.them.med)) + " vs " + f2(Math.max(v.me.med, v.them.med)) + " ms)." : "");
+  }
   function renderCmp() {
     var secs = state.mode === "all" ? null : MODE_SECTIONS[state.mode];
     var label = {}; D.sections.forEach(function (s) { label[s.id] = s.label; });
     var ed = edFor(state.machine);
     var cs = D.comparisons.filter(function (c) { return c.machine === state.machine && c.edition === ed && c.op === state.op && (!secs || secs.indexOf(c.section) >= 0); });
-    $("#cmp-note").textContent = ed === "v0.3.1" ? CMP_NOTE_V031 :
-      "Edition " + ed + " publishes only its Bypass vs fastsecrets comparisons, as in expected-v0.4/SUMMARY.md: Row A is Bypass, Row B the author's row, so \"B faster\" means fastsecrets was faster. The full v0.3.1 claim set is under edition v0.3.1. " + CMP_RULE;
+    $("#cmp-note").textContent = (ed === "v0.3.1" ? "" : "Edition " + ed + " publishes only its Bypass vs fastsecrets comparisons (expected-v0.4/SUMMARY.md); the full claim set is under edition v0.3.1. ") + CMP_RULE;
+    var views = cs.map(cmpView);
+    /* One line that answers the question before the table does. */
+    var tally = $("#cmp-tally"); tally.innerHTML = "";
+    if (cs.length) {
+      var n = { win: 0, loss: 0, tie: 0, none: 0 };
+      views.forEach(function (v) { n[v.kind]++; });
+      var parts = [];
+      if (n.win) parts.push(D.author_entrant + " faster in " + n.win);
+      if (n.loss) parts.push("the other tool faster in " + n.loss);
+      if (n.tie) parts.push("too close to call in " + n.tie);
+      if (n.none) parts.push("no verdict in " + n.none);
+      var t = parts.join(", ");
+      tally.textContent = "Of " + cs.length + " pair" + (cs.length > 1 ? "s" : "") + ": " + t + ".";
+    }
     var tb = $("#cmp tbody"); tb.innerHTML = "";
     if (!cs.length) { var tr0 = el("tr"); tr0.appendChild(el("td", { colspan: "5", class: "empty" }, "The benchmark makes no paired comparison for this operation and key mode.")); tb.appendChild(tr0); }
     var LIMIT = 8;
     cs.forEach(function (c, i) {
+      var v = views[i];
       var tr = el("tr", i >= LIMIT && !cmpAll ? { hidden: "" } : null);
-      tr.appendChild(el("td", { class: "id" }, c.a + " (" + f2(c.a_median_ms) + ")"));
-      tr.appendChild(el("td", { class: "id" }, c.b + " (" + f2(c.b_median_ms) + ")"));
-      var ci = el("td", { class: "num ci" });
-      /* No paired difference published: plain text, not a link to a dash. The Result cell still links to the line. */
-      if (c.diff_ms == null) ci.appendChild(el("span", { class: "nopub" }, "none published"));
-      else ci.appendChild(srcLink((c.diff_ms > 0 ? "+" : "") + c.diff_ms.toFixed(2) + (c.ci95_ms ? " [" + c.ci95_ms[0].toFixed(2) + ", " + c.ci95_ms[1].toFixed(2) + "]" : ""), c.source));
-      tr.appendChild(ci);
-      var rs = el("td", { class: "ci" }); rs.appendChild(srcLink(c.result, c.source)); tr.appendChild(rs);
+      var w = el("td", { class: "verdict" });
+      w.appendChild(el("span", { class: "vpill v-" + v.kind }, v.who));
+      tr.appendChild(w);
+      var by = el("td", { class: "ci by" });
+      /* The link goes to the published line, which states the difference as A minus B. */
+      var pub = "Published as " + c.result + "; A = " + c.a + ", B = " + c.b + (c.diff_ms == null ? "" : ", A minus B " + (c.diff_ms > 0 ? "+" : "") + c.diff_ms.toFixed(2) + " ms" + (c.ci95_ms ? " [" + c.ci95_ms[0].toFixed(2) + ", " + c.ci95_ms[1].toFixed(2) + "]" : ""));
+      var a = srcLink(cmpWords(v), c.source); a.setAttribute("title", pub + " (" + c.source.path + " line " + c.source.line + ")");
+      by.appendChild(a);
+      if (v.ci) by.appendChild(el("span", { class: "cmp-ci" }, " 95% CI " + f2(v.ci[0]) + " to " + f2(v.ci[1]) + " ms"));
+      tr.appendChild(by);
+      tr.appendChild(el("td", { class: "id" }, v.me.id + " (" + f2(v.me.med) + ")"));
+      tr.appendChild(el("td", { class: "id" }, v.them.id + " (" + f2(v.them.med) + ")"));
       tr.appendChild(el("td", null, label[c.section] || c.section));
       tb.appendChild(tr);
     });
@@ -635,8 +694,7 @@
     }
   }
   var cmpAll = false;
-  var CMP_RULE = "\"A faster\" or \"B faster\" needs the 95% interval to exclude zero and the difference to exceed both 0.5 ms and 5% of the faster row.";
-  var CMP_NOTE_V031 = "The benchmark's verdicts, as published. Row A is the author's entrant in each pair, because those are the comparisons the claim set makes. " + CMP_RULE;
+  var CMP_RULE = "Each row pairs one fastsecrets row with another row on the same machine and operation. A winner is named only when the paired difference's 95% interval excludes zero and the gap exceeds both 0.5 ms and 5% of the faster row's median; a smaller gap is too close to call. Rows that ran in different passes cannot be paired, so they get no verdict. Each result links to the published line.";
 
   /* ---------- entrants and drawer ---------- */
   function renderEntrants() {
