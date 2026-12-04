@@ -100,7 +100,17 @@ pub "$T/src" "$T/h" "$T/origin2.git" "$T/state2"; rc=$?
 [ "$(ed_of < "$T/hf/data/index.json")" = v0.5 ] && ok "D2 HF stub" || no "D2 HF stub"
 
 echo "== guards"
-[ "$(git ls-remote https://github.com/abe238/secrets-index.git | sort)" = "$REAL_BEFORE" ] && ok "real remote refs unchanged" || no "REAL REMOTE CHANGED"
+# Other sessions may push to the real remote meanwhile, so the check is: no real ref points at a commit this test made.
+REAL_AFTER=$(git ls-remote https://github.com/abe238/secrets-index.git | sort)
+[ "$REAL_AFTER" = "$REAL_BEFORE" ] && ok "real remote refs unchanged" || echo "note: the real remote's refs changed during the test (someone else pushed?)"
+mine=0
+for sha in $(echo "$REAL_AFTER" | cut -f1 | sort -u); do
+  echo "$REAL_BEFORE" | grep -q "^$sha" && continue
+  for b in "$T/origin.git" "$T/origin2.git"; do
+    git --git-dir="$b" cat-file -e "$sha^{commit}" 2>/dev/null && ! git -C "$REPO" cat-file -e "$sha^{commit}" 2>/dev/null && mine=1
+  done
+done
+[ $mine = 0 ] && ok "no real remote ref points at a commit made by this test" || no "A REAL REMOTE REF POINTS AT A TEST COMMIT"
 [ "$(git -C "$REPO" status --porcelain)" = "$SRC_STATUS_BEFORE" ] && ok "this checkout's git status unchanged" || no "checkout status changed"
 grep -q FAKE_TEST_DATA "$T"/src/data/v05/m5/session-*/session.json && ok "the fake sessions are marked FAKE_TEST_DATA" || no "fake marker"
 # real mode (no stubs): preflight reads only (a dry-run push to GitHub, HF whoami); Telegram goes to a local file
