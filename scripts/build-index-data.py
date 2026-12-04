@@ -28,7 +28,11 @@ EDITION = "v0.3.1"
 DATA_DATE = "2026-12-02"
 # Newer editions, newest first. Each is its own session set; rows of two editions are never ranked together.
 V04 = {"id": "v0.4", "protocol": "v0.4", "date": "2026-12-03", "dir": "expected-v0.4", "data": "data/v04/m5",
-       "machine": "m5", "label": "M5 Pro", "comparisons_section": "bypass"}
+       "machine": "m5", "label": "M5 Pro", "comparisons_section": "bypass", "compare_file": "compare_bypass.json"}
+# Edition v0.5 (M5 only): built only once expected-v0.5/ exists (scripts/publish-edition.sh, after the night run). Its
+# date, run note and the fastsecrets version come from its own data (sessions.json, SUMMARY.md), never typed here.
+V05 = {"id": "v0.5", "protocol": "v0.4", "dir": "expected-v0.5", "data": "data/v05/m5", "machine": "m5",
+       "label": "M5 Pro", "compare_file": "compare.json", "entrants_dir": "kit/entrants"}
 
 # (view id, stats txt, claims json, stats json or None, claims tables md, short label)
 MACHINES = [
@@ -80,6 +84,11 @@ SECTIONS = {
     "anchor": "Internal check: two recipient types of the author's chip rows",
 }
 SECTIONS_V04 = {"bypass": "Bypass vs fastsecrets (edition v0.4)"}
+# v0.5 compares every other entrant's row (A) with every fastsecrets row (B) of the same table; the section is A's key mode.
+SECTIONS_V05 = {"v05-software": "Software-key entrant vs fastsecrets (edition v0.5)",
+                "v05-chip": "Chip-key entrant vs fastsecrets (edition v0.5)",
+                "v05-keychain": "OS-keychain entrant vs fastsecrets (edition v0.5)",
+                "v05-other": "Passphrase or server entrant vs fastsecrets (edition v0.5)"}
 FINAL = {"win": "A faster", "LOSS": "B faster", "tie": "tie"}
 # Independent recomputes (full per-row table) used as the second source for every column on the Macs.
 RECOMPUTE = {"m5": "recompute_m5.md", "air": "recompute_air.md"}
@@ -295,7 +304,34 @@ def summary_table(path):
 
 def build_v04(v031):
     """Edition v0.4 (M5 only), in the same shape as the v0.3.1 index. Every row is checked against stats_m5.json."""
-    E = V04
+    return build_newer(V04, v031)
+
+
+def new_bucket(r):
+    """Bucket of a row that is not in v0.3.1 and not Bypass (an entrant added in v0.5): a rival, by key mode."""
+    return {"software": "rival-soft", "chip": "rival-chip", "keychain": "rival-keychain", "other": "rival-other"}[r["mode"]]
+
+
+def v05_facts(d):
+    """Date, run note and methodology line for edition v0.5, from its own sessions.json and SUMMARY.md."""
+    sess = json.load(open(os.path.join(d, "sessions.json")))["sessions"]
+    starts = sorted(s["pt_start"] for s in sess)
+    ends = sorted(s["pt_end"] for s in sess)
+    outside = [s for s in sess if any(8 <= int(t[11:13]) < 23 for t in (s["pt_start"], s["pt_end"]))]
+    disc = [s for s in sess if s["discard"]]
+    head = open(os.path.join(d, "SUMMARY.md")).read().split("\n")[2]
+    fsv = head.split(" fastsecrets ", 1)[1].split(" ", 1)[0] if " fastsecrets " in head else "?"
+    note = (f"Ran from {starts[0]} to {ends[-1]} PT, {len(sess)} sessions. "
+            + (f"{len(outside)} of them ran outside the protocol's 23:00 to 08:00 window: the night-window gate was off "
+               "for this edition (the owner's choice); the user-idle gate, the load gate and the load rule stayed on. "
+               if outside else "Every session ran inside the protocol's 23:00 to 08:00 window. ")
+            + (f"{len(disc)} session(s) were discarded by the load rule and replaced." if disc else "No session was discarded."))
+    return {"date": starts[0][:10], "run_note": note, "fastsecrets": fsv, "outside": len(outside), "sessions": len(sess),
+            "discarded": len(disc)}
+
+
+def build_newer(E, v031):
+    """A newer edition (M5 only), in the same shape as the v0.3.1 index. Every row is checked against stats_m5.json."""
     d = os.path.join(REPO, E["dir"])
     mid = E["machine"]
     parsed, discarded = parse_stats_txt(os.path.join(d, "stats_m5.txt"))
@@ -310,6 +346,11 @@ def build_v04(v031):
     # Buckets: v0.4 has no claims set. Every row id it shares with v0.3.1 M5 keeps that bucket; Bypass is a rival
     # with a passphrase-wrapped key ("rival-other"). Only used to color charts and to check the key mode.
     b31 = {r["id"]: r["bucket"] for r in v031["rows"] if r["machine"] == mid}
+    new_tools = set()
+    if E is V05:
+        spec = json.load(open(os.path.join(REPO, E["data"], "cases-mac.json")))
+        new_tools = {spec["entrants"][n]["tool"] for n in spec["edition_changes"]["added_entrants"]}
+        facts = v05_facts(d)
     for r in parsed:
         s = sjrows[r["id"]]
         for k in ("median_ms", "min_session_median_ms", "max_session_median_ms", "p90_ms", "p99_ms"):
@@ -319,8 +360,10 @@ def build_v04(v031):
                                                      r["author"], r["ranked"], r["not_ranked_because"], r["table"]), r["id"]
         if r["tool"] == "bypass":
             r["bucket"] = "rival-other"
+        elif E is V05 and r["id"] not in b31 and r["tool"] in new_tools:
+            r["bucket"] = new_bucket(r)
         else:
-            assert r["id"] in b31, ("v0.4 row not in v0.3.1 M5 and not Bypass", r["id"])
+            assert r["id"] in b31, (E["id"] + " row not in v0.3.1 M5 and not an added entrant", r["id"])
             r["bucket"] = b31[r["id"]]
         assert r["mode"] in bucket_mode_ok(r["bucket"], r["mode"]), ("v0.4", r["id"], r["bucket"], r["mode"])
         if s["mode"] != "default":
@@ -338,7 +381,7 @@ def build_v04(v031):
                 prank, prev = n, r["median_ms"]
             r["rank"] = prank
     # Comparisons, as published (A = Bypass, B = the author's row). No sign is flipped.
-    cpath = os.path.join(d, "compare_bypass.json")
+    cpath = os.path.join(d, E["compare_file"])
     cres = json.load(open(cpath))
     clines = open(cpath).read().split("\n")
     med = {r["id"]: r["median_ms"] for r in parsed}
@@ -350,8 +393,9 @@ def build_v04(v031):
         op = next(r["op"] for r in parsed if r["id"] == c["a"])
         bop = next(r["op"] for r in parsed if r["id"] == c["b"])  # B may be a store-size variant of A's op
         assert bop == op or bop.startswith(op + "."), (c["a"], c["b"])
+        sec = E["comparisons_section"] if E is V04 else "v05-" + next(r["mode"] for r in parsed if r["id"] == c["a"])
         comps.append({
-            "machine": mid, "section": E["comparisons_section"], "op": op, "a": c["a"], "b": c["b"],
+            "machine": mid, "section": sec, "op": op, "a": c["a"], "b": c["b"],
             "a_median_ms": c["a_median_ms"], "b_median_ms": c["b_median_ms"],
             "diff_ms": c.get("median_diff_ms_a_minus_b"), "ci95_ms": c.get("ci95"),
             "result": c["verdict"], "final": c["verdict"],
@@ -374,15 +418,46 @@ def build_v04(v031):
     bypass_exc = json.loads(next(iter(exc["main"])))
     assert set(bypass_exc) == {"bypass"}, bypass_exc
     kept = len(sess["sessions"]) - len(discarded)
+    if E is V05:
+        run_note = facts["run_note"]
+    else:
+        run_note = ("Ran in the daytime (2026-12-03, 11:51 to 15:59 PT) with the owner using the Mac: the driver's "
+                    "night-window and user-idle gates were overridden by the benchmark author. The load gate and the "
+                    "load rule stayed on; 3 sessions were discarded by the load rule and replaced.")
+    notes = {
+        "bypass": {
+            "label": "sandbox exceptions",
+            "text": "Runs with two per-entrant sandbox exceptions (PROTOCOL.md, v0.4 amendment): it may write "
+                    "under /private/tmp/bypass-* (its IPC socket directory) and run the setuid /bin/ps outside "
+                    "the sandbox (it checks its IPC peer with ps). Measured in its non-default \"approve for this "
+                    "session\" mode: its default asks a person to approve every request, which cannot be timed.",
+            "sandbox_exceptions": bypass_exc["bypass"],
+            "link": GH + "PROTOCOL.md#v04-approved-2026-12-03-by-the-benchmark-author-edition-v04-m5-only",
+        },
+    }
+    if E is V05:
+        # One note per added entrant, from its entrant file: the measured mode, and the default when it is not timeable.
+        for n in spec["edition_changes"]["added_entrants"]:
+            ef = json.load(open(os.path.join(REPO, E["entrants_dir"], n + ".json")))
+            mrow = next(r for r in parsed if r["tool"] == ef["meta"]["tool"])
+            mode = sjrows[mrow["id"]]["mode"]
+            dm = ef["meta"]["default_mode"]
+            comp = all(sjrows[r["id"]]["not_ranked_because"] and "composition" in sjrows[r["id"]]["not_ranked_because"]
+                       for r in parsed if r["tool"] == ef["meta"]["tool"])
+            text = (("Measured in its default mode: " + (mode[len("default: "):] if mode.startswith("default: ") else mode) + "."
+                     if mode.startswith("default") else "Measured in a labeled non-default mode: " + mode[len("non-default: "):] + ".")
+                    + ("" if dm["timeable"] else " Its default is not timeable here: " + dm["what"].rstrip(".") + ".")
+                    + (" Every row is a composition (the password reaches it on stdin), so none is ranked." if comp else ""))
+            notes[ef["meta"]["tool"]] = {"label": "default" if mode.startswith("default") else "non-default",
+                                         "text": text, "link": GH + E["entrants_dir"] + "/" + n + ".json",
+                                         "link_label": "entrant file"}
     heading = next(m["heading"] for m in v031["machines"] if m["id"] == mid)
     machines = [{
         "id": mid, "label": E["label"], "heading": heading, "sessions_used": kept,
         "sessions_recorded": len(sess["sessions"]), "discarded_sessions": discarded,
-        "stats_file": E["dir"] + "/stats_m5.txt", "comparisons_file": E["dir"] + "/compare_bypass.json",
+        "stats_file": E["dir"] + "/stats_m5.txt", "comparisons_file": E["dir"] + "/" + E["compare_file"],
         "summary_file": E["dir"] + "/SUMMARY.md", "has_chip": any(r["mode"] == "chip" for r in parsed),
-        "run_note": "Ran in the daytime (2026-12-03, 11:51 to 15:59 PT) with the owner using the Mac: the driver's "
-                    "night-window and user-idle gates were overridden by the benchmark author. The load gate and the "
-                    "load rule stayed on; 3 sessions were discarded by the load rule and replaced.",
+        "run_note": run_note,
     }]
     ops_present = {r["op"] for r in parsed}
     assert ops_present <= set(OPS), ops_present - set(OPS)
@@ -390,7 +465,7 @@ def build_v04(v031):
         "name": "secrets-index",
         "edition": E["id"],
         "protocol": E["protocol"],
-        "data_date": E["date"],
+        "data_date": facts["date"] if E is V05 else E["date"],
         "repo": "https://github.com/abe238/secrets-index",
         "source_base": GH,
         "units": v031["units"],
@@ -399,27 +474,23 @@ def build_v04(v031):
         "machines": machines,
         "modes": v031["modes"],
         "ops": [{"id": o, "description": OPS[o]} for o in OP_ORDER if o in ops_present],
-        "sections": [{"id": k, "label": v} for k, v in SECTIONS_V04.items()],
-        "entrant_notes": {
-            "bypass": {
-                "label": "sandbox exceptions",
-                "text": "Runs with two per-entrant sandbox exceptions (PROTOCOL.md, v0.4 amendment): it may write "
-                        "under /private/tmp/bypass-* (its IPC socket directory) and run the setuid /bin/ps outside "
-                        "the sandbox (it checks its IPC peer with ps). Measured in its non-default \"approve for this "
-                        "session\" mode: its default asks a person to approve every request, which cannot be timed.",
-                "sandbox_exceptions": bypass_exc["bypass"],
-                "link": GH + "PROTOCOL.md#v04-approved-2026-12-03-by-the-benchmark-author-edition-v04-m5-only",
-            },
-        },
+        "sections": [{"id": k, "label": v} for k, v in (SECTIONS_V05 if E is V05 else SECTIONS_V04).items()],
+        "entrant_notes": notes,
         "rows": parsed,
         "comparisons": comps,
     }
 
 
-def combine(v031, v04):
-    """index.json: every edition, newest first. v0.3.1 rows keep every field; "edition" is added to each record."""
+def combine(v031, *newer):
+    """index.json: every edition, newest first (newer: newest first, then v0.3.1). v0.3.1 rows keep every field;
+    "edition" is added to each record."""
     tag = lambda xs, e: [dict(x, edition=e) for x in xs]
-    ops_present = {o["id"] for o in v031["ops"]} | {o["id"] for o in v04["ops"]}
+    eds = list(newer) + [v031]
+    ops_present = set().union(*({o["id"] for o in e["ops"]} for e in eds))
+    notes = {}
+    for e in reversed(newer):  # a newer edition's note for the same tool replaces an older one
+        notes.update(e["entrant_notes"])
+    v04 = newer[0]
     return {
         "name": "secrets-index",
         "edition": v04["edition"],
@@ -433,14 +504,14 @@ def combine(v031, v04):
         "editions": [
             {"id": e["edition"], "protocol": e["protocol"], "date": e["data_date"],
              "machines": [m["id"] for m in e["machines"]], "file": f"data/editions/{e['edition']}.json"}
-            for e in (v04, v031)],
-        "machines": tag(v04["machines"], v04["edition"]) + tag(v031["machines"], v031["edition"]),
+            for e in eds],
+        "machines": [m for e in eds for m in tag(e["machines"], e["edition"])],
         "modes": v031["modes"],
         "ops": [{"id": o, "description": OPS[o]} for o in OP_ORDER if o in ops_present],
-        "sections": v031["sections"] + v04["sections"],
-        "entrant_notes": v04["entrant_notes"],
-        "rows": tag(v04["rows"], v04["edition"]) + tag(v031["rows"], v031["edition"]),
-        "comparisons": tag(v04["comparisons"], v04["edition"]) + tag(v031["comparisons"], v031["edition"]),
+        "sections": v031["sections"] + [s for e in reversed(newer) for s in e["sections"]],
+        "entrant_notes": notes,
+        "rows": [r for e in eds for r in tag(e["rows"], e["edition"])],
+        "comparisons": [c for e in eds for c in tag(e["comparisons"], e["edition"])],
     }
 
 
@@ -492,6 +563,28 @@ METHODOLOGY = {
         "verify": GH + "verify.py",
     },
 }
+
+
+def methodology(v05=None):
+    """METHODOLOGY as published; with edition v0.5, its own lines added (facts from its data, v05_facts)."""
+    if v05 is None:
+        return METHODOLOGY
+    m = json.loads(json.dumps(METHODOLOGY))
+    m["edition"] = "v0.5 (M5), " + m["edition"]
+    for row in m["summary"]:
+        if row[0] == "Editions":
+            row[1] = (row[1].replace(" The leaderboard opens", f" v0.5 (data {v05['date']}, M5 only) adds eight entrants "
+                               "(mise, dopbase, kyvault, envchain, envio, tene, keypaste and kdbx) and measures "
+                               f"fastsecrets {v05['fastsecrets']}. The leaderboard opens")
+                      .replace("the edition switcher shows either one", "the edition switcher shows the others"))
+        if row[0] == "Check it yourself":
+            row[1] = row[1].rstrip(".") + "; python3 editions/v0.5/verify_edition.py re-derives edition v0.5."
+    i = next(i for i, r in enumerate(m["summary"]) if r[0] == "Edition v0.4 run")
+    m["summary"].insert(i + 1, ["Edition v0.5 run", v05["run_note"] + " Each added entrant runs in the mode named on "
+                                "its rows, with its default mode and the reason when that default cannot be timed. "
+                                "Every other entrant's row is compared with every fastsecrets row of the same "
+                                "operation and store shape (expected-v0.5/SUMMARY.md)."])
+    return m
 
 
 def render(obj):
@@ -556,7 +649,8 @@ def main():
     edition = dict(v031)
     edition.pop("editions")
     v04 = build_v04(v031)
-    index = combine(v031, v04)
+    v05 = build_newer(V05, v031) if os.path.isdir(os.path.join(REPO, V05["dir"])) else None
+    index = combine(v031, v05, v04) if v05 else combine(v031, v04)
     # (machine, edition) pairs are unique; every row and comparison belongs to one of them
     views = {(m["id"], m["edition"]) for m in index["machines"]}
     assert len(views) == len(index["machines"]), "duplicate machine view"
@@ -564,10 +658,12 @@ def main():
     assert len({(r["edition"], r["machine"], r["id"]) for r in index["rows"]}) == len(index["rows"]), "duplicate row"
     files = {
         "index.json": render(index),
-        "methodology.json": render(METHODOLOGY),
+        "methodology.json": render(methodology(v05_facts(os.path.join(REPO, V05["dir"])) if v05 else None)),
         f"editions/{EDITION}.json": render(edition),
         f"editions/{V04['id']}.json": render(v04),
     }
+    if v05:
+        files[f"editions/{V05['id']}.json"] = render(v05)
     n = recheck(files["index.json"])
     # The v0.3.1 records inside index.json are the frozen edition file's records plus their "edition" tag.
     frozen = json.loads(files[f"editions/{EDITION}.json"])

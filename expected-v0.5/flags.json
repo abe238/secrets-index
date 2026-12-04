@@ -1,0 +1,771 @@
+{
+ "edition": "v0.5",
+ "pairs": 635,
+ "verdicts": {
+  "A faster": 93,
+  "B faster": 480,
+  "no paired comparison": 47,
+  "tied": 15
+ },
+ "groups": {
+  "best": {
+   "faster": [],
+   "possibly": []
+  },
+  "same key": {
+   "faster": [
+    [
+     "fnox.soft.run1",
+     "fastsecrets.soft-shcomp.run1"
+    ],
+    [
+     "fnox.se-tag-daemon.get1",
+     "fastsecrets.se-tag.get1"
+    ],
+    [
+     "fnox.se-tag-daemon.get1",
+     "fastsecrets.se-p256tag.get1"
+    ],
+    [
+     "fnox.se-tag-daemon.get1",
+     "fastsecrets.se-tagv2.get1"
+    ],
+    [
+     "fnox.se-tag-daemon.get5",
+     "fastsecrets.se-tag.get5"
+    ],
+    [
+     "fnox.se-tag-daemon.get5",
+     "fastsecrets.se-p256tag.get5"
+    ],
+    [
+     "fnox.se-tag-daemon.get5",
+     "fastsecrets.se-tagv2.get5"
+    ],
+    [
+     "fnox.se-tag-daemon.get1big",
+     "fastsecrets.se-tag.get1big"
+    ],
+    [
+     "fnox.se-tag-daemon.get1big",
+     "fastsecrets.se-p256tag.get1big"
+    ],
+    [
+     "fnox.se-tag-daemon.get1big",
+     "fastsecrets.se-tagv2.get1big"
+    ],
+    [
+     "fnox.se-tag-daemon.run1",
+     "fastsecrets.se-tag.run1"
+    ],
+    [
+     "fnox.se-tag-daemon.run1",
+     "fastsecrets.se-tag-shcomp.run1"
+    ],
+    [
+     "fnox.se-tag-daemon.run1",
+     "fastsecrets.se-p256tag.run1"
+    ],
+    [
+     "fnox.se-tag-daemon.run1",
+     "fastsecrets.se-tagv2.run1"
+    ],
+    [
+     "fnox.se-tag-daemon.run5",
+     "fastsecrets.se-tag.run5"
+    ],
+    [
+     "fnox.se-tag-daemon.run5",
+     "fastsecrets.se-p256tag.run5"
+    ],
+    [
+     "fnox.se-tag-daemon.run5",
+     "fastsecrets.se-tagv2.run5"
+    ],
+    [
+     "fnox.se-tag-daemon.run1-masked",
+     "fastsecrets.se-tag.run1-masked"
+    ],
+    [
+     "fnox.se-tag-daemon.run1-masked",
+     "fastsecrets.se-p256tag.run1-masked"
+    ],
+    [
+     "fnox.se-tag-daemon.run1-masked",
+     "fastsecrets.se-tagv2.run1-masked"
+    ],
+    [
+     "fnox.se-tag-daemon.par20",
+     "fastsecrets.se-tag.par20"
+    ],
+    [
+     "fnox.se-tag-daemon.par20",
+     "fastsecrets.se-p256tag.par20"
+    ],
+    [
+     "fnox.se-tag-daemon.par20",
+     "fastsecrets.se-tagv2.par20"
+    ]
+   ],
+   "possibly": [
+    [
+     "gopass.age-agent.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "psst.password.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "bypass.session.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "envio.passphrase.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "tene.no-keychain.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "keypaste.ci-stdin.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "kdbx.stdin-password.get1",
+     "fastsecrets.pwkey.get1"
+    ]
+   ]
+  },
+  "other": {
+   "faster": [
+    [
+     "age.soft-sed.get1",
+     "fastsecrets.se-tag.get1"
+    ],
+    [
+     "age.soft-sed.get1",
+     "fastsecrets.se-p256tag.get1"
+    ],
+    [
+     "age.soft-sed.get1",
+     "fastsecrets.se-tagv2.get1"
+    ],
+    [
+     "fnox.soft.get1",
+     "fastsecrets.se-tag.get1"
+    ],
+    [
+     "fnox.soft.get1",
+     "fastsecrets.se-p256tag.get1"
+    ],
+    [
+     "fnox.soft.get1",
+     "fastsecrets.se-tagv2.get1"
+    ],
+    [
+     "fnox.soft.get5",
+     "fastsecrets.se-tag.get5"
+    ],
+    [
+     "fnox.soft.get5",
+     "fastsecrets.se-p256tag.get5"
+    ],
+    [
+     "fnox.soft.get5",
+     "fastsecrets.se-tagv2.get5"
+    ],
+    [
+     "fnox.soft.get1big",
+     "fastsecrets.se-tag.get1big"
+    ],
+    [
+     "fnox.soft.get1big",
+     "fastsecrets.se-p256tag.get1big"
+    ],
+    [
+     "fnox.soft.get1big",
+     "fastsecrets.se-tagv2.get1big"
+    ],
+    [
+     "fnox.soft.run1",
+     "fastsecrets.se-tag.run1"
+    ],
+    [
+     "fnox.soft.run1",
+     "fastsecrets.se-tag-shcomp.run1"
+    ],
+    [
+     "fnox.soft.run1",
+     "fastsecrets.se-p256tag.run1"
+    ],
+    [
+     "fnox.soft.run1",
+     "fastsecrets.se-tagv2.run1"
+    ],
+    [
+     "fnox.soft.run5",
+     "fastsecrets.se-tag.run5"
+    ],
+    [
+     "fnox.soft.run5",
+     "fastsecrets.se-p256tag.run5"
+    ],
+    [
+     "fnox.soft.run5",
+     "fastsecrets.se-tagv2.run5"
+    ],
+    [
+     "fnox.soft.run1-masked",
+     "fastsecrets.se-tag.run1-masked"
+    ],
+    [
+     "fnox.soft.run1-masked",
+     "fastsecrets.se-p256tag.run1-masked"
+    ],
+    [
+     "fnox.soft.run1-masked",
+     "fastsecrets.se-tagv2.run1-masked"
+    ],
+    [
+     "fnox.soft-daemon.get1",
+     "fastsecrets.se-tag.get1"
+    ],
+    [
+     "fnox.soft-daemon.get1",
+     "fastsecrets.se-p256tag.get1"
+    ],
+    [
+     "fnox.soft-daemon.get1",
+     "fastsecrets.se-tagv2.get1"
+    ],
+    [
+     "fnox.soft-daemon.get5",
+     "fastsecrets.se-tag.get5"
+    ],
+    [
+     "fnox.soft-daemon.get5",
+     "fastsecrets.se-p256tag.get5"
+    ],
+    [
+     "fnox.soft-daemon.get5",
+     "fastsecrets.se-tagv2.get5"
+    ],
+    [
+     "fnox.soft-daemon.get1big",
+     "fastsecrets.se-tag.get1big"
+    ],
+    [
+     "fnox.soft-daemon.get1big",
+     "fastsecrets.se-p256tag.get1big"
+    ],
+    [
+     "fnox.soft-daemon.get1big",
+     "fastsecrets.se-tagv2.get1big"
+    ],
+    [
+     "fnox.soft-daemon.run1",
+     "fastsecrets.se-tag.run1"
+    ],
+    [
+     "fnox.soft-daemon.run1",
+     "fastsecrets.se-tag-shcomp.run1"
+    ],
+    [
+     "fnox.soft-daemon.run1",
+     "fastsecrets.se-p256tag.run1"
+    ],
+    [
+     "fnox.soft-daemon.run1",
+     "fastsecrets.se-tagv2.run1"
+    ],
+    [
+     "fnox.soft-daemon.run5",
+     "fastsecrets.se-tag.run5"
+    ],
+    [
+     "fnox.soft-daemon.run5",
+     "fastsecrets.se-p256tag.run5"
+    ],
+    [
+     "fnox.soft-daemon.run5",
+     "fastsecrets.se-tagv2.run5"
+    ],
+    [
+     "fnox.soft-daemon.run1-masked",
+     "fastsecrets.se-tag.run1-masked"
+    ],
+    [
+     "fnox.soft-daemon.run1-masked",
+     "fastsecrets.se-p256tag.run1-masked"
+    ],
+    [
+     "fnox.soft-daemon.run1-masked",
+     "fastsecrets.se-tagv2.run1-masked"
+    ],
+    [
+     "gopass.age-agent.get1",
+     "fastsecrets.se-tag.get1"
+    ],
+    [
+     "gopass.age-agent.get1",
+     "fastsecrets.se-p256tag.get1"
+    ],
+    [
+     "gopass.age-agent.get1",
+     "fastsecrets.se-tagv2.get1"
+    ],
+    [
+     "gopass.age-agent.get1big",
+     "fastsecrets.se-tag.get1big"
+    ],
+    [
+     "gopass.age-agent.get1big",
+     "fastsecrets.se-p256tag.get1big"
+    ],
+    [
+     "gopass.age-agent.get1big",
+     "fastsecrets.se-tagv2.get1big"
+    ],
+    [
+     "gopass.age-agent.run1",
+     "fastsecrets.se-tag-shcomp.run1"
+    ],
+    [
+     "secretspec.dotenv-plaintext.get1",
+     "fastsecrets.se-tag.get1"
+    ],
+    [
+     "secretspec.dotenv-plaintext.get1",
+     "fastsecrets.se-p256tag.get1"
+    ],
+    [
+     "secretspec.dotenv-plaintext.get1",
+     "fastsecrets.se-tagv2.get1"
+    ],
+    [
+     "security.keychain-file.get1",
+     "fastsecrets.se-tag.get1"
+    ],
+    [
+     "security.keychain-file.get1",
+     "fastsecrets.se-p256tag.get1"
+    ],
+    [
+     "security.keychain-file.get1",
+     "fastsecrets.se-tagv2.get1"
+    ],
+    [
+     "mise.sops-file.run1",
+     "fastsecrets.se-tag-shcomp.run1"
+    ],
+    [
+     "kyvault.file.run1",
+     "fastsecrets.se-tag-shcomp.run1"
+    ],
+    [
+     "envchain.sandbox-keychain.run1",
+     "fastsecrets.se-tag-shcomp.run1"
+    ],
+    [
+     "fnox.soft.par20",
+     "fastsecrets.se-tag.par20"
+    ],
+    [
+     "fnox.soft.par20",
+     "fastsecrets.se-p256tag.par20"
+    ],
+    [
+     "fnox.soft.par20",
+     "fastsecrets.se-tagv2.par20"
+    ],
+    [
+     "fnox.soft-daemon.par20",
+     "fastsecrets.se-tag.par20"
+    ],
+    [
+     "fnox.soft-daemon.par20",
+     "fastsecrets.se-p256tag.par20"
+    ],
+    [
+     "fnox.soft-daemon.par20",
+     "fastsecrets.se-tagv2.par20"
+    ],
+    [
+     "security.keychain-file.par20",
+     "fastsecrets.se-tag.par20"
+    ],
+    [
+     "security.keychain-file.par20",
+     "fastsecrets.se-p256tag.par20"
+    ],
+    [
+     "security.keychain-file.par20",
+     "fastsecrets.se-tagv2.par20"
+    ],
+    [
+     "kyvault.file.par20",
+     "fastsecrets.se-tag.par20"
+    ],
+    [
+     "kyvault.file.par20",
+     "fastsecrets.se-p256tag.par20"
+    ],
+    [
+     "kyvault.file.par20",
+     "fastsecrets.se-tagv2.par20"
+    ],
+    [
+     "fnox.soft.cold",
+     "fastsecrets.se-tag.cold"
+    ]
+   ],
+   "possibly": [
+    [
+     "secrets-bash.soft.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "secrets-bash.keychain-cache.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "age.soft-sed.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "fnox.soft.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "fnox.soft-daemon.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "fnox.se-tag.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "fnox.se-tag-daemon.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "sops.soft.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "sops.se-tag.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "passage.soft.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "pass.gpg.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "secretspec.sops.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "secretspec.dotenv-plaintext.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "varlock.file.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "vault.kv2-cli.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "vault.kv1-read.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "openbao.kv2-cli.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "openbao.kv1-read.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "security.keychain-file.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "fnox.se-tagv2.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "sops.se-tagv2.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "mise.sops-file.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "kyvault.file.get1",
+     "fastsecrets.pwkey.get1"
+    ],
+    [
+     "envchain.sandbox-keychain.get1",
+     "fastsecrets.pwkey.get1"
+    ]
+   ]
+  }
+ },
+ "unresolved": [
+  [
+   "secrets-bash.soft.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "secrets-bash.keychain-cache.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "age.soft-sed.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "fnox.soft.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "fnox.soft-daemon.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "fnox.se-tag.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "fnox.se-tag-daemon.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "sops.soft.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "sops.se-tag.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "gopass.age-agent.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "gopass.age-noagent.get1",
+   "fastsecrets.soft.get1",
+   "no paired comparison"
+  ],
+  [
+   "gopass.age-noagent.get1",
+   "fastsecrets.se-tag.get1",
+   "no paired comparison"
+  ],
+  [
+   "gopass.age-noagent.get1",
+   "fastsecrets.se-p256tag.get1",
+   "no paired comparison"
+  ],
+  [
+   "gopass.age-noagent.get1",
+   "fastsecrets.se-tagv2.get1",
+   "no paired comparison"
+  ],
+  [
+   "passage.soft.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "pass.gpg.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "dotenvx.file.get1",
+   "fastsecrets.soft.get1",
+   "no paired comparison"
+  ],
+  [
+   "dotenvx.file.get1",
+   "fastsecrets.se-tag.get1",
+   "no paired comparison"
+  ],
+  [
+   "dotenvx.file.get1",
+   "fastsecrets.se-p256tag.get1",
+   "no paired comparison"
+  ],
+  [
+   "dotenvx.file.get1",
+   "fastsecrets.se-tagv2.get1",
+   "no paired comparison"
+  ],
+  [
+   "dotenvx.npm-node.get1",
+   "fastsecrets.soft.get1",
+   "no paired comparison"
+  ],
+  [
+   "dotenvx.npm-node.get1",
+   "fastsecrets.se-tag.get1",
+   "no paired comparison"
+  ],
+  [
+   "dotenvx.npm-node.get1",
+   "fastsecrets.se-p256tag.get1",
+   "no paired comparison"
+  ],
+  [
+   "dotenvx.npm-node.get1",
+   "fastsecrets.se-tagv2.get1",
+   "no paired comparison"
+  ],
+  [
+   "secretspec.sops.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "secretspec.dotenv-plaintext.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "varlock.file.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "psst.password.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "vault.kv2-cli.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "vault.kv1-read.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "openbao.kv2-cli.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "openbao.kv1-read.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "security.keychain-file.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "fnox.se-tagv2.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "sops.se-tagv2.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "bypass.session.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "mise.sops-file.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "kyvault.file.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "envchain.sandbox-keychain.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "envio.passphrase.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "tene.no-keychain.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "keypaste.ci-stdin.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "kdbx.stdin-password.get1",
+   "fastsecrets.pwkey.get1",
+   "no paired comparison"
+  ],
+  [
+   "tene.no-keychain.par20",
+   "fastsecrets.soft.par20",
+   "no paired comparison"
+  ],
+  [
+   "tene.no-keychain.par20",
+   "fastsecrets.se-tag.par20",
+   "no paired comparison"
+  ],
+  [
+   "tene.no-keychain.par20",
+   "fastsecrets.se-p256tag.par20",
+   "no paired comparison"
+  ],
+  [
+   "tene.no-keychain.par20",
+   "fastsecrets.se-tagv2.par20",
+   "no paired comparison"
+  ]
+ ],
+ "bad_news": [
+  "bypass.session.get1: not complete in every session: failed validation (0 of 5 pilot attempts met the contract)",
+  "bypass.session.get5: not complete in every session: failed validation (0 of 5 pilot attempts met the contract)",
+  "bypass.session.get1big: not complete in every session: failed validation (0 of 5 pilot attempts met the contract)",
+  "bypass.session.run1: not complete in every session: failed validation (0 of 5 pilot attempts met the contract)",
+  "bypass.session.run5: not complete in every session: failed validation (0 of 5 pilot attempts met the contract)",
+  "bypass.session.par20: not complete in every session: failed validation (0 of 5 pilot attempts met the contract)"
+ ],
+ "deviations": [],
+ "discarded": []
+}

@@ -15,6 +15,7 @@ Builds the site with scripts/build-site.sh into a temp dir, serves it on 127.0.0
 Exits non-zero on the first class of failure, after printing every failure found.
 """
 import argparse
+import decimal
 import functools
 import http.server
 import json
@@ -39,7 +40,13 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def f2(x):
-    return "-" if x is None else "%.2f" % x
+    return "-" if x is None else fix2(x)
+
+
+def fix2(x):
+    """JavaScript's x.toFixed(2): the exact binary value, a tie rounded away from zero (Python's "%.2f" rounds a tie
+    to even, so 7.125 gives 7.12 here and 7.13 in the page)."""
+    return str(decimal.Decimal(x).quantize(decimal.Decimal("0.01"), rounding=decimal.ROUND_HALF_UP))
 
 
 def check_view(page, D, edition, machine, op, tag):
@@ -148,10 +155,12 @@ def check_view(page, D, edition, machine, op, tag):
         if c["result"] in ("A faster", "B faster"):
             win = c["a"] if c["result"] == "A faster" else c["b"]
             pill, gap = nm(win) + " faster", "by %s ms" % f2(abs(c["diff_ms"]))
-        elif c["result"] == "tie":
+        elif c["result"] in ("tie", "tied"):
             pill, gap = "Too close to call", "Gap %s ms" % f2(abs(c["diff_ms"]))
         elif c["result"] == "no paired comparison":
             pill, gap = "No verdict", "different passes"
+        elif c["result"] == "inconclusive":
+            pill, gap = "No verdict", "too wide"
         elif c["result"].startswith("unresolved"):
             pill, gap = "No verdict yet", "Fewer than 5 sessions"
         else:
@@ -401,7 +410,7 @@ def editions(page, D, tag):
     page.select_option("#f-edition", "v0.4")
     page.wait_for_function("location.hash.indexOf('&ed=v0.4') > 0")
     opts = page.evaluate("Array.from(document.querySelectorAll('#f-machine option')).map(o => o.value)")
-    if opts != [m for m, e in newest.items() if e == "v0.4"]:
+    if opts != [m["id"] for m in D["machines"] if m["edition"] == "v0.4"]:
         bad("%s: v0.4 machine options %s" % (tag, opts))
     page.select_option("#f-edition", "latest")
     page.wait_for_function("location.hash.indexOf('&ed=') < 0")

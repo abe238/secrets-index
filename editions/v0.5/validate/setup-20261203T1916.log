@@ -1,0 +1,86 @@
+setup age step 1/5 : ok
+setup age step 2/5 : ok
+setup age step 3/5 pwkey: ok
+setup age step 4/5 pwkey: ok
+setup age step 5/5 se: ok
+setup age-se step 1/2 se: ok
+setup age-se step 2/2 se: ok
+setup bypass step 1/2 vault: ok
+setup bypass step 2/2 reference files (names only, no values): ok
+setup dopbase step 1/1 server setup, login (pty), import 51 values from stdin, runner and revoked tokens: ok
+setup dotenvx step 1/2 : ok
+setup dotenvx step 2/2 run1: ok
+setup envchain step 1/5 build envchain from the pinned source: ok
+setup envchain step 2/5 throwaway keychain: default and only search-list entry under the sandbox HOME: ok
+setup envchain step 3/5 benchall: 51 values: ok
+setup envchain step 4/5 bench1: ok
+setup envchain step 5/5 bench5: ok
+setup envio step 1/5 init + one-value profile: ok
+setup envio step 2/5 five-value profile: ok
+setup envio step 3/5 whole-fixture profile (50 tokens): ok
+setup envio step 4/5 whole-fixture profile: add the 4K value (slow pty feed: a 4 KB line sent before the prompt is up stalls the pty): ok
+setup envio step 5/5 one-value profile for the 4K value: ok
+setup fastsecrets step 1/14 : ok
+setup fastsecrets step 2/14 : ok
+setup fastsecrets step 3/14 : ok
+setup fastsecrets step 4/14 : ok
+setup fastsecrets step 5/14 : ok
+setup fastsecrets step 6/14 : ok
+setup fastsecrets step 7/14 : ok
+setup fastsecrets step 8/14 : ok
+setup fastsecrets step 9/14 : ok
+setup fastsecrets step 10/14 : ok
+setup fastsecrets step 11/14 : ok
+setup fastsecrets step 12/14 pwkey: ok
+setup fastsecrets step 13/14 pwkey: ok
+setup fastsecrets step 14/14 se: ok
+setup fastsecrets-p256tag step 1/1 se: ok
+setup fastsecrets-tagv2 step 1/1 se: ok
+setup fnox step 1/10 : ok
+setup fnox step 2/10 : ok
+setup fnox step 3/10 : ok
+setup fnox step 4/10 : ok
+setup fnox step 5/10 : ok
+setup fnox step 6/10 : ok
+setup fnox step 7/10 : ok
+setup fnox step 8/10 : ok
+setup fnox step 9/10 : ok
+setup fnox step 10/10 se: ok
+setup fnox-tagv2 step 1/1 se: ok
+setup gopass step 1/2 : ok
+setup gopass step 2/2 : ok
+setup kdbx step 1/1 vault (mkvault, 51 entries, password only): ok
+setup keypaste step 1/4 vault: ok
+setup keypaste step 2/4 bench: 51 values: ok
+setup keypaste step 3/4 one: run1 environment: ok
+setup keypaste step 4/4 five: run5 environment: ok
+setup kyvault step 1/2 store: init + 51 values via set - (stdin): ok
+setup kyvault step 2/2 wrong-key store: same ciphertext, a new master.key: ok
+setup mise step 1/5 age key at mise's default path: ok
+setup mise step 2/5 main: 51 values: ok
+setup mise step 3/5 one: run1 file: ok
+setup mise step 4/5 five: run5 file: ok
+setup mise step 5/5 wrong key: another HOME with a different default age key: ok
+setup openbao step 1/1 : ok
+setup pass step 1/2 : ok
+setup pass step 2/2 : ok
+setup passage step 1/1 : ok
+setup psst step 1/2 : ok
+setup psst step 2/2 : ok
+setup rage step 1/1 : ok
+setup rage-se step 1/2 se: ok
+setup rage-se step 2/2 se: ok
+setup secrets-bash step 1/2 : ok
+setup secrets-bash step 2/2 keychain: ok
+setup secretspec step 1/1 : ok
+setup security step 1/1 keychain: ok
+setup sops step 1/4 : ok
+setup sops step 2/4 : ok
+setup sops step 3/4 se: ok
+setup sops step 4/4 se: ok
+setup sops-tagv2 step 1/2 se: ok
+setup sops-tagv2 step 2/2 se: ok
+setup tene step 1/1 init --no-keychain, 51 values via set --stdin: ok
+setup varlock step 1/2 : ok
+setup varlock step 2/2 : ok
+setup vault step 1/1 : ok

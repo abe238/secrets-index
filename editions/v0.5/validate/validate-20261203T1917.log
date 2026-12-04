@@ -1,0 +1,224 @@
+validate floor.true.floor                             5/5 ok  median     1.59 ms
+validate floor.sh.floor                               5/5 ok  median     6.37 ms
+validate floor.bash.floor                             5/5 ok  median     3.98 ms
+validate floor.child.floor                            5/5 ok  median     3.09 ms
+validate fastsecrets.soft.get1                        5/5 ok  median     6.46 ms
+validate fastsecrets.soft.get5                        5/5 ok  median     5.92 ms
+validate fastsecrets.soft.get1big                     5/5 ok  median     5.94 ms
+validate fastsecrets.soft.miss                        5/5 ok  median     5.76 ms  stderr[86B]: fastsecrets get: 'BENCH_MISSING_99' not found in the 1 scope(s) this machine can
+validate fastsecrets.soft.par20                       5/5 ok  median    15.35 ms
+validate fastsecrets.soft.cold                        5/5 ok  median     7.17 ms
+validate fastsecrets.soft.wrongkey                    5/5 ok  median     6.18 ms  stderr[146B]: fastsecrets get: 'BENCH_TOKEN_01': this machine's key decrypts none of the 1 sco
+validate fastsecrets.soft.run1                        5/5 ok  median     8.99 ms
+validate fastsecrets.soft.run5                        5/5 ok  median     8.86 ms
+validate fastsecrets.soft.run1-masked                 5/5 ok  median    10.43 ms  stderr[171B]: SBCHILD raw BENCH_TOKEN_01 SBRAW[[secret:BENCH_TOKEN_01]]SBRAW
+validate fastsecrets.se-tag.get1                      5/5 ok  median    12.67 ms
+validate fastsecrets.se-tag.get5                      5/5 ok  median    13.38 ms
+validate fastsecrets.se-tag.get1big                   5/5 ok  median    13.83 ms
+validate fastsecrets.se-tag.miss                      5/5 ok  median     6.35 ms  stderr[86B]: fastsecrets get: 'BENCH_MISSING_99' not found in the 1 scope(s) this machine can
+validate fastsecrets.se-tag.par20                     5/5 ok  median   134.22 ms
+validate fastsecrets.se-tag.cold                      5/5 ok  median    13.79 ms
+validate fastsecrets.se-tag.wrongkey                  5/5 ok  median    11.35 ms  stderr[146B]: fastsecrets get: 'BENCH_TOKEN_01': this machine's key decrypts none of the 1 sco
+validate fastsecrets.se-tag.run1                      5/5 ok  median    17.50 ms
+validate fastsecrets.se-tag.run5                      5/5 ok  median    17.61 ms
+validate fastsecrets.se-tag.run1-masked               5/5 ok  median    20.40 ms  stderr[171B]: SBCHILD raw BENCH_TOKEN_01 SBRAW[[secret:BENCH_TOKEN_01]]SBRAW
+validate fastsecrets.soft-shcomp.run1                 5/5 ok  median    19.75 ms
+validate fastsecrets.se-tag-shcomp.run1               5/5 ok  median    25.24 ms
+validate fastsecrets.soft.get1.s500                   5/5 ok  median     6.40 ms
+validate fastsecrets.soft.get1.s5000                  5/5 ok  median     8.46 ms
+validate fastsecrets.soft.get1.scope5                 5/5 ok  median     5.88 ms
+validate fastsecrets.pwkey.get1                       5/5 ok  median   606.89 ms
+validate secrets-bash.soft.get1                       5/5 ok  median    56.90 ms
+validate secrets-bash.soft.get1big                    5/5 ok  median   101.52 ms
+validate secrets-bash.soft.get5                       5/5 ok  median   427.33 ms
+validate secrets-bash.soft.miss                       5/5 ok  median    36.12 ms  stderr[82B]: secrets get: 'BENCH_MISSING_99' not found in the 1 scope(s) this machine can rea
+validate secrets-bash.soft.run1                       5/5 ok  median   126.22 ms
+validate secrets-bash.soft.run5                       5/5 ok  median   483.07 ms
+validate secrets-bash.soft.run1-masked                5/5 ok  median   134.80 ms  stderr[163B]: SBCHILD raw BENCH_TOKEN_01 SBRAW[[secret:BENCH_TOKEN_01]]SBRAW
+validate secrets-bash.keychain-cache.get1             5/5 ok  median   121.21 ms
+validate age.soft.dump                                5/5 ok  median     7.30 ms
+validate age.soft.wrongkey                            5/5 ok  median     7.37 ms  stderr[130B]: age: error: no identity matched any of the recipients
+validate age.soft-sed.get1                            5/5 ok  median    15.54 ms
+validate age.pwkey.dump                               5/5 ok  median   662.88 ms
+validate age.se-tag.dump                              5/5 ok  median    25.19 ms
+validate rage.soft.dump                               5/5 ok  median     8.68 ms  stderr[119B]: Warning: The encrypted file could be decrypted by a future quantum computer. See
+validate fnox.soft.get1                               5/5 ok  median    13.80 ms
+validate fnox.soft.get5                               5/5 ok  median    14.44 ms
+validate fnox.soft.dump                               5/5 ok  median    22.12 ms
+validate fnox.soft.get1big                            5/5 ok  median    12.24 ms
+validate fnox.soft.miss                               5/5 ok  median    12.40 ms  stderr[533B]: Error: fnox::secret::not_found (https://fnox.jdx.dev/guide/what-is-fnox)
+validate fnox.soft.run1                               5/5 ok  median    15.79 ms
+validate fnox.soft.run5                               5/5 ok  median    15.18 ms
+validate fnox.soft.run1-masked                        5/5 ok  median    15.85 ms  stderr[50B]: SBCHILD raw BENCH_TOKEN_01 SBRAW[[REDACTED]]SBRAW
+validate fnox.soft.par20                              5/5 ok  median    26.54 ms
+validate fnox.soft.cold                               5/5 ok  median    12.53 ms
+validate fnox.soft-daemon.get1                        5/5 ok  median    17.33 ms
+validate fnox.soft-daemon.get5                        5/5 ok  median    16.82 ms
+validate fnox.soft-daemon.dump                        5/5 ok  median    15.46 ms
+validate fnox.soft-daemon.get1big                     5/5 ok  median    15.02 ms
+validate fnox.soft-daemon.miss                        5/5 ok  median    11.78 ms  stderr[533B]: Error: fnox::secret::not_found (https://fnox.jdx.dev/guide/what-is-fnox)
+validate fnox.soft-daemon.run1                        5/5 ok  median    17.57 ms
+validate fnox.soft-daemon.run5                        5/5 ok  median    17.14 ms
+validate fnox.soft-daemon.run1-masked                 5/5 ok  median    16.46 ms  stderr[50B]: SBCHILD raw BENCH_TOKEN_01 SBRAW[[REDACTED]]SBRAW
+validate fnox.soft-daemon.par20                       5/5 ok  median    42.65 ms
+validate fnox.soft-daemon.cold                        5/5 ok  median    71.36 ms
+validate fnox.soft.get1.s500                          5/5 ok  median    14.29 ms
+validate fnox.soft.get1.s5000                         5/5 ok  median    40.58 ms
+validate fnox.soft.get1.scope5                        5/5 ok  median    11.47 ms
+validate fnox.se-tag.get1                             5/5 ok  median    26.70 ms
+validate fnox.se-tag.get5                             5/5 ok  median    97.43 ms
+validate fnox.se-tag.dump                             5/5 ok  median  1168.48 ms
+validate fnox.se-tag.get1big                          5/5 ok  median    27.71 ms
+validate fnox.se-tag.miss                             5/5 ok  median    11.74 ms  stderr[533B]: Error: fnox::secret::not_found (https://fnox.jdx.dev/guide/what-is-fnox)
+validate fnox.se-tag.run1                             5/5 ok  median    29.09 ms
+validate fnox.se-tag.run5                             5/5 ok  median    77.43 ms
+validate fnox.se-tag.run1-masked                      5/5 ok  median    27.06 ms  stderr[50B]: SBCHILD raw BENCH_TOKEN_01 SBRAW[[REDACTED]]SBRAW
+validate fnox.se-tag.par20                            5/5 ok  median   121.84 ms
+validate fnox.se-tag.cold                             5/5 ok  median    22.33 ms
+validate fnox.se-tag-daemon.get1                      5/5 ok  median    10.39 ms
+validate fnox.se-tag-daemon.get5                      5/5 ok  median     9.85 ms
+validate fnox.se-tag-daemon.dump                      5/5 ok  median     9.00 ms
+validate fnox.se-tag-daemon.get1big                   5/5 ok  median     8.39 ms
+validate fnox.se-tag-daemon.miss                      5/5 ok  median     6.49 ms  stderr[533B]: Error: fnox::secret::not_found (https://fnox.jdx.dev/guide/what-is-fnox)
+validate fnox.se-tag-daemon.run1                      5/5 ok  median     9.95 ms
+validate fnox.se-tag-daemon.run5                      5/5 ok  median    10.40 ms
+validate fnox.se-tag-daemon.run1-masked               5/5 ok  median    10.08 ms  stderr[50B]: SBCHILD raw BENCH_TOKEN_01 SBRAW[[REDACTED]]SBRAW
+validate fnox.se-tag-daemon.par20                     5/5 ok  median    17.63 ms
+validate fnox.se-tag-daemon.cold                      5/5 ok  median    75.42 ms
+validate sops.soft.get1                               5/5 ok  median    14.53 ms
+validate sops.soft.get1big                            5/5 ok  median    13.57 ms
+validate sops.soft.dump                               5/5 ok  median    13.65 ms
+validate sops.soft.run1                               5/5 ok  median    19.26 ms
+validate sops.soft.miss                               5/5 ok  median    13.47 ms  stderr[64B]: error truncating tree: component ['BENCH_MISSING_99'] not found
+validate sops.se-tag.get1                             5/5 ok  median    27.23 ms
+validate sops.se-tag.get1big                          5/5 ok  median    27.22 ms
+validate sops.se-tag.dump                             5/5 ok  median    25.30 ms
+validate sops.se-tag.run1                             5/5 ok  median    30.48 ms
+validate sops.se-tag.miss                             5/5 ok  median    25.92 ms  stderr[64B]: error truncating tree: component ['BENCH_MISSING_99'] not found
+validate gopass.age-agent.get1                        5/5 ok  median     8.65 ms
+validate gopass.age-agent.get1big                     5/5 ok  median     8.39 ms
+validate gopass.age-agent.get5                        5/5 ok  median    48.46 ms
+validate gopass.age-agent.run1                        5/5 ok  median    10.95 ms  stderr[166B]: ⚠ Secret values are being injected into the subprocess environment (visible in /
+validate gopass.age-agent.miss                        5/5 ok  median     7.87 ms  stderr[81B]: failed to retrieve secret "BENCH_MISSING_99": entry is not in the password store
+validate gopass.age-noagent.get1                      5/5 ok  median   339.58 ms
+validate passage.soft.get1                            5/5 ok  median    29.37 ms
+validate passage.soft.get5                            5/5 ok  median   151.58 ms
+validate passage.soft.miss                            5/5 ok  median    16.88 ms  stderr[54B]: Error: BENCH_MISSING_99 is not in the password store.
+validate pass.gpg.get1                                5/5 ok  median    39.97 ms
+validate pass.gpg.get5                                5/5 ok  median   215.41 ms
+validate pass.gpg.cold                                5/5 ok  median   389.56 ms
+validate dotenvx.file.get1                            5/5 ok  median   456.24 ms
+validate dotenvx.file.dump                            5/5 ok  median   453.82 ms
+validate dotenvx.file.run1                            5/5 ok  median   141.20 ms  stderr[59B]: ⟐ injected env (2) from .env (02C 329) via .env.keys ⛉
+validate dotenvx.file.run1-masked                     5/5 ok  median   140.02 ms  stderr[109B]: ⟐ injected env (2) from .env (02C 329) via .env.keys ⛉
+validate dotenvx.npm-node.get1                        5/5 ok  median   580.36 ms
+validate secretspec.sops.get1                         5/5 ok  median    21.17 ms  stderr[209B]: note: secretspec is now recording secret access to /private/tmp/si-v05-run/entra
+validate secretspec.sops.dump                         5/5 ok  median    20.63 ms
+validate secretspec.sops.run1                         5/5 ok  median    22.23 ms
+validate secretspec.dotenv-plaintext.get1             5/5 ok  median     5.27 ms
+validate varlock.file.get1                            5/5 ok  median    23.93 ms
+validate varlock.file.dump                            5/5 ok  median    32.10 ms
+validate varlock.file.run1                            5/5 ok  median    27.77 ms
+validate varlock.file.run1-masked                     5/5 ok  median    29.03 ms  stderr[57B]: SBCHILD raw BENCH_TOKEN_01 SBRAW[43▒▒▒▒▒]SBRAW
+validate psst.password.get1                           5/5 ok  median    17.68 ms
+validate psst.password.dump                           5/5 ok  median    19.36 ms
+validate psst.password.run1                           5/5 ok  median    19.67 ms
+validate psst.password.run1-masked                    5/5 ok  median    21.49 ms  stderr[50B]: SBCHILD raw BENCH_TOKEN_01 SBRAW[[REDACTED]]SBRAW
+validate vault.kv2-cli.get1                           5/5 ok  median    46.65 ms
+validate vault.kv1-read.get1                          5/5 ok  median    47.21 ms
+validate vault.kv2-cli.dump                           5/5 ok  median    46.35 ms
+validate vault.http.dump                              5/5 ok  median     6.35 ms
+validate vault.kv1-read.miss                          5/5 ok  median    49.49 ms  stderr[47B]: Field "BENCH_MISSING_99" not present in secret
+validate openbao.kv2-cli.get1                         5/5 ok  median    74.99 ms
+validate openbao.kv1-read.get1                        5/5 ok  median    74.07 ms
+validate openbao.kv2-cli.dump                         5/5 ok  median    72.31 ms
+validate openbao.http.dump                            5/5 ok  median     5.62 ms
+validate openbao.kv1-read.miss                        5/5 ok  median    70.25 ms  stderr[47B]: Field "BENCH_MISSING_99" not present in secret
+validate security.keychain-file.get1                  5/5 ok  median     6.02 ms
+validate security.keychain-file.miss                  5/5 ok  median     7.52 ms  stderr[92B]: security: SecKeychainSearchCopyNext: The specified item could not be found in th
+validate security.keychain-file.par20                 5/5 ok  median    21.45 ms
+validate fastsecrets.se-p256tag.get1                  5/5 ok  median     9.28 ms
+validate fastsecrets.se-p256tag.get5                  5/5 ok  median     9.37 ms
+validate fastsecrets.se-p256tag.get1big               5/5 ok  median     9.03 ms
+validate fastsecrets.se-p256tag.miss                  5/5 ok  median     3.05 ms  stderr[86B]: fastsecrets get: 'BENCH_MISSING_99' not found in the 1 scope(s) this machine can
+validate fastsecrets.se-p256tag.run1                  5/5 ok  median    10.80 ms
+validate fastsecrets.se-p256tag.run5                  5/5 ok  median    10.41 ms
+validate fastsecrets.se-p256tag.run1-masked           5/5 ok  median    11.56 ms  stderr[171B]: SBCHILD raw BENCH_TOKEN_01 SBRAW[[secret:BENCH_TOKEN_01]]SBRAW
+validate fastsecrets.se-p256tag.par20                 5/5 ok  median    92.50 ms
+validate fastsecrets.se-tagv2.get1                    5/5 ok  median     9.07 ms
+validate fastsecrets.se-tagv2.get5                    5/5 ok  median     8.95 ms
+validate fastsecrets.se-tagv2.get1big                 5/5 ok  median     8.70 ms
+validate fastsecrets.se-tagv2.miss                    5/5 ok  median     2.83 ms  stderr[86B]: fastsecrets get: 'BENCH_MISSING_99' not found in the 1 scope(s) this machine can
+validate fastsecrets.se-tagv2.run1                    5/5 ok  median    10.12 ms
+validate fastsecrets.se-tagv2.run5                    5/5 ok  median     9.82 ms
+validate fastsecrets.se-tagv2.run1-masked             5/5 ok  median    11.32 ms  stderr[171B]: SBCHILD raw BENCH_TOKEN_01 SBRAW[[secret:BENCH_TOKEN_01]]SBRAW
+validate fastsecrets.se-tagv2.par20                   5/5 ok  median    92.37 ms
+validate age.se-p256tag.dump                          5/5 ok  median    16.02 ms
+validate age.se-tagv2.dump                            5/5 ok  median    16.33 ms  stderr[124B]: age: warning: the encrypted file could be decrypted by a future quantum computer
+validate rage.se-p256tag.dump                         5/5 ok  median    16.29 ms  stderr[119B]: Warning: The encrypted file could be decrypted by a future quantum computer. See
+validate rage.se-tagv2.dump                           5/5 ok  median    16.38 ms  stderr[119B]: Warning: The encrypted file could be decrypted by a future quantum computer. See
+validate fnox.se-tagv2.get1                           5/5 ok  median    18.11 ms
+validate fnox.se-tagv2.get5                           5/5 ok  median    60.83 ms
+validate fnox.se-tagv2.dump                           5/5 ok  median   569.34 ms
+validate fnox.se-tagv2.get1big                        5/5 ok  median    17.81 ms
+validate fnox.se-tagv2.miss                           5/5 ok  median     5.94 ms  stderr[533B]: Error: fnox::secret::not_found (https://fnox.jdx.dev/guide/what-is-fnox)
+validate fnox.se-tagv2.run1                           5/5 ok  median    19.07 ms
+validate fnox.se-tagv2.run5                           5/5 ok  median    64.03 ms
+validate fnox.se-tagv2.run1-masked                    5/5 ok  median    19.88 ms  stderr[50B]: SBCHILD raw BENCH_TOKEN_01 SBRAW[[REDACTED]]SBRAW
+validate fnox.se-tagv2.par20                          5/5 ok  median   117.88 ms
+validate sops.se-tagv2.get1                           5/5 ok  median    25.20 ms
+validate sops.se-tagv2.get1big                        5/5 ok  median    24.46 ms
+validate sops.se-tagv2.dump                           5/5 ok  median    25.06 ms
+validate sops.se-tagv2.run1                           5/5 ok  median    30.52 ms
+validate sops.se-tagv2.miss                           5/5 ok  median    25.88 ms  stderr[64B]: error truncating tree: component ['BENCH_MISSING_99'] not found
+validate bypass.session.get1                          5/5 ok  median    23.53 ms
+validate bypass.session.get5                          5/5 ok  median    23.49 ms
+validate bypass.session.get1big                       5/5 ok  median    24.43 ms
+validate bypass.session.par20                         5/5 ok  median   165.93 ms
+validate bypass.session.run1                          5/5 ok  median    31.15 ms
+validate bypass.session.run5                          5/5 ok  median    30.09 ms
+validate mise.sops-file.get1                          5/5 ok  median    10.18 ms
+validate mise.sops-file.get1big                       5/5 ok  median     9.86 ms
+validate mise.sops-file.dump                          5/5 ok  median     8.36 ms
+validate mise.sops-file.wrongkey                      5/5 ok  median     7.77 ms  stderr[351B]: mise ERROR failed to decrypt sops file
+validate mise.sops-file.run1                          5/5 ok  median    10.18 ms
+validate mise.sops-file.run5                          5/5 ok  median    10.20 ms
+validate dopbase.runner-token.dump                    5/5 ok  median     7.11 ms
+validate dopbase.runner-token.run1                    5/5 ok  median    15.50 ms  stderr[37B]: Dopbase: 1 of 51 key(s), source=live
+validate dopbase.runner-token.run5                    5/5 ok  median    15.56 ms  stderr[37B]: Dopbase: 5 of 51 key(s), source=live
+validate dopbase.runner-token.wrongkey                5/5 ok  median     5.40 ms  stderr[67B]: Error: AUTHENTICATION_INVALID: The provided credential is invalid.
+validate dopbase.runner-token.miss                    5/5 ok  median    13.12 ms  stderr[140B]: Error: --only key(s) not stored in this environment: BENCH_MISSING_99. The child
+validate kyvault.file.get1                            5/5 ok  median    10.99 ms
+validate kyvault.file.get1big                         5/5 ok  median     9.94 ms
+validate kyvault.file.miss                            5/5 ok  median     9.68 ms  stderr[67B]: 错误: 找不到 secret://bench/BENCH_MISSING_99（后端 file）
+validate kyvault.file.wrongkey                        5/5 ok  median     9.50 ms  stderr[62B]: 错误: 解密失败：master key 不对，或密文已损坏
+validate kyvault.file.run1                            5/5 ok  median    11.96 ms
+validate kyvault.file.run5                            5/5 ok  median    13.08 ms
+validate kyvault.file.par20                           5/5 ok  median    19.69 ms
+validate envchain.sandbox-keychain.get1               5/5 ok  median    39.09 ms
+validate envchain.sandbox-keychain.get1big            5/5 ok  median    38.65 ms
+validate envchain.sandbox-keychain.run1               5/5 ok  median     9.18 ms
+validate envchain.sandbox-keychain.run5               5/5 ok  median    12.51 ms
+validate envio.passphrase.get1                        5/5 ok  median    87.93 ms
+validate envio.passphrase.get1big                     5/5 ok  median    86.71 ms
+validate envio.passphrase.dump                        5/5 ok  median    78.98 ms
+validate envio.passphrase.run1                        5/5 ok  median    83.80 ms
+validate envio.passphrase.run5                        5/5 ok  median    79.25 ms
+validate tene.no-keychain.get1                        5/5 ok  median   116.54 ms
+validate tene.no-keychain.get1big                     5/5 ok  median   121.71 ms
+validate tene.no-keychain.dump                        5/5 ok  median   115.92 ms
+validate tene.no-keychain.miss                        5/5 ok  median   132.38 ms  stderr[69B]: Error: Secret "BENCH_MISSING_99" not found in "default" environment.
+validate tene.no-keychain.wrongkey                    5/5 ok  median   144.15 ms  stderr[67B]: Error: Failed to decrypt secret. Master Password may have changed.
+validate tene.no-keychain.par20                       5/5 ok  median   709.89 ms
+validate keypaste.ci-stdin.get1                       5/5 ok  median    86.00 ms
+validate keypaste.ci-stdin.get1big                    5/5 ok  median   117.84 ms
+validate keypaste.ci-stdin.dump                       5/5 ok  median    93.90 ms  stderr[166B]: ! plaintext secrets are going to stdout
+validate keypaste.ci-stdin.miss                       5/5 ok  median    99.35 ms  stderr[63B]: keypaste get: 'env/bench/.env' has no field 'BENCH_MISSING_99'
+validate keypaste.ci-stdin.wrongkey                   5/5 ok  median    83.06 ms  stderr[32B]: keypaste: wrong master password
+validate keypaste.ci-stdin.run1                       5/5 ok  median    95.22 ms
+validate keypaste.ci-stdin.run5                       5/5 ok  median    93.46 ms
+validate kdbx.stdin-password.get1                     5/5 ok  median    19.50 ms
+validate kdbx.stdin-password.get1big                  5/5 ok  median    20.44 ms
+validate kdbx.stdin-password.miss                     5/5 ok  median    17.99 ms  stderr[10B]: Not found
+validate kdbx.stdin-password.wrongkey                 5/5 ok  median    17.65 ms  stderr[24B]: Invalid password or key
+wrote /private/tmp/si-v05-run/private/results/validate-20261203T191914.json

@@ -9,17 +9,18 @@
   var keepAnchor = false;
   var layers = { p90: true, p99: true, unranked: true };
   var MODE_SECTIONS = {
-    software: ["soft", "soft-vs-keychain", "soft-vs-other", "bypass"],
-    chip: ["chip", "chip-vs-cache", "anchor", "bypass"],
-    keychain: ["soft-vs-keychain"],
-    other: ["soft-vs-other", "bypass"],
+    software: ["soft", "soft-vs-keychain", "soft-vs-other", "bypass", "v05-software"],
+    chip: ["chip", "chip-vs-cache", "anchor", "bypass", "v05-chip"],
+    keychain: ["soft-vs-keychain", "v05-keychain"],
+    other: ["soft-vs-other", "bypass", "v05-other"],
     floor: []
   };
   /* Neutral two-letter monograms (no logos: their licenses vary). Listed explicitly so no two tools share one. */
   var MONO = {
     age: "AG", bw: "BW", bypass: "BY", dotenvx: "DX", fastsecrets: "FS", fnox: "FN", "fnox-lite": "FL", gopass: "GP", keepassxc: "KP",
     openbao: "OB", pass: "PA", passage: "PG", psst: "PT", rage: "RA", rbw: "RB", "secrets-bash": "SB", secretspec: "SP",
-    security: "SC", sops: "SO", varlock: "VL", vault: "VT", floor: "--"
+    security: "SC", sops: "SO", varlock: "VL", vault: "VT", floor: "--",
+    dopbase: "DB", envchain: "EC", envio: "EV", kdbx: "KD", keypaste: "KT", kyvault: "KV", mise: "MI", tene: "TN"
   };
   /* Each entrant's own home: the project the benchmark installs. secrets-bash has no public home; security ships with macOS. */
   var HOME = {
@@ -31,6 +32,10 @@
     varlock: "https://github.com/dmno-dev/varlock", psst: "https://www.npmjs.com/package/psst-cli",
     keepassxc: "https://github.com/keepassxreboot/keepassxc", rbw: "https://github.com/doy/rbw",
     bw: "https://github.com/bitwarden/clients", bypass: "https://github.com/yaroshevych/bypass",
+    dopbase: "https://github.com/dophq/dopbase", envchain: "https://github.com/sorah/envchain",
+    envio: "https://github.com/humblepenguinn/envio", kdbx: "https://github.com/daxartio/kdbx",
+    keypaste: "https://github.com/notinferred/keypaste", kyvault: "https://github.com/webkubor/kyvault",
+    mise: "https://github.com/jdx/mise", tene: "https://github.com/tene-ai/tene",
     fastsecrets: "https://fastsecrets.abediaz.ai"
   };
   var FS_GITHUB = "https://github.com/abe238/fastsecrets";
@@ -77,7 +82,9 @@
   /* A short human label for a row that is not ranked, from its published reasons. The full list stays one tap away. */
   function nrInfo(r) {
     var rs = r.not_ranked_because || [], all = rs.join("; "), m;
-    if ((m = /failed validation \((\d+) of (\d+)/.exec(all))) return { label: "Not measured: failed validation (" + m[1] + " of " + m[2] + ")", measured: false };
+    if ((m = /failed validation \((\d+) of (\d+)/.exec(all))) return measured(r)
+      ? { label: "Failed validation (" + m[1] + " of " + m[2] + ")", measured: true }  /* timed in some sessions */
+      : { label: "Not measured: failed validation (" + m[1] + " of " + m[2] + ")", measured: false };
     if (!measured(r)) return { label: "Not measured", measured: false };
     if (/floor \(reference\)/.test(all)) return { label: "Reference floor, never ranked", measured: true };
     if (/timeouts already exceed/.test(all)) return { label: "Not ranked: timeouts over 1%", measured: true };
@@ -626,7 +633,7 @@
       v.ci = winMe ? ci : [-ci[1], -ci[0]];
       var fast = winMe ? me.med : them.med, slow = winMe ? them.med : me.med;
       if (fast > 0 && slow != null) v.ratio = slow / fast;
-    } else if (res === "tie") {
+    } else if (res === "tie" || res === "tied") {  /* "tied" is stats.py's word (editions v0.4 and later) */
       v.kind = "tie"; v.who = "Too close to call";
       v.gap = d == null ? null : Math.abs(d);
     } else if (res === "no paired comparison") {
@@ -635,6 +642,9 @@
     } else if (/^unresolved/.test(res)) {
       v.kind = "none"; v.who = "No verdict yet";
       v.why = "Fewer than 5 sessions on this machine, so the rule cannot be applied.";
+    } else if (res === "inconclusive") {
+      v.kind = "none"; v.who = "No verdict";
+      v.why = "The 95% interval is too wide to call either row faster or the two a tie.";
     } else { v.kind = "none"; v.who = res; }
     return v;
   }
@@ -650,7 +660,8 @@
     var label = {}; D.sections.forEach(function (s) { label[s.id] = s.label; });
     var ed = edFor(state.machine);
     var cs = D.comparisons.filter(function (c) { return c.machine === state.machine && c.edition === ed && c.op === state.op && (!secs || secs.indexOf(c.section) >= 0); });
-    $("#cmp-note").textContent = (ed === "v0.3.1" ? "" : "Edition " + ed + " publishes only its Bypass vs fastsecrets comparisons (expected-v0.4/SUMMARY.md); the full claim set is under edition v0.3.1. ") + CMP_RULE;
+    $("#cmp-note").textContent = (ed === "v0.3.1" ? "" : ed === "v0.4" ? "Edition " + ed + " publishes only its Bypass vs fastsecrets comparisons (expected-v0.4/SUMMARY.md); the full claim set is under edition v0.3.1. " :
+      "Edition " + ed + " compares every other entrant's row with every fastsecrets row of the same operation and store shape (expected-" + ed + "/SUMMARY.md); the section names the other entrant's key storage. ") + CMP_RULE;
     var views = cs.map(cmpView);
     /* One line that answers the question before the table does. */
     var tally = $("#cmp-tally"); tally.innerHTML = "";
@@ -738,7 +749,7 @@
     var note = D.entrant_notes && D.entrant_notes[tool];
     if (note) {
       var np = el("span", { class: "dr-note" }); np.appendChild(el("span", { class: "tag tag-note" }, note.label));
-      np.appendChild(document.createTextNode(" " + note.text + " ")); np.appendChild(el("a", { href: note.link }, "PROTOCOL.md, v0.4"));
+      np.appendChild(document.createTextNode(" " + note.text + " ")); np.appendChild(el("a", { href: note.link }, note.link_label || "PROTOCOL.md, v0.4"));
       lk.appendChild(np);
     }
     var mb = $("#dr-machines"); mb.innerHTML = "";

@@ -1,0 +1,238 @@
+{
+ "format": "sik-entrant/1",
+ "name": "keypaste",
+ "status": "validated",
+ "source": "Rows written 2026-12-03 from keypaste 1.0.0 --help and docs (docs/run-in-ci.md, docs/cli/run.md at commit 2e5943c), run through sik check/setup/validate and a quick run. Archive sha256 = the publisher's .sha256 file = own download.",
+ "blockers": [],
+ "meta": {
+  "tool": "keypaste",
+  "version": "1.0.0",
+  "homepage": "https://github.com/notinferred/keypaste",
+  "license": "AGPL-3.0",
+  "default_mode": {
+   "timeable": true,
+   "doc": "https://github.com/notinferred/keypaste/blob/main/docs/run-in-ci.md",
+   "what": "with no desktop app or `keypaste approve` holding the vault, every command opens the KDBX vault itself; with stdin piped it reads one line there as the master password (the documented CI path). On a terminal it prompts instead."
+  },
+  "key_at_rest": "passphrase-wrapped",
+  "resident": "none",
+  "caches_plaintext_values": false,
+  "notes": "Every row is a COMPOSITION: timed rows get no stdin, so sh pipes the dummy master password from KP_MASTER (a kit variable, inherited by run children; not a fixture variable). The vault's KDF is keypaste init's own default, not chosen by the kit. Setup imports from stdin with `env pull PROJECT /dev/fd/3` (the password takes stdin, the fixture comes on fd 3). Writes keep backups in vault.kdbx.backups (setup only). Pin is on the vendor domain dl.keypaste.com, not GitHub. AGPL-3.0."
+ },
+ "artifacts": {
+  "darwin-arm64": [
+   {
+    "name": "keypaste",
+    "version": "1.0.0",
+    "url": "https://dl.keypaste.com/v1.0.0/keypaste-1.0.0-osx-arm64.tar.gz",
+    "file": "keypaste-1.0.0-osx-arm64.tar.gz",
+    "kind": "tar.gz",
+    "sha256": "8013ced4027f17fca9d60b373c33157ba233a54719bc94cb090a14ed40ada5b5",
+    "checksum_file": "https://dl.keypaste.com/v1.0.0/keypaste-1.0.0-osx-arm64.tar.gz.sha256",
+    "stage": {
+     "keypaste/keypaste": {
+      "from": "keypaste",
+      "sha256": "a7d50f821ef7d306f540656d038f23ba3d0b81bf9e7a94aac655547da8a73570"
+     },
+     "keypaste/libargon2.1.dylib": {
+      "from": "libargon2.1.dylib",
+      "sha256": "21d2f287adcae4b43a9f2e74a77fa60b338e2f8ee5ac35f84415d0ca33f02d60"
+     }
+    },
+    "note": "vendor domain, not GitHub; bundles libargon2.1.dylib (stage it next to the binary)"
+   }
+  ]
+ },
+ "extra_tools": [],
+ "requires": [],
+ "entrant": {
+  "setup": [
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "printf '%s\\n%s\\n' \"$KP_MASTER\" \"$KP_MASTER\" | {tools}/keypaste/keypaste init {entrant}/vault.kdbx >/dev/null"
+    ],
+    "env": {
+     "KEYPASTE_VAULT": "{entrant}/vault.kdbx",
+     "KP_MASTER": "bench-dummy-passphrase",
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "",
+    "label": "vault"
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "{ printf '%s\\n' \"$KP_MASTER\" | {tools}/keypaste/keypaste env pull bench /dev/fd/3 --yes --keep >/dev/null; } 3<&0"
+    ],
+    "env": {
+     "KEYPASTE_VAULT": "{entrant}/vault.kdbx",
+     "KP_MASTER": "bench-dummy-passphrase",
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "fixture:main",
+    "label": "bench: 51 values"
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "/usr/bin/grep -E '^BENCH_TOKEN_01=' | { printf '%s\\n' \"$KP_MASTER\" | {tools}/keypaste/keypaste env pull one /dev/fd/3 --yes --keep >/dev/null; } 3<&0"
+    ],
+    "env": {
+     "KEYPASTE_VAULT": "{entrant}/vault.kdbx",
+     "KP_MASTER": "bench-dummy-passphrase",
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "fixture:main",
+    "label": "one: run1 environment"
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "/usr/bin/grep -E '^BENCH_TOKEN_0[1-5]=' | { printf '%s\\n' \"$KP_MASTER\" | {tools}/keypaste/keypaste env pull five /dev/fd/3 --yes --keep >/dev/null; } 3<&0"
+    ],
+    "env": {
+     "KEYPASTE_VAULT": "{entrant}/vault.kdbx",
+     "KP_MASTER": "bench-dummy-passphrase",
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "fixture:main",
+    "label": "five: run5 environment"
+   }
+  ],
+  "daemons": []
+ },
+ "defaults": {
+  "config": "ci-stdin",
+  "mode": "default with stdin piped: master password on stdin, no app or approver (CI path)",
+  "artifact": "{tools}/keypaste/keypaste",
+  "env": {
+   "KEYPASTE_VAULT": "{entrant}/vault.kdbx",
+   "KP_MASTER": "bench-dummy-passphrase",
+   "HOME": "{home}",
+   "TMPDIR": "{tmp}",
+   "PATH": "/usr/bin:/bin"
+  },
+  "cwd": "{entrant}",
+  "composition": true,
+  "provenance": "kit entrant, validated 2026-12-03"
+ },
+ "rows": [
+  {
+   "op": "get1",
+   "argv": [
+    "/bin/sh",
+    "-c",
+    "printf '%s\\n' \"$KP_MASTER\" | exec {tools}/keypaste/keypaste get env/bench/.env --field BENCH_TOKEN_01 --reveal"
+   ],
+   "notes": "COMPOSITION: sh pipes the master password (timed rows get no stdin)"
+  },
+  {
+   "op": "get1big",
+   "argv": [
+    "/bin/sh",
+    "-c",
+    "printf '%s\\n' \"$KP_MASTER\" | exec {tools}/keypaste/keypaste get env/bench/.env --field BENCH_BIG_4K --reveal"
+   ],
+   "notes": "COMPOSITION: sh pipes the master password (timed rows get no stdin)"
+  },
+  {
+   "op": "dump",
+   "argv": [
+    "/bin/sh",
+    "-c",
+    "printf '%s\\n' \"$KP_MASTER\" | exec {tools}/keypaste/keypaste env export bench --dotenv --stdout --yes"
+   ],
+   "notes": "COMPOSITION: sh pipes the master password (timed rows get no stdin)"
+  },
+  {
+   "op": "miss",
+   "argv": [
+    "/bin/sh",
+    "-c",
+    "printf '%s\\n' \"$KP_MASTER\" | exec {tools}/keypaste/keypaste get env/bench/.env --field BENCH_MISSING_99 --reveal"
+   ],
+   "notes": "COMPOSITION: sh pipes the master password (timed rows get no stdin); exit 3, stderr only"
+  },
+  {
+   "op": "wrongkey",
+   "argv": [
+    "/bin/sh",
+    "-c",
+    "printf '%s\\n' \"$KP_MASTER\" | exec {tools}/keypaste/keypaste get env/bench/.env --field BENCH_TOKEN_01 --reveal"
+   ],
+   "env": {
+    "KEYPASTE_VAULT": "{entrant}/vault.kdbx",
+    "KP_MASTER": "wrong-dummy-passphrase",
+    "HOME": "{home}",
+    "TMPDIR": "{tmp}",
+    "PATH": "/usr/bin:/bin"
+   },
+   "notes": "COMPOSITION: sh pipes the master password (timed rows get no stdin); wrong master password, exit 4"
+  },
+  {
+   "op": "run1",
+   "argv": [
+    "/bin/sh",
+    "-c",
+    "printf '%s\\n' \"$KP_MASTER\" | exec {tools}/keypaste/keypaste run --no-session one -- \"$@\"",
+    "sh",
+    "{child}",
+    "{nonce}",
+    "BENCH_TOKEN_01"
+   ],
+   "notes": "COMPOSITION: sh pipes the master password (timed rows get no stdin); one-value environment (run injects the whole stage)"
+  },
+  {
+   "op": "run5",
+   "argv": [
+    "/bin/sh",
+    "-c",
+    "printf '%s\\n' \"$KP_MASTER\" | exec {tools}/keypaste/keypaste run --no-session five -- \"$@\"",
+    "sh",
+    "{child}",
+    "{nonce}",
+    "BENCH_TOKEN_01",
+    "BENCH_TOKEN_02",
+    "BENCH_TOKEN_03",
+    "BENCH_TOKEN_04",
+    "BENCH_TOKEN_05"
+   ],
+   "notes": "COMPOSITION: sh pipes the master password (timed rows get no stdin); five-value environment"
+  }
+ ],
+ "skipped": [
+  {
+   "tool": "keypaste on a terminal, or through the desktop app / keypaste approve",
+   "why": "prompts for the password or asks a person to approve each request"
+  },
+  {
+   "tool": "keypaste scoped token / token bundle",
+   "why": "needs the process holding the vault (app or approve) or a token made at setup, which only a composition could pass"
+  },
+  {
+   "tool": "keypaste get5",
+   "why": "get reads one field"
+  },
+  {
+   "tool": "keypaste par20, cold",
+   "why": "every row is a composition (never ranked)"
+  },
+  {
+   "tool": "keypaste run1-masked",
+   "why": "no masking feature"
+  }
+ ]
+}

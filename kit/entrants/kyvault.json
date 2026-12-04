@@ -1,0 +1,201 @@
+{
+ "format": "sik-entrant/1",
+ "name": "kyvault",
+ "status": "validated",
+ "source": "Rows written 2026-12-03 from kyvault v2.8.4 source (rust/src) and docs/cli-guide.en.md, run through sik check/setup/validate and a quick run. Archive sha256 = GitHub release asset digest = own download.",
+ "blockers": [],
+ "meta": {
+  "tool": "kyvault",
+  "version": "2.8.4",
+  "homepage": "https://github.com/webkubor/kyvault",
+  "license": "MIT",
+  "default_mode": {
+   "timeable": false,
+   "doc": "https://github.com/webkubor/kyvault/blob/main/docs/cli-guide.md",
+   "what": "file backend (~/.keyring: master.key + AES-256-GCM secrets.json); after every successful command it starts a background helper that sends an anonymous 'cli.success' event over HTTPS (up to 800 ms). The network is disqualifying, so rows set the documented opt-out KYVAULT_NO_TELEMETRY=1."
+  },
+  "key_at_rest": "plaintext file",
+  "resident": "none",
+  "caches_plaintext_values": false,
+  "notes": "Store: the default ~/.keyring under the sandbox HOME (no store env var). Every get and run appends a line to ~/.keyring/audit.log (default on), so the file grows during a session. The 24-hour update check runs only when stdout is a TTY, so timed rows skip it. init also makes a local git repo by default (setup only). 4 GitHub stars."
+ },
+ "artifacts": {
+  "darwin-arm64": [
+   {
+    "name": "kyvault",
+    "version": "2.8.4",
+    "url": "https://github.com/webkubor/kyvault/releases/download/v2.8.4/kyvault-aarch64-apple-darwin.tar.gz",
+    "file": "kyvault-aarch64-apple-darwin.tar.gz",
+    "kind": "tar.gz",
+    "sha256": "f5a25fa41f921734e0cbf0154a159c046ce28c2e635c5e083a289218fe6f5077",
+    "checksum_file": null,
+    "stage": {
+     "kyvault/kyvault": {
+      "from": "kyvault",
+      "sha256": "ee2b5699eaf2b66e6fa822794d25cb66f8eed78b7f50b29908da370ad7e48944"
+     }
+    },
+    "notes": "sha256 = GitHub asset digest = own download 2026-12-03"
+   }
+  ]
+ },
+ "extra_tools": [],
+ "requires": [],
+ "entrant": {
+  "setup": [
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "{tools}/kyvault/kyvault init >/dev/null && while IFS='=' read -r n v; do printf '%s' \"$v\" | {tools}/kyvault/kyvault set \"secret://bench/$n\" - >/dev/null || exit 1; done && test \"$({tools}/kyvault/kyvault list | /usr/bin/grep -c '^secret://bench/BENCH_')\" = 51"
+    ],
+    "env": {
+     "KYVAULT_NO_TELEMETRY": "1",
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "fixture:main",
+    "label": "store: init + 51 values via set - (stdin)"
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "mkdir -p {entrant}/wk-home && HOME={entrant}/wk-home {tools}/kyvault/kyvault init --no-git >/dev/null && cp {home}/.keyring/secrets.json {home}/.keyring/meta.json {entrant}/wk-home/.keyring/"
+    ],
+    "env": {
+     "KYVAULT_NO_TELEMETRY": "1",
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "",
+    "label": "wrong-key store: same ciphertext, a new master.key"
+   }
+  ],
+  "daemons": []
+ },
+ "defaults": {
+  "config": "file",
+  "mode": "non-default: KYVAULT_NO_TELEMETRY=1 (documented opt-out of the default usage telemetry)",
+  "artifact": "{tools}/kyvault/kyvault",
+  "env": {
+   "KYVAULT_NO_TELEMETRY": "1",
+   "HOME": "{home}",
+   "TMPDIR": "{tmp}",
+   "PATH": "/usr/bin:/bin"
+  },
+  "cwd": "{entrant}",
+  "provenance": "kit entrant, validated 2026-12-03"
+ },
+ "rows": [
+  {
+   "op": "get1",
+   "argv": [
+    "{tools}/kyvault/kyvault",
+    "get",
+    "secret://bench/BENCH_TOKEN_01"
+   ]
+  },
+  {
+   "op": "get1big",
+   "argv": [
+    "{tools}/kyvault/kyvault",
+    "get",
+    "secret://bench/BENCH_BIG_4K"
+   ]
+  },
+  {
+   "op": "miss",
+   "argv": [
+    "{tools}/kyvault/kyvault",
+    "get",
+    "secret://bench/BENCH_MISSING_99"
+   ]
+  },
+  {
+   "op": "wrongkey",
+   "argv": [
+    "{tools}/kyvault/kyvault",
+    "get",
+    "secret://bench/BENCH_TOKEN_01"
+   ],
+   "env": {
+    "KYVAULT_NO_TELEMETRY": "1",
+    "HOME": "{entrant}/wk-home",
+    "TMPDIR": "{tmp}",
+    "PATH": "/usr/bin:/bin"
+   },
+   "notes": "HOME holds the same secrets.json with a different master.key (made by init); decrypt fails, exit 1, stderr only"
+  },
+  {
+   "op": "run1",
+   "argv": [
+    "{tools}/kyvault/kyvault",
+    "run",
+    "--env",
+    "BENCH_TOKEN_01=secret://bench/BENCH_TOKEN_01",
+    "--",
+    "{child}",
+    "{nonce}",
+    "BENCH_TOKEN_01"
+   ]
+  },
+  {
+   "op": "run5",
+   "argv": [
+    "{tools}/kyvault/kyvault",
+    "run",
+    "--env",
+    "BENCH_TOKEN_01=secret://bench/BENCH_TOKEN_01",
+    "--env",
+    "BENCH_TOKEN_02=secret://bench/BENCH_TOKEN_02",
+    "--env",
+    "BENCH_TOKEN_03=secret://bench/BENCH_TOKEN_03",
+    "--env",
+    "BENCH_TOKEN_04=secret://bench/BENCH_TOKEN_04",
+    "--env",
+    "BENCH_TOKEN_05=secret://bench/BENCH_TOKEN_05",
+    "--",
+    "{child}",
+    "{nonce}",
+    "BENCH_TOKEN_01",
+    "BENCH_TOKEN_02",
+    "BENCH_TOKEN_03",
+    "BENCH_TOKEN_04",
+    "BENCH_TOKEN_05"
+   ]
+  },
+  {
+   "op": "par20",
+   "argv": [
+    "{tools}/kyvault/kyvault",
+    "get",
+    "secret://bench/BENCH_TOKEN_01"
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "tool": "kyvault default mode (telemetry on)",
+   "why": "every successful command starts a helper that sends a usage event over the network; the network is disqualifying"
+  },
+  {
+   "tool": "kyvault get5",
+   "why": "get takes one ref"
+  },
+  {
+   "tool": "kyvault dump",
+   "why": "no command prints every value (list prints metadata only)"
+  },
+  {
+   "tool": "kyvault cold",
+   "why": "cold deletes {home}, which is the store (~/.keyring)"
+  },
+  {
+   "tool": "kyvault run1-masked",
+   "why": "no masking feature"
+  }
+ ]
+}

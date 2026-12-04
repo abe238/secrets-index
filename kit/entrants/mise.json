@@ -1,0 +1,230 @@
+{
+ "format": "sik-entrant/1",
+ "name": "mise",
+ "status": "validated",
+ "source": "Rows written 2026-12-03 from mise v2026.12.2 docs/environments/secrets/sops.md (key lookup order, rops default) and --help, run through sik check/setup/validate and a quick run. Archive sha256 = GitHub asset digest = own download = SHASUMS256.txt.",
+ "blockers": [],
+ "meta": {
+  "tool": "mise",
+  "version": "2026.12.2",
+  "homepage": "https://github.com/jdx/mise",
+  "license": "MIT",
+  "default_mode": {
+   "timeable": true,
+   "doc": "https://mise.jdx.dev/environments/secrets/sops.html",
+   "what": "env._.file pointing at a sops+age .env.json, decrypted in-process by the built-in rops library on every config load, with the age key at the default ~/.config/mise/age.txt (classic X25519, made with age-keygen -pq=false as the docs say)"
+  },
+  "key_at_rest": "plaintext file",
+  "resident": "none",
+  "caches_plaintext_values": false,
+  "notes": "No MISE_* variables: HOME is the sandbox home, so the key, trust list, data, cache and state dirs are mise's defaults under it. Setup runs `mise trust` per directory. sops 3.13.3 and age 1.4.0 (kit-staged) only encrypt in setup; mise never calls them (rops). Every mise call decrypts the whole file, so get1 costs about the same as dump. The child of `mise exec` also gets mise's PATH and MISE_* variables (not fixture variables). After a quick run no fixture value was found under {home} (checked 2026-12-03)."
+ },
+ "artifacts": {
+  "darwin-arm64": [
+   {
+    "name": "mise",
+    "version": "2026.12.2",
+    "url": "https://github.com/jdx/mise/releases/download/v2026.12.2/mise-v2026.12.2-macos-arm64.tar.gz",
+    "file": "mise-v2026.12.2-macos-arm64.tar.gz",
+    "kind": "tar.gz",
+    "sha256": "b24d58ea19dceb85c19847c6ea9fc8977e215f7f33b05036881703fb509370f9",
+    "checksum_file": null,
+    "stage": {
+     "mise/mise": {
+      "from": "mise/bin/mise",
+      "sha256": "9acf9d2f2ffcaef48f49be45367e0651a40e87ace707694e2e0f3ac1ad3199e1"
+     }
+    }
+   }
+  ]
+ },
+ "extra_tools": [],
+ "requires": [],
+ "entrant": {
+  "setup": [
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "mkdir -p {home}/.config/mise && {tools}/age/age-keygen -pq=false -o {home}/.config/mise/age.txt 2>/dev/null"
+    ],
+    "env": {
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "",
+    "label": "age key at mise's default path"
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "mkdir -p {entrant}/main && R=$({tools}/age/age-keygen -y {home}/.config/mise/age.txt) && {tools}/sops/sops encrypt --age \"$R\" --input-type dotenv --output-type json /dev/stdin > {entrant}/main/.env.json && printf '[env]\\n_.file = \".env.json\"\\n' > {entrant}/main/mise.toml && cd {entrant}/main && {tools}/mise/mise trust >/dev/null 2>&1"
+    ],
+    "env": {
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin",
+     "SOPS_DISABLE_VERSION_CHECK": "1"
+    },
+    "stdin": "fixture:main",
+    "label": "main: 51 values"
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "mkdir -p {entrant}/one && R=$({tools}/age/age-keygen -y {home}/.config/mise/age.txt) && /usr/bin/grep -E '^BENCH_TOKEN_01=' | {tools}/sops/sops encrypt --age \"$R\" --input-type dotenv --output-type json /dev/stdin > {entrant}/one/.env.json && printf '[env]\\n_.file = \".env.json\"\\n' > {entrant}/one/mise.toml && cd {entrant}/one && {tools}/mise/mise trust >/dev/null 2>&1"
+    ],
+    "env": {
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin",
+     "SOPS_DISABLE_VERSION_CHECK": "1"
+    },
+    "stdin": "fixture:main",
+    "label": "one: run1 file"
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "mkdir -p {entrant}/five && R=$({tools}/age/age-keygen -y {home}/.config/mise/age.txt) && /usr/bin/grep -E '^BENCH_TOKEN_0[1-5]=' | {tools}/sops/sops encrypt --age \"$R\" --input-type dotenv --output-type json /dev/stdin > {entrant}/five/.env.json && printf '[env]\\n_.file = \".env.json\"\\n' > {entrant}/five/mise.toml && cd {entrant}/five && {tools}/mise/mise trust >/dev/null 2>&1"
+    ],
+    "env": {
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin",
+     "SOPS_DISABLE_VERSION_CHECK": "1"
+    },
+    "stdin": "fixture:main",
+    "label": "five: run5 file"
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "mkdir -p {entrant}/wk-home/.config/mise && {tools}/age/age-keygen -pq=false -o {entrant}/wk-home/.config/mise/age.txt 2>/dev/null && cd {entrant}/main && HOME={entrant}/wk-home {tools}/mise/mise trust >/dev/null 2>&1"
+    ],
+    "env": {
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "",
+    "label": "wrong key: another HOME with a different default age key"
+   }
+  ],
+  "daemons": []
+ },
+ "defaults": {
+  "config": "sops-file",
+  "mode": "default: env._.file with a sops+age file, built-in rops, key at ~/.config/mise/age.txt",
+  "artifact": "{tools}/mise/mise",
+  "env": {
+   "HOME": "{home}",
+   "TMPDIR": "{tmp}",
+   "PATH": "/usr/bin:/bin"
+  },
+  "cwd": "{entrant}/main",
+  "provenance": "kit entrant, validated 2026-12-03"
+ },
+ "rows": [
+  {
+   "op": "get1",
+   "argv": [
+    "{tools}/mise/mise",
+    "exec",
+    "--",
+    "/usr/bin/printenv",
+    "BENCH_TOKEN_01"
+   ],
+   "composition": true,
+   "notes": "COMPOSITION: mise has no print for one _.file value (mise set NAME reads [env] entries only); exec launches printenv. Decrypts all 51 values."
+  },
+  {
+   "op": "get1big",
+   "argv": [
+    "{tools}/mise/mise",
+    "exec",
+    "--",
+    "/usr/bin/printenv",
+    "BENCH_BIG_4K"
+   ],
+   "composition": true,
+   "notes": "COMPOSITION, as get1"
+  },
+  {
+   "op": "dump",
+   "argv": [
+    "{tools}/mise/mise",
+    "env",
+    "--dotenv"
+   ],
+   "notes": "every variable of the config as dotenv"
+  },
+  {
+   "op": "wrongkey",
+   "argv": [
+    "{tools}/mise/mise",
+    "env",
+    "--dotenv"
+   ],
+   "env": {
+    "HOME": "{entrant}/wk-home",
+    "TMPDIR": "{tmp}",
+    "PATH": "/usr/bin:/bin"
+   },
+   "notes": "HOME with a different age key at the default path; sops.strict (default true) makes it an error"
+  },
+  {
+   "op": "run1",
+   "argv": [
+    "{tools}/mise/mise",
+    "exec",
+    "--",
+    "{child}",
+    "{nonce}",
+    "BENCH_TOKEN_01"
+   ],
+   "cwd": "{entrant}/one",
+   "notes": "one-value sops file (exec injects every value of the config)"
+  },
+  {
+   "op": "run5",
+   "argv": [
+    "{tools}/mise/mise",
+    "exec",
+    "--",
+    "{child}",
+    "{nonce}",
+    "BENCH_TOKEN_01",
+    "BENCH_TOKEN_02",
+    "BENCH_TOKEN_03",
+    "BENCH_TOKEN_04",
+    "BENCH_TOKEN_05"
+   ],
+   "cwd": "{entrant}/five",
+   "notes": "five-value sops file"
+  }
+ ],
+ "skipped": [
+  {
+   "tool": "mise age [env] values (mise set --age-encrypt)",
+   "why": "needs [settings] experimental = true; the owner asked for the default mode only"
+  },
+  {
+   "tool": "mise get5, miss",
+   "why": "no single-value read; only compositions over exec/printenv"
+  },
+  {
+   "tool": "mise par20, cold",
+   "why": "get1 is a composition (never ranked); cold would delete the key and trust list in {home}"
+  },
+  {
+   "tool": "mise run1-masked",
+   "why": "redact = true masks task output only, not exec children"
+  }
+ ]
+}
