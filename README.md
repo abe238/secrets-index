@@ -297,9 +297,9 @@ import stats.py, checks that the waived Linux copy differs from the raw one only
 verdict, and diffs everything byte for byte against `expected/`. It writes nothing inside the repo and exits
 non-zero on any mismatch.
 
-Data: `data/v03/<machine>/session-*/{session.json, attempts.jsonl.gz}` and the machine's cases file. Each line of
+Data: `data/v03/<machine>/session-*/{session.json, attempts.jsonl.gz}` (edition v0.4: `data/v04/m5/`, same format) and the machine's cases file. Each line of
 `attempts.jsonl` is one attempt (`c` case id, `p` phase, `r` round, `ns` wall time spawn to exit, `ok` contract met,
-`why` failure reason, `load` 1-minute load before the round). The whole repository is about 16 MB as a git pack (27 MB checked out); the waived and raw Linux
+`why` failure reason, `load` 1-minute load before the round). The whole repository is about 48 MB as a git pack (45 MB checked out, measured 2026-12-03); the waived and raw Linux
 attempts are byte-identical and stored once. Tested with Python 3.9.6 and 3.14.4, standard library only.
 
 ## Rerun it
