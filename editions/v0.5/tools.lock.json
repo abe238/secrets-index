@@ -20,17 +20,17 @@
   },
   {
    "name": "fastsecrets",
-   "version": "0.4.1",
-   "url": "https://github.com/abe238/fastsecrets/releases/download/v0.4.1/fastsecrets-aarch64-apple-darwin.tar.gz",
+   "version": "0.5.0",
+   "url": "https://github.com/abe238/fastsecrets/releases/download/v0.5.0/fastsecrets-aarch64-apple-darwin.tar.gz",
    "file": "fastsecrets-aarch64-apple-darwin.tar.gz",
-   "sha256": "ddc32314fdf468dd89cc6d3675c659edeaf6dc80ccfcd32e9bc964281505942a",
-   "checksum_file": "https://github.com/abe238/fastsecrets/releases/download/v0.4.1/SHA256SUMS",
+   "sha256": "088e4a9038c54d50644ecf4e4f6b98cc72a47f2d0d4c21adbee460aee49b9d89",
+   "checksum_file": "https://github.com/abe238/fastsecrets/releases/download/v0.5.0/SHA256SUMS",
    "license": "Apache-2.0",
-   "note": "release build (default features: Security.framework and CoreFoundation linked at launch). The --no-default-features build has no release artifact, so its 8 rows are dropped in this edition. get and run are native in the binary; libexec/ is not needed by any row.",
+   "note": "release build 0.5.0 (pinned by editions/v0.5/pin-fastsecrets.sh). get and run are native in the binary; libexec/ is not needed by any row.",
    "stage": {
     "fastsecrets/fastsecrets": {
      "from": "fastsecrets-aarch64-apple-darwin/bin/fastsecrets",
-     "sha256": "43ded65f80b7ecc6cdad08c2d3e70ca5ef6ef8c958fc89cdb80f8a255727731a"
+     "sha256": "de193e690780273e3a465e57db8cefa8867430301b3b09a7ece19bff3f3cc596"
     }
    },
    "kind": "tar.gz"
