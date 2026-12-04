@@ -196,7 +196,7 @@ are ever on screen). Every request in this script runs `/usr/bin/true`.
   It is not loaded.
 - `editions/v0.4/summarize.py` writes `expected-v0.4/`.
   - It runs `stats.py compare` for every Bypass row against every fastsecrets row of the same op.
-  - It exits 10, printing "ask Abe", if Bypass is faster on any pair, or might be (no verdict while its median is
+  - It exits 10, printing "ask the owner", if Bypass is faster on any pair, or might be (no verdict while its median is
     lower).
   - It was tested on the published v0.3 M5 data with fnox as the rival: it flagged `fnox.se-tag-daemon` against
     the chip rows and did not flag `fnox.soft.get1` against `fastsecrets.soft.get1`.

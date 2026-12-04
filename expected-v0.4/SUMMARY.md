@@ -13,7 +13,7 @@ Every edition needs the owner's go before publishing, whatever the result. This 
 
 Verdict counts: B faster 29, no paired comparison 1.
 
-**YES or POSSIBLY: ask Abe before publishing.**
+**YES or POSSIBLY: ask the owner before publishing.**
 - POSSIBLY: bypass.session.get1 (25.37 ms) vs fastsecrets.pwkey.get1 (333.56 ms): no paired comparison (bypass.session.get1 and fastsecrets.pwkey.get1 ran in different passes (fast vs slow); no paired comparison)
 
 ## Every comparison (A = rival row, B = author row)

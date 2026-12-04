@@ -16,7 +16,7 @@
 #   4. when the set is complete: copies the sessions to data/v04/m5 (attempts gzipped, as data/v03), writes
 #      expected-v0.4/ with editions/v0.4/summarize.py, runs editions/v0.4/verify_edition.py, prints the summary.
 #      It writes only data/v04/, expected-v0.4/ and its logs. It never commits, pushes or publishes.
-# Exit: 0 done (the summary says whether Abe must be asked before publishing), 2 preflight, 3 window ended (resumes
+# Exit: 0 done (the summary says whether the owner must be asked before publishing), 2 preflight, 3 window ended (resumes
 # next night), 4 the driver stopped (STOP-REASON), 5 sessions kept < 5 for a kind (cap reached), 6 summary or verify
 # failed, 7 the driver died.
 # Environment overrides: H R COPY_TO STOP_AT (HH:MM) LOG.
@@ -156,7 +156,7 @@ cat "$REPO/expected-v0.4/SUMMARY.md"
 echo "=========================================================="
 [ $vrc -eq 0 ] || { cleanup; fail 6 "verify_edition.py failed (see $H/verify.out)"; }
 if [ $src -eq 10 ]; then
-  say "DONE. DECISION NEEDED: Bypass beats (or may beat) fastsecrets on at least one row; ask Abe before publishing."
+  say "DONE. DECISION NEEDED: Bypass beats (or may beat) fastsecrets on at least one row; ask the owner before publishing."
 else
   say "DONE. Bypass beats fastsecrets on no compared row."
 fi

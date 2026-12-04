@@ -9,7 +9,7 @@ coord.py or cases hashes and mixed editions):
   OUT_DIR/sessions.json       session ids, kind, kept/discarded, coord.py and cases sha256, edition
   OUT_DIR/SUMMARY.md          bad news first, then whether the rival beats the author on any row
 and prints SUMMARY.md. Exit status: 0 if the summary could be made and the rival beats the author on no compared
-row; 10 if the rival beats the author (or might: a pair with no verdict where the rival's median is lower), so Abe
+row; 10 if the rival beats the author (or might: a pair with no verdict where the rival's median is lower), so the owner
 must be asked before publishing; 1 on a broken input.
 "Beats" = stats.py verdict "A faster" with A = the rival row (the protocol's tie rule), ranked or not; an unranked
 row's caveats are printed next to it. A pair that cannot be compared is never printed as "no".
@@ -113,7 +113,7 @@ def main():
     L.append("")
     unresolved = [c for c in comps if c["verdict"] not in ("A faster", "B faster", "tied")]
     if beats or maybe:
-        L.append(f"**YES or POSSIBLY: ask Abe before publishing.**")
+        L.append(f"**YES or POSSIBLY: ask the owner before publishing.**")
         for c in beats:
             L.append(f"- {c['a']} ({c['a_median_ms']:.2f} ms) vs {c['b']} ({c['b_median_ms']:.2f} ms): {c['verdict']} by "
                      f"{-c['median_diff_ms_a_minus_b']:.2f} ms, 95% CI {c['ci95']}" + (f"; caveats: {'; '.join(c['caveats'])}" if c.get("caveats") else ""))
@@ -122,7 +122,7 @@ def main():
             L.append(f"- POSSIBLY: {c['a']} ({am if am is None else f'{am:.2f}'} ms) vs {c['b']} ({bm if bm is None else f'{bm:.2f}'} ms): "
                      f"{c['verdict']}{' (' + c['why'] + ')' if c.get('why') else ''}")
     elif not comps:
-        L.append("**UNKNOWN: no comparison ran. Ask Abe.**")
+        L.append("**UNKNOWN: no comparison ran. Ask the owner.**")
     elif unresolved:
         # A pair the protocol cannot compare (e.g. rows in different passes) is never counted as a win or a tie.
         L.append(f"**NOT SETTLED: no compared row has {rival} faster, but {len(unresolved)} of {len(comps)} pairs have no "
