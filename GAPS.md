@@ -73,6 +73,7 @@ Read this before quoting a number. Ordered by how much it limits a peer. "Verifi
     prove that `data/v03/vps-raw` is what the harness wrote; there is no signature from run time.
 13. **Known product failure:** `fastsecrets.pwkey.get1` fails 0 of 5 on every machine (the product rejects
     `AGE_KEY=/dev/stdin`); it is unranked and excluded from claims.
+    Edition v0.4 (M5, fastsecrets 0.4.1) measures it: 333.56 ms, 0 of 300 failed, unranked (composition).
 14. **Paired comparisons missing by design:** a rival that runs in the slow pass (median over 250 ms) cannot be
     paired with a fast-pass row (`no paired comparison` in the claims files: dotenvx file and npm-node rows,
     pass gpg get5 and cold). README lists them with their medians.
@@ -113,3 +114,22 @@ Read this before quoting a number. Ordered by how much it limits a peer. "Verifi
     context. Their conclusions that matter are restated in PROTOCOL.md; the raw evidence behind the v0.3 par20
     rule (burner experiments) is therefore not independently checkable here.
 19. The round-1 benchmark (different harness, different data) is not shipped.
+
+## Edition v0.4 (M5 only)
+
+20. **The v0.4 sessions ran in the daytime, with the owner using the Mac.** The driver's time gate (23:00 to 08:00)
+    and user-idle gate (600 s) were overridden by the benchmark author (`ASB_ANY_HOUR=1`, `IDLE_MIN=0`, recorded in
+    `editions/v0.4/run/drive-idle.log`). The load gate and the per-round load rule stayed on; 3 of 18 sessions were
+    discarded by the load rule and replaced. Activity below the load limits may have slowed some rounds, for every
+    entrant in the same rounds. A night rerun would show by how much; none has been done.
+21. **Bypass runs with two sandbox exceptions** (PROTOCOL.md v0.4): writes under `/private/tmp/bypass-*` and runs
+    setuid `/bin/ps` outside the sandbox. `ps -E` run that way did not show another process's environment in one
+    test on the M5; that is not a proof.
+22. **One Bypass pair has no paired verdict:** `bypass.session.get1` (25.37 ms) vs `fastsecrets.pwkey.get1`
+    (333.56 ms) ran in different passes. Bypass has the lower median there.
+23. **tmux (Homebrew 3.8) is used in place and not pinned** for the Bypass daemon start (never timed); its sha256 is
+    recorded at prepare time in the run root, which is not shipped. The age 1.4.0 and age-plugin-se 0.3.0 staging
+    of item 5 is scripted for v0.4 (`editions/v0.4/prepare.sh`).
+24. **v0.4 has no claims set and no independent recompute.** `expected-v0.4/` holds stats.py tables and the Bypass
+    vs fastsecrets comparisons; `editions/v0.4/verify_edition.py` re-derives them from the raw data with the same
+    stats.py. The two independent recomputes and the claim checks of `verify.py` cover v0.3.1 only.

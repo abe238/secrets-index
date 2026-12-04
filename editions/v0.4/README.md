@@ -1,32 +1,46 @@
 # Edition v0.4 (M5 only): Bypass joins, fastsecrets 0.4.1
 
-Status on 2026-12-03: **prepared and validated, not run.** No timed session of this edition exists. The sessions
-must run at night under the protocol's gates (`scripts/night-edition.sh`). Nothing here changes the published
-v0.3.1 edition: `harness/`, `expected/`, `data/v03/` and `PROTOCOL.md` are untouched, and `verify.py` still passes
-29 of 29.
+Status on 2026-12-03: **run, verified and published.** 18 sessions ran on the M5 on 2026-12-03 from 11:51 to 15:59
+PT; 15 were kept (main 5 of 7, par20 5 of 6, cold 5 of 5). Results: `expected-v0.4/` (start with
+`expected-v0.4/SUMMARY.md`); raw sessions: `data/v04/m5/`. `python3 editions/v0.4/verify_edition.py` re-derives every
+file in `expected-v0.4/` from the raw data and re-runs `verify.py` for v0.3.1. The published v0.3.1 edition is
+unchanged: `harness/`, `expected/`, `data/v03/` and `verify.py` are untouched. `PROTOCOL.md` changed only by the
+appended v0.4 amendment (below), approved by the benchmark author on 2026-12-03.
 
 ## Read first (bad news and open decisions)
 
-1. **The protocol amendment below is proposed, not applied.** Bypass runs only with two per-entrant sandbox
-   exceptions. Without them, every Bypass request fails inside the bench sandbox. Abe decides whether this edition
-   may publish with them.
-2. **The 8 `fastsecrets.soft-nodefault.*` rows are dropped.** They ran a `--no-default-features` build, and the
+1. **The sessions ran in the daytime, with the owner using the Mac.** The documented driver gates are local time
+   23:00 to 08:00 and at least 600 s of user idle time (`RERUN.md`, `harness/drive-idle.sh`). For this run the
+   benchmark author chose to override both: `ASB_ANY_HOUR=1` and `IDLE_MIN=0` (commit `a3fd554`; the driver's start
+   line records `idle_min=0 any_hour=1`, see `run/drive-idle.log`). The load gate (1-minute load below cores/2 - 2
+   to start a session) and the protocol's load rule for every round stayed on. The load rule discarded 3 sessions
+   (main seeds 23 and 25: 22 and 32 of 360 rounds over; par20 seed 24: 20 of 300 rounds over), and the driver
+   replaced them with new seeds. Of the kept sessions, one (main seed 26) had 4 of 360 rounds over, under the 5%
+   limit; the others had 0. Activity on the Mac below those limits can still have slowed some rounds, and it does
+   so for every entrant in the same rounds. The v0.3.1 M5 sessions ran at night (session starts 01:58 to 04:33 PT on 2026-12-02)
+   under the default gates.
+2. **One pair has no verdict, and there Bypass has the lower median.** `bypass.session.get1` (25.37 ms) vs
+   `fastsecrets.pwkey.get1` (333.56 ms): the two rows ran in different passes (the pwkey row is over 250 ms, so it
+   runs in the slow pass), so there is no paired comparison. On the median, Bypass is faster there. In the other
+   29 of 30 Bypass vs fastsecrets comparisons, fastsecrets is faster (`expected-v0.4/SUMMARY.md`).
+3. **Bypass runs with two per-entrant sandbox exceptions** (the amendment below). Without them, every Bypass request
+   fails inside the bench sandbox. The exceptions are recorded in every main and par20 `session.json`
+   (`sandbox_exceptions`); the cold sessions have no Bypass row and record none.
+4. **The 8 `fastsecrets.soft-nodefault.*` rows are dropped.** They ran a `--no-default-features` build, and the
    0.4.1 release ships only the default build. These were the author's fastest software rows (2.13 ms get1 in
-   v0.3.1). Dropping them hurts the author, not a rival. If Abe wants them back, they need a build that is not a
-   release artifact.
-3. **`fastsecrets.pwkey.get1` now passes (5/5, 378 ms and 463 ms medians in two validates).** It failed in every
-   v0.3.1 session because the 0.3.1 product rejected `AGE_KEY=/dev/stdin`. So the author now has a measured
-   passphrase-wrapped row. `analysis/FAIRNESS.md` M5 expected that row to lose to `psst.password.get1` (17 ms) and
-   `gopass.age-agent.get1` (8.3 ms). It is a composition, so it is unranked, but it will show in the tables.
-4. **Bypass's three read rows (get1, get5, get1big) and par20 are labeled compositions, so they are never ranked.**
+   v0.3.1). Dropping them hurts the author, not a rival.
+5. **`fastsecrets.pwkey.get1` is now measured: 333.56 ms, 0 of 300 failed.** It failed validation in every v0.3.1
+   session because the 0.3.1 product rejected `AGE_KEY=/dev/stdin`. It is a composition, so it is unranked. As
+   `analysis/FAIRNESS.md` expected, it is far slower than the other passphrase-wrapped rows on this machine:
+   `psst.password.get1` 16.90 ms and `gopass.age-agent.get1` 8.18 ms.
+6. **Bypass's three read rows (get1, get5, get1big) and par20 are labeled compositions, so they are never ranked.**
    Bypass has no read command. A value reaches stdout only through a second program (`/usr/bin/printenv`, or
    `/usr/bin/env` for get5) that `bypass run` launches. `run1` and `run5` are Bypass's own operation and are
    ranked like any other row.
-5. **tmux is used in place from Homebrew (3.8) and is not pinned.** It drives the TUI at daemon start only, and is
+7. **tmux is used in place from Homebrew (3.8) and is not pinned.** It drives the TUI at daemon start only, and is
    never timed. Its sha256 is recorded in `RUNROOT/tools/bypass/BUILD` at prepare time.
-6. **Run-time limits:** `/private/tmp` does not survive a reboot. After a reboot, the night runner exits 2 with
-   that reason until `editions/v0.4/prepare.sh` is run again. Session results are copied after each session to
-   `~/secrets-index-runs/v0.4/results-copy`.
+8. **Run-time limits:** `/private/tmp` does not survive a reboot. After a reboot, the night runner exits 2 with
+   that reason until `editions/v0.4/prepare.sh` is run again.
 
 ## How an edition works
 
@@ -42,7 +56,7 @@ v0.3.1 edition: `harness/`, `expected/`, `data/v03/` and `PROTOCOL.md` are untou
 |---|---|---|
 | `coord.py` | `8120609db0d7a98a2505bd7de267518d14065bd588750934cf80574ae134c5b0` | `harness/coord.py` plus per-entrant sandbox exceptions, `edition` and `sandbox_exceptions` in session.json, `HARNESS_VERSION` 0.4.0. For an entrant that declares no exception, the profile is byte-identical. |
 | `stats.py` | `c1fb7df20cc538998ea4bce8dcc9cd8db5f5476a35dd825278d79b14416ed24c` | byte-identical to `harness/stats.py` |
-| `drive-idle.sh` | `af524180814dbcec35da66856a7342853fab8d5f7a858bc8c709dddaf11b06ad` | `harness/drive-idle.sh` with only the session label (`<M>-v04-<kind>`) and the default H and R changed |
+| `drive-idle.sh` | `7a9d1d063faeda09c1a7328b2ffed7d1fe93a14366694f9644638b34606ea3f3` | `harness/drive-idle.sh` with the session label (`<M>-v04-<kind>`) and the default H and R changed, plus the `ASB_ANY_HOUR=1` override (commit `a3fd554`; used for this run) |
 | `edition_cases.py` | `7251d743dee10ab1f91b76fbbbba3c22481ea09f476f0c40661ec25051c55584` | new |
 | `cases-mac.json` (made by prepare.sh) | `71373b85598a70258b2d3939f61d3540c462831602d177914e40418dd5d77c0e` | see below |
 
@@ -98,9 +112,10 @@ Not possible, with reasons (recorded in the cases file's `skipped`):
 - **Scale shapes (s500, s5000, scope5):** possible (one vault per shape, opened in the same TUI), but not built in
   this edition.
 
-## Proposed protocol amendment (NOT applied to PROTOCOL.md; needs Abe's approval)
+## Protocol amendment (approved 2026-12-03, appended to PROTOCOL.md's change log)
 
-Proposed text, to append to PROTOCOL.md's change log:
+The text as proposed before the run. It was approved unedited and appended to PROTOCOL.md under "v0.4 (approved
+2026-12-03 ...)":
 
 > ### v0.4 (proposed 2026-12-03; edition v0.4, M5 only)
 >
@@ -199,5 +214,7 @@ are ever on screen). Every request in this script runs `/usr/bin/true`.
 
 - Total: about 160 min of session time, so about **2 h 45 min** of wall time if every gate passes from 23:00.
 - That fits one 23:00 to 08:00 window, with about 6 h of slack for gate waits (user idle 600 s, load).
+- Actual run (2026-12-03, daytime, see "Read first" 1): 11:51 to 15:59 PT, 4 h 8 min for 18 sessions, 3 of them
+  discarded by the load rule and replaced.
 - The preflight validate adds about 1 min before the driver starts. `verify_edition.py` adds about 5 min at the
   end (it re-runs `verify.py`).

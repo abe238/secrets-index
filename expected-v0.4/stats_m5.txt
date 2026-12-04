@@ -1,0 +1,216 @@
+DISCARDED sessions (load rule): 20261203T133206-seed23-m5-v04-main, 20261203T143405-seed24-m5-v04-par20, 20261203T144748-seed25-m5-v04-main
+
+== cold
+case                                              med   min..max sess      p90      p99      fail key at rest                resident rank
+fastsecrets.soft.cold [author]                   3.37      3.12..3.70     3.91     5.10    0/1500 plaintext file             none     yes
+fnox.soft.cold                                   6.53      6.25..7.35     7.60     9.93    0/1500 plaintext file             none     yes
+fastsecrets.se-tag.cold [author]                 9.15      8.86..9.55     9.88    11.95    0/1500 Secure Enclave no prompt   none     yes
+fnox.se-tag.cold                                17.75    17.12..19.06    19.62    23.72    0/1500 Secure Enclave no prompt   none     yes
+fnox.soft-daemon.cold                           62.09    61.62..63.48    63.89    67.45    0/1500 plaintext file             daemon   yes
+fnox.se-tag-daemon.cold                         74.11    72.99..75.73    76.23    81.33    0/1500 Secure Enclave no prompt   daemon   yes
+pass.gpg.cold                                  394.05  381.68..519.53   517.13   646.52     0/300 plaintext file             agent    yes
+
+== dump
+case                                              med   min..max sess      p90      p99      fail key at rest                resident rank
+age.soft.dump                                    3.74      3.63..4.47     5.45     7.91    0/1500 plaintext file             none     yes
+rage.soft.dump                                   5.27      5.09..6.03     7.08    10.31    0/1500 plaintext file             none     yes
+vault.http.dump                                  5.75      5.64..6.78     7.85    12.79    0/1500 server                     server   yes
+openbao.http.dump                                5.82      5.64..6.74     7.96    11.62    0/1500 server                     server   yes
+fnox.se-tag-daemon.dump                          7.98      7.81..9.49    11.33    15.77    0/1500 Secure Enclave no prompt   daemon   yes
+fnox.soft-daemon.dump                            8.09      7.90..9.43    11.52    16.37    0/1500 plaintext file             daemon   yes
+fnox.soft.dump                                  10.09     9.96..11.77    15.49    21.95    0/1500 plaintext file             none     yes
+sops.soft.dump                                  12.60    12.29..15.40    18.76    26.06    0/1500 plaintext file             none     yes
+age.se-p256tag.dump                             16.10    15.89..17.92    20.68    28.54    0/1500 Secure Enclave no prompt   none     yes
+age.se-tag.dump                                 16.13    15.87..18.50    20.51    28.74    0/1500 Secure Enclave no prompt   none     yes
+rage.se-tagv2.dump                              16.22    15.94..17.88    20.48    28.43    0/1500 Secure Enclave no prompt   none     yes
+age.se-tagv2.dump                               16.27    15.99..18.43    20.51    28.81    0/1500 Secure Enclave no prompt   none     yes
+rage.se-p256tag.dump                            16.28    15.84..18.21    20.30    27.60    0/1500 Secure Enclave no prompt   none     yes
+secretspec.sops.dump                            18.44    18.20..22.10    27.72    37.88    0/1500 plaintext file             none     yes
+psst.password.dump                              18.48    18.24..22.36    28.20    38.55    0/1500 passphrase-wrapped         none     yes
+sops.se-tag.dump                                25.15    24.93..28.98    34.43    45.76    0/1500 Secure Enclave no prompt   none     yes
+sops.se-tagv2.dump                              25.27    24.87..29.46    34.10    44.52    0/1500 Secure Enclave no prompt   none     yes
+varlock.file.dump                               28.76    28.59..36.57    45.20    66.03    0/1500 plaintext file             none     yes
+vault.kv2-cli.dump                              42.95    42.18..50.96    62.43    86.21    0/1500 server                     server   yes
+openbao.kv2-cli.dump                            66.95    66.63..82.78   106.64   138.35    0/1500 server                     server   yes
+age.pwkey.dump                                 343.84  327.17..374.61   391.93   588.97     0/300 passphrase-wrapped         none     no: composition
+dotenvx.file.dump                              443.31  428.73..493.63   536.02   803.39     0/300 plaintext file             none     yes
+fnox.se-tag.dump                               541.31  538.42..582.21   606.74   791.55     0/300 Secure Enclave no prompt   none     yes
+fnox.se-tagv2.dump                             542.79  538.28..590.46   619.29   746.72     0/300 Secure Enclave no prompt   none     yes
+
+== floor
+case                                              med   min..max sess      p90      p99      fail key at rest                resident rank
+floor.true.floor                                 0.99      0.94..1.15     1.42     2.32    0/1500 plaintext file             none     no: floor (reference)
+floor.child.floor                                1.51      1.48..1.82     2.16     3.26    0/1500 plaintext file             none     no: floor (reference)
+floor.bash.floor                                 2.38      2.28..2.63     3.02     4.47    0/1500 plaintext file             none     no: floor (reference)
+floor.sh.floor                                   3.43      3.37..4.04     4.80     7.36    0/1500 plaintext file             none     no: floor (reference)
+
+== get1
+case                                              med   min..max sess      p90      p99      fail key at rest                resident rank
+fastsecrets.soft.get1 [author]                   3.20      3.11..3.75     4.74     6.67    0/1500 plaintext file             none     yes
+fastsecrets.soft.get1.scope5 [author]            3.28      3.17..3.90     4.86     7.47    0/1500 plaintext file             none     yes
+fastsecrets.soft.get1.s500 [author]              3.33      3.25..3.92     5.00     6.95    0/1500 plaintext file             none     yes
+fastsecrets.soft.get1.s5000 [author]             4.58      4.46..5.53     7.06    10.07    0/1500 plaintext file             none     yes
+secretspec.dotenv-plaintext.get1                 5.08      4.94..5.73     7.17     9.68    0/1500 plaintext file             none     yes
+security.keychain-file.get1                      6.47      6.39..7.54     8.91    12.75    0/1500 OS keychain                daemon   yes
+fnox.soft.get1                                   6.53      6.37..7.83     9.70    13.25    0/1500 plaintext file             none     yes
+fnox.soft.get1.scope5                            6.73      6.55..8.02     9.83    13.66    0/1500 plaintext file             none     yes
+fnox.se-tag-daemon.get1                          7.84      7.63..9.15    11.14    16.11    0/1500 Secure Enclave no prompt   daemon   yes
+fnox.soft-daemon.get1                            7.89      7.69..9.07    11.21    16.47    0/1500 plaintext file             daemon   yes
+fnox.soft.get1.s500                              8.06      7.86..9.29    12.02    16.10    0/1500 plaintext file             none     yes
+gopass.age-agent.get1                            8.18      8.04..9.86    12.51    17.74    0/1500 passphrase-wrapped         agent    yes
+age.soft-sed.get1                                8.35      8.11..9.95    11.78    16.19    0/1500 plaintext file             none     no: composition
+fastsecrets.se-p256tag.get1 [author]             8.98      8.84..9.84    11.03    14.54    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-tag.get1 [author]                 8.98     8.86..10.07    11.15    14.50    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-tagv2.get1 [author]               9.06      8.86..9.88    11.15    14.23    0/1500 Secure Enclave no prompt   none     yes
+sops.soft.get1                                  12.64    12.38..16.02    19.27    26.09    0/1500 plaintext file             none     yes
+psst.password.get1                              16.90    16.68..20.93    25.53    34.49    0/1500 passphrase-wrapped         none     yes
+fnox.se-tagv2.get1                              17.64    17.43..20.25    23.30    31.18    0/1500 Secure Enclave no prompt   none     yes
+fnox.se-tag.get1                                17.74    17.42..20.17    23.25    32.53    0/1500 Secure Enclave no prompt   none     yes
+secretspec.sops.get1                            18.23    17.74..22.14    26.95    36.13    0/1500 plaintext file             none     yes
+varlock.file.get1                               21.87    21.51..26.65    32.96    47.87    0/1500 plaintext file             none     yes
+fnox.soft.get1.s5000                            22.77    22.41..27.15    35.63    47.01    0/1500 plaintext file             none     yes
+sops.se-tagv2.get1                              25.18    24.92..30.13    34.67    48.21    0/1500 Secure Enclave no prompt   none     yes
+sops.se-tag.get1                                25.22    24.88..29.47    34.12    45.79    0/1500 Secure Enclave no prompt   none     yes
+bypass.session.get1                             25.37    24.56..29.98    37.55    52.39    0/1500 passphrase-wrapped         daemon   no: composition
+passage.soft.get1                               28.71    28.13..34.10    40.53    57.46    0/1500 plaintext file             none     yes
+secrets-bash.soft.get1 [author]                 31.66    30.95..36.75    41.53    59.41    0/1500 plaintext file             none     yes
+secrets-bash.keychain-cache.get1 [author]       39.97    38.72..47.05    53.49    83.08    0/1500 OS keychain                none     yes
+pass.gpg.get1                                   40.97    39.93..48.04    58.68   217.12    0/1500 plaintext file             agent    yes
+vault.kv1-read.get1                             42.45    41.73..52.56    62.33    84.32    0/1500 server                     server   yes
+vault.kv2-cli.get1                              42.74    41.98..54.28    64.30    88.46    0/1500 server                     server   yes
+openbao.kv1-read.get1                           66.60    66.13..86.66   106.20   137.49    0/1500 server                     server   yes
+openbao.kv2-cli.get1                            66.80    66.42..83.69   106.78   137.57    0/1500 server                     server   yes
+gopass.age-noagent.get1                        329.95  317.36..364.62   385.10   618.23     0/300 passphrase-wrapped         none     yes
+fastsecrets.pwkey.get1 [author]                333.56  327.08..373.93   389.95   611.25     0/300 passphrase-wrapped         none     no: composition
+dotenvx.file.get1                              444.18  428.65..495.61   522.62   900.66     0/300 plaintext file             none     yes
+dotenvx.npm-node.get1                          511.97  498.73..570.38   609.73  1023.03     0/300 plaintext file             none     yes
+
+== get1big
+case                                              med   min..max sess      p90      p99      fail key at rest                resident rank
+fastsecrets.soft.get1big [author]                3.24      3.12..3.78     4.82     7.42    0/1500 plaintext file             none     yes
+fnox.soft.get1big                                6.58      6.47..8.02     9.90    14.12    0/1500 plaintext file             none     yes
+fnox.se-tag-daemon.get1big                       7.88      7.67..8.99    11.27    15.46    0/1500 Secure Enclave no prompt   daemon   yes
+fnox.soft-daemon.get1big                         7.95      7.72..9.17    11.25    16.11    0/1500 plaintext file             daemon   yes
+gopass.age-agent.get1big                         8.35     8.11..10.37    12.44    18.09    0/1500 passphrase-wrapped         agent    yes
+fastsecrets.se-p256tag.get1big [author]          9.01      8.85..9.94    11.15    14.88    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-tag.get1big [author]              9.04     8.83..10.13    11.26    14.81    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-tagv2.get1big [author]            9.05      8.88..9.97    11.28    14.49    0/1500 Secure Enclave no prompt   none     yes
+sops.soft.get1big                               12.63    12.35..15.50    19.15    25.75    0/1500 plaintext file             none     yes
+fnox.se-tag.get1big                             17.75    17.39..20.37    23.12    31.13    0/1500 Secure Enclave no prompt   none     yes
+fnox.se-tagv2.get1big                           17.77    17.45..19.93    23.22    30.90    0/1500 Secure Enclave no prompt   none     yes
+sops.se-tag.get1big                             25.14    24.89..29.19    34.47    46.61    0/1500 Secure Enclave no prompt   none     yes
+sops.se-tagv2.get1big                           25.21    24.81..28.81    33.87    45.16    0/1500 Secure Enclave no prompt   none     yes
+bypass.session.get1big                          25.26    24.55..30.87    38.17    55.92    0/1500 passphrase-wrapped         daemon   no: composition
+secrets-bash.soft.get1big [author]              32.25    31.08..37.33    41.60    62.58    0/1500 plaintext file             none     yes
+
+== get5
+case                                              med   min..max sess      p90      p99      fail key at rest                resident rank
+fastsecrets.soft.get5 [author]                   3.25      3.10..3.83     4.71     7.26    0/1500 plaintext file             none     yes
+fnox.soft.get5                                   6.94      6.70..8.04    10.17    14.22    0/1500 plaintext file             none     yes
+fnox.se-tag-daemon.get5                          7.86      7.72..8.97    11.17    16.10    0/1500 Secure Enclave no prompt   daemon   yes
+fnox.soft-daemon.get5                            7.90      7.79..9.46    11.30    15.89    0/1500 plaintext file             daemon   yes
+fastsecrets.se-tag.get5 [author]                 9.00     8.84..10.21    11.05    14.44    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-p256tag.get5 [author]             9.01     8.84..10.01    11.18    14.59    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-tagv2.get5 [author]               9.07      8.93..9.89    11.09    15.02    0/1500 Secure Enclave no prompt   none     yes
+bypass.session.get5                             25.26    24.67..31.35    38.66    55.79    0/1500 passphrase-wrapped         daemon   no: composition
+gopass.age-agent.get5                           47.82    46.94..60.56    71.83   103.45    0/1500 passphrase-wrapped         agent    no: composition
+fnox.se-tagv2.get5                              61.04    60.26..70.28    75.98    99.67    0/1500 Secure Enclave no prompt   none     yes
+fnox.se-tag.get5                                61.09    60.02..69.23    76.56   105.52    0/1500 Secure Enclave no prompt   none     yes
+passage.soft.get5                              149.41  146.84..182.39   211.40   337.76    0/1500 plaintext file             none     no: composition
+secrets-bash.soft.get5 [author]                162.38  159.84..193.85   215.19   348.31    0/1500 plaintext file             none     no: composition
+pass.gpg.get5                                  208.97  205.09..276.36   317.28   744.78    0/1500 plaintext file             agent    no: composition
+
+== miss
+case                                              med   min..max sess      p90      p99      fail key at rest                resident rank
+fastsecrets.se-tag.miss [author]                 3.05      2.97..3.57     4.47     6.24    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-p256tag.miss [author]             3.06      2.93..3.60     4.44     6.59    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-tagv2.miss [author]               3.07      2.94..3.56     4.46     6.59    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.soft.miss [author]                   3.07      2.92..3.64     4.52     6.67    0/1500 plaintext file             none     yes
+fnox.se-tag.miss                                 6.36      6.20..7.66     9.41    13.26    0/1500 Secure Enclave no prompt   none     yes
+fnox.se-tag-daemon.miss                          6.39      6.22..7.64     9.49    13.03    0/1500 Secure Enclave no prompt   daemon   yes
+fnox.se-tagv2.miss                               6.41      6.26..7.57     9.57    13.48    0/1500 Secure Enclave no prompt   none     yes
+fnox.soft.miss                                   6.42      6.25..7.72     9.58    13.40    0/1500 plaintext file             none     yes
+fnox.soft-daemon.miss                            6.44      6.26..7.71     9.55    13.06    0/1500 plaintext file             daemon   yes
+gopass.age-agent.miss                            8.00      7.79..9.82    11.87    17.53    0/1500 passphrase-wrapped         agent    yes
+security.keychain-file.miss                      8.06      7.84..9.64    11.46    15.98    0/1500 OS keychain                daemon   yes
+sops.soft.miss                                  12.56    12.38..15.38    18.77    26.03    0/1500 plaintext file             none     yes
+passage.soft.miss                               17.34    16.66..20.78    24.25    34.30    0/1500 plaintext file             none     yes
+secrets-bash.soft.miss [author]                 20.21    19.52..23.14    26.10    37.56    0/1500 plaintext file             none     yes
+sops.se-tag.miss                                25.14    24.94..28.96    33.78    46.09    0/1500 Secure Enclave no prompt   none     yes
+sops.se-tagv2.miss                              25.23    24.87..29.31    34.25    46.29    0/1500 Secure Enclave no prompt   none     yes
+vault.kv1-read.miss                             42.43    41.66..52.83    62.52    85.22    0/1500 server                     server   yes
+openbao.kv1-read.miss                           66.58    66.22..85.79   105.38   137.76    0/1500 server                     server   yes
+
+== par20
+case                                              med   min..max sess      p90      p99      fail key at rest                resident rank
+fastsecrets.soft.par20 [author]                  8.58     7.53..10.05    18.69    35.43    0/1500 plaintext file             none     yes
+fnox.soft.par20                                 16.75    14.19..19.93    31.57    66.21    0/1500 plaintext file             none     yes
+fnox.se-tag-daemon.par20                        19.74    17.31..23.06    32.90    73.90    0/1500 Secure Enclave no prompt   daemon   yes
+fnox.soft-daemon.par20                          20.33    17.42..23.27    38.62    76.58    0/1500 plaintext file             daemon   yes
+security.keychain-file.par20                    28.17    22.00..32.80    43.13    73.69    0/1500 OS keychain                daemon   yes
+fastsecrets.se-tag.par20 [author]               93.65    92.39..95.27    97.56   109.74    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-p256tag.par20 [author]           93.78    92.48..95.45    98.30   109.01    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-tagv2.par20 [author]             94.01    92.79..95.62    98.15   111.60    0/1500 Secure Enclave no prompt   none     yes
+fnox.se-tagv2.par20                            120.97  116.77..126.77   156.38   198.66    0/1500 Secure Enclave no prompt   none     yes
+fnox.se-tag.par20                              121.00  117.04..126.84   160.38   199.82    0/1500 Secure Enclave no prompt   none     yes
+bypass.session.par20                           183.44  153.34..258.15   323.53   431.37    0/1500 passphrase-wrapped         daemon   no: composition
+
+== run1
+case                                              med   min..max sess      p90      p99      fail key at rest                resident rank
+fastsecrets.soft.run1 [author]                   4.65      4.47..5.71     7.09    10.34    0/1500 plaintext file             none     yes
+fnox.soft.run1                                   8.22     8.00..10.04    12.10    16.97    0/1500 plaintext file             none     yes
+fnox.soft-daemon.run1                            9.48     9.22..11.04    13.51    18.74    0/1500 plaintext file             daemon   yes
+fnox.se-tag-daemon.run1                          9.48     9.18..11.02    13.56    18.94    0/1500 Secure Enclave no prompt   daemon   yes
+fastsecrets.soft-shcomp.run1 [author]            9.55     9.29..11.40    13.71    19.70    0/1500 plaintext file             none     no: composition
+fastsecrets.se-p256tag.run1 [author]            10.51    10.40..11.79    13.45    18.24    0/1500 Secure Enclave no prompt   none     yes
+gopass.age-agent.run1                           10.54    10.32..13.10    15.86    22.53    0/1500 passphrase-wrapped         agent    yes
+fastsecrets.se-tag.run1 [author]                10.56    10.37..11.73    13.25    17.79    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-tagv2.run1 [author]              10.62    10.34..11.79    13.40    17.90    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-tag-shcomp.run1 [author]         15.47    15.07..17.83    20.36    27.77    0/1500 Secure Enclave no prompt   none     no: composition
+sops.soft.run1                                  17.36    17.05..20.72    24.99    34.13    0/1500 plaintext file             none     yes
+psst.password.run1                              19.31    19.04..22.72    28.78    39.88    0/1500 passphrase-wrapped         none     yes
+fnox.se-tag.run1                                19.38    19.09..21.93    25.14    34.24    0/1500 Secure Enclave no prompt   none     yes
+fnox.se-tagv2.run1                              19.45    19.10..22.89    25.41    34.53    0/1500 Secure Enclave no prompt   none     yes
+secretspec.sops.run1                            19.86    19.47..24.02    28.62    40.30    0/1500 plaintext file             none     yes
+varlock.file.run1                               24.90    24.49..30.42    37.82    59.19    0/1500 plaintext file             none     yes
+bypass.session.run1                             25.86    24.95..31.64    38.14    57.40    0/1500 passphrase-wrapped         daemon   yes
+sops.se-tag.run1                                29.54    29.13..35.02    40.90    54.23    0/1500 Secure Enclave no prompt   none     yes
+sops.se-tagv2.run1                              29.73    29.15..35.63    41.14    59.19    0/1500 Secure Enclave no prompt   none     yes
+secrets-bash.soft.run1 [author]                 45.13    44.29..52.52    58.27    88.58    0/1500 plaintext file             none     yes
+dotenvx.file.run1                              129.34  128.50..173.14   209.43   281.54    0/1500 plaintext file             none     yes
+
+== run1-masked
+case                                              med   min..max sess      p90      p99      fail key at rest                resident rank
+fastsecrets.soft.run1-masked [author]            5.75      5.57..6.60     8.38    11.98    0/1500 plaintext file             none     yes
+fnox.soft.run1-masked                            8.24     7.96..10.36    12.15    17.20    0/1500 plaintext file             none     yes
+fnox.se-tag-daemon.run1-masked                   9.52     9.26..11.22    13.44    19.16    0/1500 Secure Enclave no prompt   daemon   yes
+fnox.soft-daemon.run1-masked                     9.56     9.26..11.45    13.79    19.59    0/1500 plaintext file             daemon   yes
+fastsecrets.se-tag.run1-masked [author]         11.73    11.45..13.18    15.04    19.21    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-tagv2.run1-masked [author]       11.74    11.49..13.31    14.84    19.48    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-p256tag.run1-masked [author]     11.76    11.45..13.26    14.87    20.03    0/1500 Secure Enclave no prompt   none     yes
+fnox.se-tagv2.run1-masked                       19.40    19.16..22.40    25.39    35.01    0/1500 Secure Enclave no prompt   none     yes
+fnox.se-tag.run1-masked                         19.41    19.07..21.81    25.22    36.72    0/1500 Secure Enclave no prompt   none     yes
+psst.password.run1-masked                       19.77    19.50..23.26    29.70    41.33    0/1500 passphrase-wrapped         none     yes
+varlock.file.run1-masked                        25.10    24.61..29.67    37.48    53.38    0/1500 plaintext file             none     yes
+secrets-bash.soft.run1-masked [author]          50.06    48.93..57.23    66.01    95.19    0/1500 plaintext file             none     yes
+dotenvx.file.run1-masked                       129.97  129.01..169.35   209.51   281.43    0/1500 plaintext file             none     yes
+
+== run5
+case                                              med   min..max sess      p90      p99      fail key at rest                resident rank
+fastsecrets.soft.run5 [author]                   4.67      4.45..5.55     6.99    10.11    0/1500 plaintext file             none     yes
+fnox.soft.run5                                   8.52     8.28..10.57    12.74    18.97    0/1500 plaintext file             none     yes
+fnox.se-tag-daemon.run5                          9.50     9.28..11.55    13.90    18.90    0/1500 Secure Enclave no prompt   daemon   yes
+fnox.soft-daemon.run5                            9.54     9.31..11.45    13.66    18.65    0/1500 plaintext file             daemon   yes
+fastsecrets.se-tag.run5 [author]                10.52    10.33..12.00    13.40    17.81    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-tagv2.run5 [author]              10.63    10.38..11.89    13.56    18.04    0/1500 Secure Enclave no prompt   none     yes
+fastsecrets.se-p256tag.run5 [author]            10.65    10.34..12.05    13.43    17.70    0/1500 Secure Enclave no prompt   none     yes
+bypass.session.run5                             25.75    25.14..30.94    38.16    55.59    0/1500 passphrase-wrapped         daemon   yes
+fnox.se-tag.run5                                62.63    61.83..70.57    78.52   110.50    0/1500 Secure Enclave no prompt   none     yes
+fnox.se-tagv2.run5                              62.99    61.90..71.79    78.09   112.28    0/1500 Secure Enclave no prompt   none     yes
+secrets-bash.soft.run5 [author]                172.54  168.75..206.66   224.17   342.40    0/1500 plaintext file             none     yes
+
+== wrongkey
+case                                              med   min..max sess      p90      p99      fail key at rest                resident rank
+fastsecrets.soft.wrongkey [author]               3.03      2.93..3.52     4.36     6.63    0/1500 plaintext file             none     yes
+fastsecrets.se-tag.wrongkey [author]             3.04      2.91..3.67     4.52     6.92    0/1500 Secure Enclave no prompt   none     yes
+age.soft.wrongkey                                3.70      3.60..4.50     5.45     8.09    0/1500 plaintext file             none     yes
