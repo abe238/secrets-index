@@ -1,9 +1,9 @@
 # Keep the Hugging Face Space (https://huggingface.co/spaces/abe238/secrets-index) identical to the live site,
-# except the abediaz.ai nav bar and footer row, which only the live site shows.
+# except for scripts/hf-space-html.py: no abediaz.ai nav, and off-site links open in a new tab (the Space iframe cannot leave itself).
 #
 # After every GitHub Pages deploy (a push to gh-pages that Pages built), this:
 #   1. builds the site from main with scripts/build-site.sh --hf
-#   2. fails if that build is not the deployed site (gh-pages minus CNAME, .nojekyll and the abediaz.ai nav)
+#   2. fails if that build is not the deployed site (gh-pages minus CNAME and .nojekyll, run through scripts/hf-space-html.py)
 #   3. pushes the same files to the Space, deleting any the site no longer has
 #   4. downloads every Space file again and fails on any byte that differs
 #
@@ -26,7 +26,7 @@ on:
     paths:
       - .github/workflows/hf-space-sync.yml
       - scripts/sync-hf-space.py
-      - scripts/strip-abe-net.py
+      - scripts/hf-space-html.py
       - scripts/build-site.sh
 
 permissions:
@@ -62,7 +62,7 @@ jobs:
           git fetch --no-tags --depth=1 origin gh-pages
           mkdir "$RUNNER_TEMP/live"
           git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/live"
-          python -I scripts/strip-abe-net.py "$RUNNER_TEMP/live"
+          python -I scripts/hf-space-html.py "$RUNNER_TEMP/live"
           echo "deployed: $(git log -1 --format='%h %s' FETCH_HEAD)"
           if ! diff -r -x CNAME -x .nojekyll -x README.md "$RUNNER_TEMP/site" "$RUNNER_TEMP/live"; then
             echo "::error::The site built from main is not what gh-pages serves. Deploy main first (or fix main); the Space was not touched."

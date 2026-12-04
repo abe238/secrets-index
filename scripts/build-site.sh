@@ -2,7 +2,7 @@
 # Copy the static leaderboard (site/) into OUT_DIR, ready to serve.
 #   scripts/build-site.sh OUT_DIR          GitHub Pages: adds CNAME (secrets-index.abediaz.ai) and .nojekyll
 #   scripts/build-site.sh OUT_DIR --hf     Hugging Face static Space: adds README.md with Space frontmatter, no CNAME,
-#                                          and leaves out the abediaz.ai nav bar and footer row
+#                                          leaves out the abediaz.ai nav and opens off-site links in a new tab
 # Refuses to run if site/data is stale against expected/ (scripts/build-index-data.py --check).
 set -euo pipefail
 
@@ -23,7 +23,7 @@ mkdir -p "$OUT"
 cp -R "$REPO/site/." "$OUT/"
 
 if [ "$HF" -eq 1 ]; then
-  python3 -I "$REPO/scripts/strip-abe-net.py" "$OUT"
+  python3 -I "$REPO/scripts/hf-space-html.py" "$OUT"
   cat > "$OUT/README.md" <<'EOF'
 ---
 title: secrets-index
