@@ -9,17 +9,18 @@
   var keepAnchor = false;
   var layers = { p90: true, p99: true, unranked: true };
   var MODE_SECTIONS = {
-    software: ["soft", "soft-vs-keychain", "soft-vs-other", "bypass"],
-    chip: ["chip", "chip-vs-cache", "anchor", "bypass"],
-    keychain: ["soft-vs-keychain"],
-    other: ["soft-vs-other", "bypass"],
+    software: ["soft", "soft-vs-keychain", "soft-vs-other", "bypass", "v05-software"],
+    chip: ["chip", "chip-vs-cache", "anchor", "bypass", "v05-chip"],
+    keychain: ["soft-vs-keychain", "v05-keychain"],
+    other: ["soft-vs-other", "bypass", "v05-other"],
     floor: []
   };
   /* Neutral two-letter monograms (no logos: their licenses vary). Listed explicitly so no two tools share one. */
   var MONO = {
     age: "AG", bw: "BW", bypass: "BY", dotenvx: "DX", fastsecrets: "FS", fnox: "FN", "fnox-lite": "FL", gopass: "GP", keepassxc: "KP",
     openbao: "OB", pass: "PA", passage: "PG", psst: "PT", rage: "RA", rbw: "RB", "secrets-bash": "SB", secretspec: "SP",
-    security: "SC", sops: "SO", varlock: "VL", vault: "VT", floor: "--"
+    security: "SC", sops: "SO", varlock: "VL", vault: "VT", floor: "--",
+    dopbase: "DB", envchain: "EC", envio: "EV", kdbx: "KD", keypaste: "KT", kyvault: "KV", mise: "MI", tene: "TN"
   };
   /* Each entrant's own home: the project the benchmark installs. secrets-bash has no public home; security ships with macOS. */
   var HOME = {
@@ -31,6 +32,10 @@
     varlock: "https://github.com/dmno-dev/varlock", psst: "https://www.npmjs.com/package/psst-cli",
     keepassxc: "https://github.com/keepassxreboot/keepassxc", rbw: "https://github.com/doy/rbw",
     bw: "https://github.com/bitwarden/clients", bypass: "https://github.com/yaroshevych/bypass",
+    dopbase: "https://github.com/dophq/dopbase", envchain: "https://github.com/sorah/envchain",
+    envio: "https://github.com/humblepenguinn/envio", kdbx: "https://github.com/daxartio/kdbx",
+    keypaste: "https://github.com/notinferred/keypaste", kyvault: "https://github.com/webkubor/kyvault",
+    mise: "https://github.com/jdx/mise", tene: "https://github.com/tene-ai/tene",
     fastsecrets: "https://fastsecrets.abediaz.ai"
   };
   var FS_GITHUB = "https://github.com/abe238/fastsecrets";
@@ -609,7 +614,8 @@
     var label = {}; D.sections.forEach(function (s) { label[s.id] = s.label; });
     var ed = edFor(state.machine);
     var cs = D.comparisons.filter(function (c) { return c.machine === state.machine && c.edition === ed && c.op === state.op && (!secs || secs.indexOf(c.section) >= 0); });
-    $("#cmp-note").textContent = ed === "v0.3.1" ? CMP_NOTE_V031 :
+    $("#cmp-note").textContent = ed === "v0.3.1" ? CMP_NOTE_V031 : ed !== "v0.4" ?
+      "Edition " + ed + " compares every other entrant's row (A) with every fastsecrets row (B) of the same operation and store shape, as in expected-" + ed + "/SUMMARY.md, so \"B faster\" means fastsecrets was faster. The section names A's key storage. " + CMP_RULE :
       "Edition " + ed + " publishes only its Bypass vs fastsecrets comparisons, as in expected-v0.4/SUMMARY.md: Row A is Bypass, Row B the author's row, so \"B faster\" means fastsecrets was faster. The full v0.3.1 claim set is under edition v0.3.1. " + CMP_RULE;
     var tb = $("#cmp tbody"); tb.innerHTML = "";
     if (!cs.length) { var tr0 = el("tr"); tr0.appendChild(el("td", { colspan: "5", class: "empty" }, "The benchmark makes no paired comparison for this operation and key mode.")); tb.appendChild(tr0); }
@@ -680,7 +686,7 @@
     var note = D.entrant_notes && D.entrant_notes[tool];
     if (note) {
       var np = el("span", { class: "dr-note" }); np.appendChild(el("span", { class: "tag tag-note" }, note.label));
-      np.appendChild(document.createTextNode(" " + note.text + " ")); np.appendChild(el("a", { href: note.link }, "PROTOCOL.md, v0.4"));
+      np.appendChild(document.createTextNode(" " + note.text + " ")); np.appendChild(el("a", { href: note.link }, note.link_label || "PROTOCOL.md, v0.4"));
       lk.appendChild(np);
     }
     var mb = $("#dr-machines"); mb.innerHTML = "";

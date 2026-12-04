@@ -15,6 +15,7 @@ Builds the site with scripts/build-site.sh into a temp dir, serves it on 127.0.0
 Exits non-zero on the first class of failure, after printing every failure found.
 """
 import argparse
+import decimal
 import functools
 import http.server
 import json
@@ -39,7 +40,13 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def f2(x):
-    return "-" if x is None else "%.2f" % x
+    return "-" if x is None else fix2(x)
+
+
+def fix2(x):
+    """JavaScript's x.toFixed(2): the exact binary value, a tie rounded away from zero (Python's "%.2f" rounds a tie
+    to even, so 7.125 gives 7.12 here and 7.13 in the page)."""
+    return str(decimal.Decimal(x).quantize(decimal.Decimal("0.01"), rounding=decimal.ROUND_HALF_UP))
 
 
 def check_view(page, D, edition, machine, op, tag):
@@ -139,8 +146,8 @@ def check_view(page, D, edition, machine, op, tag):
     got = page.evaluate("() => Array.from(document.querySelectorAll('#cmp tbody tr')).map(tr => Array.from(tr.children).map(td => td.textContent))")
     exp = []
     for c in cs:
-        d = "none published" if c["diff_ms"] is None else ("+" if c["diff_ms"] > 0 else "") + "%.2f" % c["diff_ms"] + (
-            " [%.2f, %.2f]" % tuple(c["ci95_ms"]) if c["ci95_ms"] else "")
+        d = "none published" if c["diff_ms"] is None else ("+" if c["diff_ms"] > 0 else "") + fix2(c["diff_ms"]) + (
+            " [%s, %s]" % tuple(fix2(x) for x in c["ci95_ms"]) if c["ci95_ms"] else "")
         exp.append(["%s (%s)" % (c["a"], f2(c["a_median_ms"])), "%s (%s)" % (c["b"], f2(c["b_median_ms"])), d, c["result"]])
     if cs and [g[:4] for g in got] != exp:
         bad("%s %s/%s: comparisons differ from data" % (tag, machine, op))
@@ -385,7 +392,7 @@ def editions(page, D, tag):
     page.select_option("#f-edition", "v0.4")
     page.wait_for_function("location.hash.indexOf('&ed=v0.4') > 0")
     opts = page.evaluate("Array.from(document.querySelectorAll('#f-machine option')).map(o => o.value)")
-    if opts != [m for m, e in newest.items() if e == "v0.4"]:
+    if opts != [m["id"] for m in D["machines"] if m["edition"] == "v0.4"]:
         bad("%s: v0.4 machine options %s" % (tag, opts))
     page.select_option("#f-edition", "latest")
     page.wait_for_function("location.hash.indexOf('&ed=') < 0")

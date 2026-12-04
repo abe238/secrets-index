@@ -448,7 +448,7 @@ def build_newer(E, v031):
                      if mode.startswith("default") else "Measured in a labeled non-default mode: " + mode[len("non-default: "):] + ".")
                     + ("" if dm["timeable"] else " Its default is not timeable here: " + dm["what"].rstrip(".") + ".")
                     + (" Every row is a composition (the password reaches it on stdin), so none is ranked." if comp else ""))
-            notes[ef["meta"]["tool"]] = {"label": "default mode" if mode.startswith("default") else "non-default mode",
+            notes[ef["meta"]["tool"]] = {"label": "default" if mode.startswith("default") else "non-default",
                                          "text": text, "link": GH + E["entrants_dir"] + "/" + n + ".json",
                                          "link_label": "entrant file"}
     heading = next(m["heading"] for m in v031["machines"] if m["id"] == mid)
@@ -575,7 +575,8 @@ def methodology(v05=None):
         if row[0] == "Editions":
             row[1] = (row[1].replace(" The leaderboard opens", f" v0.5 (data {v05['date']}, M5 only) adds eight entrants "
                                "(mise, dopbase, kyvault, envchain, envio, tene, keypaste and kdbx) and measures "
-                               f"fastsecrets {v05['fastsecrets']}. The leaderboard opens"))
+                               f"fastsecrets {v05['fastsecrets']}. The leaderboard opens")
+                      .replace("the edition switcher shows either one", "the edition switcher shows the others"))
         if row[0] == "Check it yourself":
             row[1] = row[1].rstrip(".") + "; python3 editions/v0.5/verify_edition.py re-derives edition v0.5."
     i = next(i for i, r in enumerate(m["summary"]) if r[0] == "Edition v0.4 run")

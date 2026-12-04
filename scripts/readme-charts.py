@@ -24,12 +24,14 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, ".github", "asset
 SITE = "https://secrets-index.abediaz.ai/"
 
 _index = json.load(open(os.path.join(HERE, "site", "data", "index.json")))
-EDS = {e: json.load(open(os.path.join(HERE, "site", "data", "editions", e + ".json"))) for e in ("v0.3.1", "v0.4")}
+EDS = {e: json.load(open(os.path.join(HERE, "site", "data", "editions", e + ".json"))) for e in ("v0.3.1", "v0.4", "v0.5")
+       if e != "v0.5" or os.path.exists(os.path.join(HERE, "site", "data", "editions", e + ".json"))}
 for _e, _f in EDS.items():
     assert [dict(r, edition=_e) for r in _f["rows"]] == [r for r in _index["rows"] if r["edition"] == _e], \
         "site/data/index.json and editions/%s.json disagree; rebuild the site data" % _e
 ed = EDS["v0.3.1"]  # every chart except the v0.4 one draws edition v0.3.1
 ed4 = EDS["v0.4"]
+ed5 = EDS.get("v0.5")  # present once edition v0.5 is published (scripts/publish-edition.sh)
 ROWS = ed["rows"]
 MACHINES = {m["id"]: m for m in ed["machines"]}
 
@@ -382,7 +384,7 @@ def banner(theme):
     t = THEMES[theme]
     s = Svg(t)
     h = 230
-    eds = [ed4, ed]
+    eds = [e for e in (ed5, ed4, ed) if e]
     tools = sorted({r["tool"] for e in eds for r in e["rows"] if r["bucket"] != "floor"})
     ops = sorted({o["id"] for e in eds for o in e["ops"] if o["id"] != "floor"})
     nmach = len({m["id"] for e in eds for m in e["machines"] if not m["id"].endswith("-strict")})
@@ -393,9 +395,34 @@ def banner(theme):
         s.rect(ix + bx * 1.5, iy + by * 1.5, 6, bh * 1.5, ink)
     s.text(W / 2, 124, "secrets-index", size=38, weight=750, anchor="middle")
     s.text(W / 2, 158, "How fast can an agent read a secret?", size=19, weight=500, anchor="middle", fill=t["muted"])
-    s.text(W / 2, 192, f"{len(tools)} tools \u00b7 {len(ops)} operations \u00b7 {nmach} machines \u00b7 editions {ed4['edition']} (M5) and {ed['edition']} \u00b7 every attempt published",
+    s.text(W / 2, 192, f"{len(tools)} tools \u00b7 {len(ops)} operations \u00b7 {nmach} machines \u00b7 editions {' and '.join(e['edition'] for e in eds[:-1])} (M5) and {ed['edition']} \u00b7 every attempt published",
            size=12.5, anchor="middle", mono=True, fill=t["muted"])
     return s.doc(h, "secrets-index: how fast can an agent read a secret?")
+
+
+def chart_v05(theme, machine="m5", ops=("get1", "run1")):
+    """Edition v0.5: every ranked row of the entrants it added, beside the fastest ranked fastsecrets row, per op."""
+    s = Svg(THEMES[theme])
+    spec = json.load(open(os.path.join(HERE, "data", "v05", "m5", "cases-mac.json")))
+    added = {spec["entrants"][n]["tool"] for n in spec["edition_changes"]["added_entrants"]}
+    rows5 = [r for r in ed5["rows"] if r["machine"] == machine]
+    m = next(x for x in ed5["machines"] if x["id"] == machine)
+    y = header(s, f"Edition v0.5: the eight added entrants and fastsecrets, {mname(m)}",
+               ["Per operation: every ranked row of the added entrants, and the fastest ranked fastsecrets row. Rows that "
+                "are not ranked (compositions, fewer than 5 sessions, failures) are left out; every row is on the leaderboard.",
+                "Milliseconds; shorter is faster. Each panel has its own scale. Each added entrant runs in the mode its rows "
+                "name (editions/v0.5/README.md).", m.get("run_note", "")])
+    for op in ops:
+        fs = sorted((r for r in rows5 if r["op"] == op and r["tool"] == ed5["author_entrant"] and r["ranked"]
+                     and r["median_ms"] is not None), key=lambda r: r["median_ms"])[:1]
+        rows = sorted(fs + [r for r in rows5 if r["op"] == op and r["tool"] in added and r["ranked"]
+                            and r["median_ms"] is not None], key=lambda r: r["median_ms"])
+        if rows:
+            y = panel(s, PAD, y + 4, W - 2 * PAD, op, rows, desc=OPS[op]) + 16
+    y = legend(s, y + 4, [("author", "fastsecrets [author]"), ("software", "software key"), ("keychain", "keychain"),
+                          ("other", "passphrase or server")])
+    y = footer(s, y, src_line([machine], ed5))
+    return s.doc(y, f"secrets-index edition v0.5: added entrants and fastsecrets, {m['label']}")
 
 
 def main():
@@ -414,6 +441,8 @@ def main():
         "reads-vps": lambda t: chart_ops(t, "vps", ("get1", "get5", "get1big", "miss"), "Reading secrets"),
         "runs-vps": lambda t: chart_ops(t, "vps", ("run1", "run5", "par20", "cold"), "Starting programs, parallel and cold reads"),
     }
+    if ed5:
+        charts["added-m5-v05"] = chart_v05
     for name, fn in charts.items():
         for theme in THEMES:
             p = os.path.join(OUT, f"{name}-{theme}.svg")

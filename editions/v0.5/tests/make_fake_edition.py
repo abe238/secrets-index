@@ -43,7 +43,7 @@ def main():
         fs_med = fs[len(fs) // 2] if fs else 3_000_000
         added = []
         for cid, r in rows.items():
-            if cid in m["cases"]:
+            if cid in m["cases"] or r["entrant"] not in spec["edition_changes"]["added_entrants"]:
                 continue
             is_par20 = r["op"] == "par20"
             if is_par20 != (m["kind"] == "par20") or m["kind"] == "cold":
