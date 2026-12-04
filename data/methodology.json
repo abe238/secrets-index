@@ -1,0 +1,66 @@
+{
+ "edition": "v0.5 (M5), v0.4 (M5), v0.3.1 (M5, Air, Linux)",
+ "protocol_file": "https://github.com/abe238/secrets-index/blob/main/PROTOCOL.md",
+ "summary": [
+  [
+   "What is measured",
+   "How fast a command-line agent can read secrets with tools that keep the key on the same machine: one secret, five secrets, a 4 KB secret, a missing name, a store it cannot decrypt, and starting a child process with secrets in its environment. Cloud services are not measured."
+  ],
+  [
+   "One table per operation",
+   "Every operation has its own table on each machine. There is no blended score and no comparison across machines."
+  ],
+  [
+   "Default mode first",
+   "Every tool runs in its documented default mode for the platform. Any other mode is an extra row labeled with its exact setting. Each row records key at rest, resident process, version, the sha256 of the binary and the exact command."
+  ],
+  [
+   "Timing",
+   "A fresh process per sample, wall time from spawn to exit with output captured, a 10 s deadline. A session is 20 warmup rounds and 300 timed rounds in a seeded random order; at least 5 independently started sessions per machine. Slow rows (median over 250 ms) run in their own pass of 60 rounds."
+  ],
+  [
+   "Every attempt counts",
+   "Every attempt is recorded with its outcome. A row is ranked only if at least 99% of its attempts met the contract and it has at least 5 kept sessions; failures are printed."
+  ],
+  [
+   "Load rule",
+   "A session is discarded if the 1-minute load exceeds half the cores in more than 5% of rounds. par20 sessions are judged on load from outside the benchmark, read in quiet pauses."
+  ],
+  [
+   "Statistics",
+   "Medians are the median of session medians. Two rows on one machine are compared with paired per-round differences and a block bootstrap; a win needs the 95% interval to exclude zero and the difference to exceed both 0.5 ms and 5% of the faster row. Otherwise it is a tie."
+  ],
+  [
+   "Linux",
+   "On the shared Linux server, 9 of 11 main sessions broke the load rule because of CPU steal from other tenants. The protocol requires both views: as published (rule waived) and strict (rule applied, so main-session rows cannot be ranked)."
+  ],
+  [
+   "Editions",
+   "Each edition is its own session set with its own harness hash; editions are never pooled or ranked together. v0.3.1 (data 2026-12-02) covers the M5, the Air and Linux. v0.4 (data 2026-12-03, M5 only) adds Bypass 0.5.0 and measures fastsecrets 0.4.1. v0.5 (data 2026-12-04, M5 only) adds eight entrants (mise, dopbase, kyvault, envchain, envio, tene, keypaste and kdbx) and measures fastsecrets 0.5.0. The leaderboard opens on the newest edition of each machine; the edition switcher shows the others."
+  ],
+  [
+   "Edition v0.4 run",
+   "The v0.4 sessions ran in the daytime with the owner using the Mac: the benchmark author overrode the driver's night-window and user-idle gates. The load gate and the load rule stayed on; 3 of 18 sessions were discarded by the load rule and replaced. Bypass runs with two per-entrant sandbox exceptions (PROTOCOL.md, v0.4 amendment), in its non-default \"approve for this session\" mode."
+  ],
+  [
+   "Edition v0.5 run",
+   "Ran from 2026-12-04 02:01 to 2026-12-04 05:34 PT, 15 sessions. Every session ran inside the protocol's 23:00 to 08:00 window. No session was discarded. Each added entrant runs in the mode named on its rows, with its default mode and the reason when that default cannot be timed. Every other entrant's row is compared with every fastsecrets row of the same operation and store shape (expected-v0.5/SUMMARY.md)."
+  ],
+  [
+   "Author's entrant",
+   "The benchmark's author also wrote fastsecrets and the bash tool in the secrets-bash rows. Both are tagged author everywhere and measured by the same harness and rules as every other row."
+  ],
+  [
+   "Check it yourself",
+   "Every timed attempt is in the repository. python3 verify.py recomputes every table and verdict of v0.3.1 with Python 3 and checks them byte for byte; python3 editions/v0.4/verify_edition.py re-derives edition v0.4; python3 editions/v0.5/verify_edition.py re-derives edition v0.5."
+  ]
+ ],
+ "links": {
+  "protocol": "https://github.com/abe238/secrets-index/blob/main/PROTOCOL.md",
+  "fairness": "https://github.com/abe238/secrets-index/blob/main/analysis/FAIRNESS.md",
+  "claims": "https://github.com/abe238/secrets-index/blob/main/analysis/CLAIMS.md",
+  "gaps": "https://github.com/abe238/secrets-index/blob/main/GAPS.md",
+  "rerun": "https://github.com/abe238/secrets-index/blob/main/RERUN.md",
+  "verify": "https://github.com/abe238/secrets-index/blob/main/verify.py"
+ }
+}
