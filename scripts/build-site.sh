@@ -39,8 +39,8 @@ datasets:
 
 # secrets-index
 
-A peer-checkable benchmark of local secrets tools: how fast a command-line agent can read secrets when the key
-stays on the same machine. Source, raw data and the one-command check: https://github.com/abe238/secrets-index
+A benchmark of how fast AI agents and command-line tools can read secrets on macOS and Linux, with every tool
+timed and ranked. Source, raw data and the one-command check: https://github.com/abe238/secrets-index
 Every attempt as a dataset: https://huggingface.co/datasets/abe238/secrets-index
 EOF
 else

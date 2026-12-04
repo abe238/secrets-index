@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <strong>A public benchmark of local secrets tools.</strong><br>
-  One table per operation and machine, no blended score. Every timed attempt is published, and one command recomputes every number.
+  <strong>A benchmark of how fast AI agents and command-line tools can read secrets on macOS and Linux.</strong><br>
+  Every tool is timed and ranked, task by task. All raw timings are public, and one command rechecks every number.
 </p>
 
 <p align="center">
@@ -45,10 +45,10 @@
   </a>
 </p>
 
-A public, peer-checkable benchmark of local secrets tools: how fast a command-line agent can read one secret, five
-secrets, a 4 KB secret, or start a child process with secrets in its environment, using tools that keep the key on
-the same machine (a key file, a Secure Enclave key, the OS keychain, a local server). Every timed attempt is
-shipped, so anyone can recompute every table and verdict below with one command and Python 3.
+A public benchmark of how fast AI agents and command-line tools can read secrets on macOS and Linux. It times
+reading one secret, five secrets and a 4 KB secret, and starting a program with secrets in its environment, using
+tools that keep the key on the same machine (a key file, a Secure Enclave key, the OS keychain, a local server).
+Every timed attempt is published, so anyone can recheck every table and verdict below with one command and Python 3.
 
 **Conflict of interest:** the benchmark's author also wrote one entrant, `fastsecrets`. It is tagged `[author]`
 in every table. The protocol (PROTOCOL.md) was frozen before the round-2 product changes were measured; every later
