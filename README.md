@@ -15,6 +15,7 @@
 <p align="center">
   <a href="https://secrets-index.abediaz.ai"><img src="https://img.shields.io/badge/leaderboard-live-1f5fbf" alt="Live leaderboard"></a>
   <a href="https://huggingface.co/spaces/abe238/secrets-index"><img src="https://img.shields.io/badge/Hugging%20Face-mirror-ffcc4d?logo=huggingface&logoColor=black" alt="Hugging Face mirror"></a>
+  <a href="https://huggingface.co/datasets/abe238/secrets-index"><img src="https://img.shields.io/badge/Hugging%20Face-dataset-ffcc4d?logo=huggingface&logoColor=black" alt="Hugging Face dataset"></a>
   <a href="editions/v0.4/README.md"><img src="https://img.shields.io/badge/latest%20edition-v0.4%20(M5%2C%202026--12--03)-1f5fbf" alt="Latest edition: v0.4, M5 only, 2026-12-03"></a>
   <a href="site/data/editions/v0.3.1.json"><img src="https://img.shields.io/badge/edition-v0.3.1%20(M5%2C%20Air%2C%20Linux%2C%202026--12--02)-5f5b53" alt="Edition v0.3.1: M5, Air and Linux, 2026-12-02"></a>
   <a href="PROTOCOL.md"><img src="https://img.shields.io/badge/protocol-v0.3.1%20%2B%20v0.4%20amendment-5f5b53" alt="Protocol v0.3.1 with the v0.4 amendment"></a>
@@ -25,6 +26,7 @@
 <p align="center">
   <a href="https://secrets-index.abediaz.ai"><strong>Leaderboard</strong></a> ·
   <a href="https://huggingface.co/spaces/abe238/secrets-index">Hugging Face mirror</a> ·
+  <a href="https://huggingface.co/datasets/abe238/secrets-index">Dataset</a> ·
   <a href="PROTOCOL.md">Protocol</a> ·
   <a href="RERUN.md">Rerun it</a> ·
   <a href="https://github.com/abe238/secrets-index/issues/new?template=request-a-tool.yml"><strong>Request a tool</strong></a>
@@ -302,6 +304,13 @@ Data: `data/v03/<machine>/session-*/{session.json, attempts.jsonl.gz}` (edition 
 `why` failure reason, `load` 1-minute load before the round). The whole repository is about 48 MB as a git pack (45 MB checked out, measured 2026-12-03); the waived and raw Linux
 attempts are byte-identical and stored once. Tested with Python 3.9.6 and 3.14.4, standard library only.
 
+The same data is on Hugging Face as the dataset
+[abe238/secrets-index](https://huggingface.co/datasets/abe238/secrets-index): five tables (`leaderboard`,
+`comparisons`, `attempts`, `sessions`, `cases`), one split per edition, with every attempt joined to its case and
+session. `python3 scripts/export-hf-dataset.py OUT_DIR` rebuilds it byte for byte from this repository (standard
+library only), and `--check` compares a downloaded copy with a fresh export. `scripts/publish-hf.sh dataset|space|all`
+uploads the dataset and the Space (needs the `hf` CLI and a write token).
+
 ## Rerun it
 
 RERUN.md has the exact commands, time estimates and hardware notes for macOS and Linux; GAPS.md lists what still
@@ -328,7 +337,7 @@ validate, and a new session set; new harness hashes are never pooled with these)
 | `expected/` | published outputs, plus the packaging-time strict-Linux and Linux claim tables |
 | `expected-v0.4/` | edition v0.4 outputs: tables, the Bypass vs fastsecrets comparisons, `SUMMARY.md` |
 | `editions/v0.4/` | edition v0.4: its harness, Bypass setup, validate logs, the run's driver log and `verify_edition.py` |
-| `site/`, `scripts/` | the leaderboard (built from `expected/` and `expected-v0.4/` by `scripts/build-index-data.py`) and the chart scripts |
+| `site/`, `scripts/` | the leaderboard (built from `expected/` and `expected-v0.4/` by `scripts/build-index-data.py`), the chart scripts, and the Hugging Face export and publish scripts |
 | `harness/` | stats.py (byte-identical to the measured runs), coord.py, gen_cases.py, test_stats.py, overlay_cases.py, drive-idle.sh, stage_rivals.sh, native spawner source, selftest |
 | `analysis/` | claims, independent recomputes, waiver diff, headline generator, VPS steal investigation |
 | `rerun/` | Linux Docker build contexts, the macOS download-and-verify script, and `check_staged.py` |
