@@ -1,0 +1,172 @@
+{
+ "edition": "v0.5",
+ "coord_sha256": "8120609db0d7a98a2505bd7de267518d14065bd588750934cf80574ae134c5b0",
+ "cases_sha256": "c2e6283ae1f85a0c72c2b2a4f128ddd57f377aa82685f36bfeeacb78b09868be",
+ "sessions": [
+  {
+   "session": "20261204T020100-seed20-m5-v05-main",
+   "kind": "main",
+   "discard": false,
+   "rounds_over": 3,
+   "rounds": 360,
+   "utc_start": "2026-12-04T10:01:00Z",
+   "utc_end": "2026-12-04T10:32:06Z",
+   "pt_start": "2026-12-04 02:01",
+   "pt_end": "2026-12-04 02:32"
+  },
+  {
+   "session": "20261204T023207-seed20-m5-v05-par20",
+   "kind": "par20",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360,
+   "utc_start": "2026-12-04T10:32:07Z",
+   "utc_end": "2026-12-04T10:38:31Z",
+   "pt_start": "2026-12-04 02:32",
+   "pt_end": "2026-12-04 02:38"
+  },
+  {
+   "session": "20261204T023931-seed20-m5-v05-cold",
+   "kind": "cold",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 300,
+   "utc_start": "2026-12-04T10:39:31Z",
+   "utc_end": "2026-12-04T10:41:00Z",
+   "pt_start": "2026-12-04 02:39",
+   "pt_end": "2026-12-04 02:41"
+  },
+  {
+   "session": "20261204T024100-seed21-m5-v05-main",
+   "kind": "main",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360,
+   "utc_start": "2026-12-04T10:41:00Z",
+   "utc_end": "2026-12-04T11:12:07Z",
+   "pt_start": "2026-12-04 02:41",
+   "pt_end": "2026-12-04 03:12"
+  },
+  {
+   "session": "20261204T031207-seed21-m5-v05-par20",
+   "kind": "par20",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360,
+   "utc_start": "2026-12-04T11:12:07Z",
+   "utc_end": "2026-12-04T11:19:14Z",
+   "pt_start": "2026-12-04 03:12",
+   "pt_end": "2026-12-04 03:19"
+  },
+  {
+   "session": "20261204T032014-seed21-m5-v05-cold",
+   "kind": "cold",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 300,
+   "utc_start": "2026-12-04T11:20:14Z",
+   "utc_end": "2026-12-04T11:21:43Z",
+   "pt_start": "2026-12-04 03:20",
+   "pt_end": "2026-12-04 03:21"
+  },
+  {
+   "session": "20261204T032143-seed22-m5-v05-main",
+   "kind": "main",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360,
+   "utc_start": "2026-12-04T11:21:43Z",
+   "utc_end": "2026-12-04T11:53:56Z",
+   "pt_start": "2026-12-04 03:21",
+   "pt_end": "2026-12-04 03:53"
+  },
+  {
+   "session": "20261204T035356-seed22-m5-v05-par20",
+   "kind": "par20",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360,
+   "utc_start": "2026-12-04T11:53:56Z",
+   "utc_end": "2026-12-04T12:01:33Z",
+   "pt_start": "2026-12-04 03:53",
+   "pt_end": "2026-12-04 04:01"
+  },
+  {
+   "session": "20261204T040333-seed22-m5-v05-cold",
+   "kind": "cold",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 300,
+   "utc_start": "2026-12-04T12:03:33Z",
+   "utc_end": "2026-12-04T12:05:04Z",
+   "pt_start": "2026-12-04 04:03",
+   "pt_end": "2026-12-04 04:05"
+  },
+  {
+   "session": "20261204T040505-seed23-m5-v05-main",
+   "kind": "main",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360,
+   "utc_start": "2026-12-04T12:05:05Z",
+   "utc_end": "2026-12-04T12:40:03Z",
+   "pt_start": "2026-12-04 04:05",
+   "pt_end": "2026-12-04 04:40"
+  },
+  {
+   "session": "20261204T044003-seed23-m5-v05-par20",
+   "kind": "par20",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360,
+   "utc_start": "2026-12-04T12:40:03Z",
+   "utc_end": "2026-12-04T12:47:18Z",
+   "pt_start": "2026-12-04 04:40",
+   "pt_end": "2026-12-04 04:47"
+  },
+  {
+   "session": "20261204T044918-seed23-m5-v05-cold",
+   "kind": "cold",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 300,
+   "utc_start": "2026-12-04T12:49:18Z",
+   "utc_end": "2026-12-04T12:50:47Z",
+   "pt_start": "2026-12-04 04:49",
+   "pt_end": "2026-12-04 04:50"
+  },
+  {
+   "session": "20261204T045047-seed24-m5-v05-main",
+   "kind": "main",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360,
+   "utc_start": "2026-12-04T12:50:47Z",
+   "utc_end": "2026-12-04T13:23:11Z",
+   "pt_start": "2026-12-04 04:50",
+   "pt_end": "2026-12-04 05:23"
+  },
+  {
+   "session": "20261204T052311-seed24-m5-v05-par20",
+   "kind": "par20",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 360,
+   "utc_start": "2026-12-04T13:23:11Z",
+   "utc_end": "2026-12-04T13:31:16Z",
+   "pt_start": "2026-12-04 05:23",
+   "pt_end": "2026-12-04 05:31"
+  },
+  {
+   "session": "20261204T053316-seed24-m5-v05-cold",
+   "kind": "cold",
+   "discard": false,
+   "rounds_over": 0,
+   "rounds": 300,
+   "utc_start": "2026-12-04T13:33:16Z",
+   "utc_end": "2026-12-04T13:34:45Z",
+   "pt_start": "2026-12-04 05:33",
+   "pt_end": "2026-12-04 05:34"
+  }
+ ]
+}
