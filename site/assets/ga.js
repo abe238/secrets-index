@@ -23,9 +23,9 @@
 
   /* Where on the page a click happened: the nearest section, or the header or footer. */
   function place(el) {
-    var sec = el.closest("section[id], header, footer, nav");
+    var sec = el.closest("[data-ga-place], section[id], header, footer, nav, dialog[id]");
     if (!sec) return "page";
-    return sec.id || sec.tagName.toLowerCase();
+    return sec.getAttribute("data-ga-place") || sec.id || sec.tagName.toLowerCase();
   }
 
   function start() {
@@ -37,6 +37,7 @@
       if (!a) return;
       var href = a.getAttribute("href");
       if (a.hasAttribute("data-request-tool")) send("request_tool", { location: place(a) });
+      else if (a.hasAttribute("data-fastsecrets")) send("fastsecrets_click", { location: place(a) });
       else if (a.hasAttribute("data-file")) send("data_download", { file: a.getAttribute("data-file") });
       else if (href === REPO) send("repo_click", { location: place(a) });
     });
