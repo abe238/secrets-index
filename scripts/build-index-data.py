@@ -79,7 +79,7 @@ SECTIONS = {
     "chip-vs-cache": "Chip key vs the cache row fnox.se-tag-daemon",
     "anchor": "Internal check: two recipient types of the author's chip rows",
 }
-SECTIONS_V04 = {"bypass": "Bypass vs fastsecrets (edition v0.4: A is Bypass, B the author's row)"}
+SECTIONS_V04 = {"bypass": "Bypass vs fastsecrets (edition v0.4)"}
 FINAL = {"win": "A faster", "LOSS": "B faster", "tie": "tie"}
 # Independent recomputes (full per-row table) used as the second source for every column on the Macs.
 RECOMPUTE = {"m5": "recompute_m5.md", "air": "recompute_air.md"}
