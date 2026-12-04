@@ -1,7 +1,7 @@
 #!/bin/sh
 # publish_dryrun.sh   (TEST ONLY: proves scripts/publish-edition.sh end to end without touching a real remote)
 #
-# Everything happens in a new temp dir: a bare repo made from this repo's local main (the "remote"), a clone of
+# Everything happens in a new temp dir: a bare repo made from the real remote's main (fetched) (the "remote"), a clone of
 # branch edition-v05 holding a FAKE v0.5 edition (editions/v0.5/tests/make_fake_edition.py), a stub HF folder and a
 # stub Telegram file. Four cases:
 #   A. verify fails (a tampered SUMMARY.md): exit non-zero, a FAILED line, the bare main unchanged, no gh-pages;
@@ -25,8 +25,8 @@ no() { echo "FAIL $*"; NFAIL=$((NFAIL + 1)); }
 REAL_BEFORE=$(git ls-remote https://github.com/abe238/secrets-index.git | sort)
 SRC_STATUS_BEFORE=$(git -C "$REPO" status --porcelain)
 
-mkremote() {  # $1 = bare repo path: the published state (local main)
-  git clone -q --bare --single-branch -b main "$REPO" "$1"
+mkremote() {  # $1 = bare repo path: the published state (the real remote's main, as last fetched)
+  git -C "$REPO" fetch -q origin main && git init -q --bare -b main "$1" && git -C "$REPO" push -q "$1" refs/remotes/origin/main:refs/heads/main
 }
 mksrc() {  # $1 = clone of edition-v05 with a fake, summarized edition; $2 = H dir
   git clone -q -b edition-v05 "$REPO" "$1"
