@@ -1,0 +1,54 @@
+# Keep the Hugging Face dataset (https://huggingface.co/datasets/abe238/secrets-index) equal to a fresh export of main.
+#
+# On every push to main that changes the data, the leaderboard's edition files, the exporter or the dataset card:
+#   1. exports with scripts/export-hf-dataset.py and checks the export against a second fresh export
+#   2. uploads it in one commit (stale files under data/ are deleted) and downloads it again to verify
+#
+# Run it by hand from the Actions tab too. Needs the repository secret HF_TOKEN_SECRETS_INDEX (the same Hugging Face
+# write token the Space sync uses), passed to the script as HF_TOKEN.
+name: Sync Hugging Face dataset
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/**
+      - site/data/editions/**
+      - scripts/export-hf-dataset.py
+      - scripts/hf-dataset-card.md
+      - scripts/sync-hf-dataset.py
+      - .github/workflows/hf-dataset-sync.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hf-dataset-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install huggingface_hub
+        run: python -m pip install --disable-pip-version-check huggingface_hub==2.5.0
+
+      - name: Export and check
+        run: |
+          python -I scripts/export-hf-dataset.py "$RUNNER_TEMP/dataset"
+          python -I scripts/export-hf-dataset.py "$RUNNER_TEMP/dataset" --check
+
+      - name: Upload to the dataset and verify
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN_SECRETS_INDEX }}
+        run: |
+          python -I scripts/sync-hf-dataset.py "$RUNNER_TEMP/dataset" \
+            --message "Export from abe238/secrets-index ${GITHUB_SHA::7}"

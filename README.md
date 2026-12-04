@@ -309,7 +309,8 @@ The same data is on Hugging Face as the dataset
 `comparisons`, `attempts`, `sessions`, `cases`), one split per edition, with every attempt joined to its case and
 session. `python3 scripts/export-hf-dataset.py OUT_DIR` rebuilds it byte for byte from this repository (standard
 library only), and `--check` compares a downloaded copy with a fresh export. `scripts/publish-hf.sh dataset|space|all`
-uploads the dataset and the Space (needs the `hf` CLI and a write token).
+uploads the dataset and the Space (needs the `hf` CLI and a write token). Both also update themselves: the "Sync Hugging Face dataset" workflow re-exports and uploads on every push to
+main that changes the data or the card, and the Space follows each site deploy.
 
 ## Rerun it
 
