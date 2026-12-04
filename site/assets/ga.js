@@ -40,6 +40,7 @@
       /* fastsecrets links count as repo_click (a key event), told apart by location: "fastsecrets-<place>". */
       else if (a.hasAttribute("data-fastsecrets")) send("repo_click", { location: "fastsecrets-" + place(a) });
       else if (a.hasAttribute("data-file")) send("data_download", { file: a.getAttribute("data-file") });
+      else if (a.hasAttribute("data-hf-dataset")) send("dataset_click", { location: place(a) });
       else if (href === REPO) send("repo_click", { location: place(a) });
     });
     /* Filters: every control that changes the table carries data-filter with the filter's name. */
