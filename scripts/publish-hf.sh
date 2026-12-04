@@ -2,7 +2,8 @@
 # Publish to Hugging Face: the dataset (huggingface.co/datasets/abe238/secrets-index), the Space
 # (huggingface.co/spaces/abe238/secrets-index), or both.
 #   scripts/publish-hf.sh dataset     export with scripts/export-hf-dataset.py, check it, upload it
-#   scripts/publish-hf.sh space       build the static Space with scripts/build-site.sh --hf, upload it
+#   scripts/publish-hf.sh space       build the static Space with scripts/build-site.sh --hf, sync it with
+#                                     scripts/sync-hf-space.py (CI also does this after every Pages deploy)
 #   scripts/publish-hf.sh all         both, dataset first (the Space's card links to it)
 # Needs the Hugging Face CLI (pip install -U huggingface_hub, which installs `hf`) and a token with write access:
 # run `hf auth login` once, or set HF_TOKEN. The first dataset upload creates the repo, public.
@@ -32,6 +33,12 @@ if [ "$1" = dataset ] || [ "$1" = all ]; then
 fi
 
 if [ "$1" = space ] || [ "$1" = all ]; then
+  # Not `hf upload`: it calls create_repo first, which Hugging Face now answers with 402 for an existing static
+  # Space. scripts/sync-hf-space.py (the same script CI runs after each Pages deploy) commits only the difference
+  # and re-downloads the Space to prove it matches. It runs on the Python that the hf CLI is installed in.
   "$REPO/scripts/build-site.sh" "$TMP/space" --hf
-  hf upload "$HF_REPO" "$TMP/space" . --repo-type space --commit-message "Site from secrets-index $COMMIT"
+  HFPY=$(sed -n '1s/^#! *//p' "$(command -v hf)")
+  "$HFPY" -c 'import huggingface_hub' 2>/dev/null || HFPY=python3
+  HF_TOKEN=${HF_TOKEN:-$("$HFPY" -c 'from huggingface_hub import get_token; print(get_token() or "")')} \
+    "$HFPY" -I "$REPO/scripts/sync-hf-space.py" "$TMP/space" --message "Site from secrets-index $COMMIT"
 fi
