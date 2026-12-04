@@ -5,8 +5,9 @@
 # Runs ONCE: it exits at once unless today is RUN_DATE (2026-12-04) and no DONE marker exists; it writes the DONE marker
 # when it ends, whatever the outcome, so a reload or a later calendar match never runs it again. Under caffeinate (no
 # idle or system sleep while it runs):
-#   1. Telegram: "starting"; publish preflight (push auth, HF token, Playwright, Chrome, tg-send). A failed preflight
-#      is reported at once (publish not armed); the benchmark still runs, and publish then fails with the same reason;
+#   1. publish preflight (push auth, HF token, Playwright, Chrome, tg-send). A failed preflight is reported by
+#      Telegram at once (publish not armed); the benchmark still runs, and publish then fails with the same reason.
+#      No message is sent when all is well until the report (no 02:00 ping);
 #   2. scripts/night-edition-v05.sh (the session set, summary, verify). A non-zero exit is reported with its REASON
 #      line, and nothing is published;
 #   3. scripts/publish-edition.sh (its own report or failure line by Telegram).
@@ -40,7 +41,6 @@ finish() { echo "$(date '+%F %T %Z') $1" > "$ST/DONE"; rm -f "$L/pid"; rmdir "$L
 trap 'finish "stopped by a signal" 130' INT TERM HUP
 
 say "start pid $$ repo $REPO"
-echo "secrets-index v0.5: night run starting $(date '+%F %H:%M %Z') on $(scutil --get ComputerName 2>/dev/null || hostname -s). Next message: a failure, or the published report." | tg
 if ! sh "$REPO/scripts/publish-edition.sh" --preflight; then
   why=$(grep 'FAIL at preflight' "${PUB_LOG:-$HOME/Library/Logs/secrets-index-v05-publish.log}" | tail -1 | sed 's/.*FAIL at preflight: //')
   echo "secrets-index v0.5: publish preflight FAILED: $why. The benchmark runs anyway; publish will fail until this is fixed (then run scripts/publish-edition.sh)." | tg
