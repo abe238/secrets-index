@@ -2,7 +2,7 @@
   <a href="https://secrets-index.abediaz.ai">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/charts/banner-dark.svg">
-      <img src=".github/assets/charts/banner-light.svg" width="880" alt="secrets-index: How fast can an agent read a secret? 21 tools, 14 operations, 3 machines, editions v0.4 (M5) and v0.3.1, every attempt published.">
+      <img src=".github/assets/charts/banner-light.svg" width="880" alt="secrets-index: How fast can an agent read a secret? 29 tools, 14 operations, 3 machines, editions v0.5 and v0.4 (M5) and v0.3.1, every attempt published.">
     </picture>
   </a>
 </p>
@@ -16,7 +16,8 @@
   <a href="https://secrets-index.abediaz.ai"><img src="https://img.shields.io/badge/leaderboard-live-1f5fbf" alt="Live leaderboard"></a>
   <a href="https://huggingface.co/spaces/abe238/secrets-index"><img src="https://img.shields.io/badge/Hugging%20Face-mirror-ffcc4d?logo=huggingface&logoColor=black" alt="Hugging Face mirror"></a>
   <a href="https://huggingface.co/datasets/abe238/secrets-index"><img src="https://img.shields.io/badge/Hugging%20Face-dataset-ffcc4d?logo=huggingface&logoColor=black" alt="Hugging Face dataset"></a>
-  <a href="editions/v0.4/README.md"><img src="https://img.shields.io/badge/latest%20edition-v0.4%20(M5%2C%202026--12--03)-1f5fbf" alt="Latest edition: v0.4, M5 only, 2026-12-03"></a>
+  <a href="editions/v0.5/README.md"><img src="https://img.shields.io/badge/latest%20edition-v0.5%20(M5%2C%202026--12--04)-1f5fbf" alt="Latest edition: v0.5, M5 only, 2026-12-04"></a>
+  <a href="editions/v0.4/README.md"><img src="https://img.shields.io/badge/edition-v0.4%20(M5%2C%202026--12--03)-5f5b53" alt="Edition v0.4: M5 only, 2026-12-03"></a>
   <a href="site/data/editions/v0.3.1.json"><img src="https://img.shields.io/badge/edition-v0.3.1%20(M5%2C%20Air%2C%20Linux%2C%202026--12--02)-5f5b53" alt="Edition v0.3.1: M5, Air and Linux, 2026-12-02"></a>
   <a href="PROTOCOL.md"><img src="https://img.shields.io/badge/protocol-v0.3.1%20%2B%20v0.4%20amendment-5f5b53" alt="Protocol v0.3.1 with the v0.4 amendment"></a>
   <a href="#verify-the-published-numbers"><img src="https://img.shields.io/badge/verify-python3%20verify.py-5c8f6b" alt="Verify with python3 verify.py"></a>
@@ -37,10 +38,10 @@
 </p>
 
 <p align="center">
-  <a href="https://secrets-index.abediaz.ai/#machine=m5&op=get1&mode=software">
+  <a href="https://secrets-index.abediaz.ai/#machine=m5&op=get1&mode=software&ed=v0.4">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/leaderboard-dark.webp">
-      <img src=".github/assets/leaderboard-light.webp" width="880" alt="The live leaderboard on its default view: newest edition of each machine, here edition v0.4 on the Apple M5 Pro, get1, software key. fastsecrets.soft 3.20 ms (tagged author), secretspec.dotenv-plaintext 5.08, fnox.soft 6.53, fnox.soft-daemon 7.89, age.soft-sed 8.35 (not ranked: composition), sops.soft 12.64, secretspec.sops 18.23, varlock.file 21.87, with session medians, p90, p99 and failures for each row, and the note that this edition ran in the daytime with the owner using the Mac.">
+      <img src=".github/assets/leaderboard-light.webp" width="880" alt="The live leaderboard on edition v0.4, Apple M5 Pro, get1, software key. fastsecrets.soft 3.20 ms (tagged author), secretspec.dotenv-plaintext 5.08, fnox.soft 6.53, fnox.soft-daemon 7.89, age.soft-sed 8.35 (not ranked: composition), sops.soft 12.64, secretspec.sops 18.23, varlock.file 21.87, with session medians, p90, p99 and failures for each row, and the note that this edition ran in the daytime with the owner using the Mac.">
     </picture>
   </a>
 </p>
@@ -56,13 +57,39 @@ change is dated in its change log, including two made after data was seen (v0.3 
 amendment for edition v0.4 (approved after its sessions ran).
 
 <!-- edition-v0.5:start -->
+## Edition v0.5 (M5 only, 2026-12-04): eight entrants join
+
+Edition v0.5 adds [mise](https://github.com/jdx/mise) 2026.12.2, [dopbase](https://github.com/dophq/dopbase) 0.2.2, [kyvault](https://github.com/webkubor/kyvault) 2.8.4, [envchain](https://github.com/sorah/envchain) 1.1.0, [envio](https://github.com/humblepenguinn/envio) 0.8.0, [tene](https://github.com/tene-ai/tene) 1.0.16, [keypaste](https://github.com/notinferred/keypaste) 1.0.0, [kdbx](https://github.com/daxartio/kdbx) 0.14.0, each from a validated entrant file (`kit/entrants/`), to every v0.4 row, and measures fastsecrets 0.5.0. The edition number belongs to the benchmark and is unrelated to fastsecrets versions. It is its own session set: its rows are never ranked or pooled with v0.4 or v0.3.1. The leaderboard opens on it for the M5 (the edition switcher shows the others).
+
+Read these with the result:
+
+1. **Run.** 15 sessions ran on the M5 from 2026-12-04 02:01 to 2026-12-04 05:34 PT (main 5 of 5 kept, par20 5 of 5, cold 5 of 5). Every session ran inside the protocol's 23:00 to 08:00 window. The user-idle gate (600 s), the load gate and the protocol's load rule stayed on; no session was discarded.
+2. **Faster than every fastsecrets configuration:** no other entrant is faster than the fastest fastsecrets row of any operation and store shape.
+3. **Same key storage:** on 23 pair(s) another entrant is faster than a fastsecrets row with the same key at rest, and on 7 more it may be: `fnox.soft.run1` 7.94 ms vs `fastsecrets.soft-shcomp.run1` 9.21 ms; `fnox.se-tag-daemon.get1` 7.64 ms vs `fastsecrets.se-tag.get1` 8.83 ms; `fnox.se-tag-daemon.get1` 7.64 ms vs `fastsecrets.se-p256tag.get1` 8.78 ms; `fnox.se-tag-daemon.get1` 7.64 ms vs `fastsecrets.se-tagv2.get1` 8.81 ms; `fnox.se-tag-daemon.get5` 7.67 ms vs `fastsecrets.se-tag.get5` 8.82 ms; `fnox.se-tag-daemon.get5` 7.67 ms vs `fastsecrets.se-p256tag.get5` 8.86 ms; `fnox.se-tag-daemon.get5` 7.67 ms vs `fastsecrets.se-tagv2.get5` 8.86 ms; `fnox.se-tag-daemon.get1big` 7.67 ms vs `fastsecrets.se-tag.get1big` 8.82 ms; `fnox.se-tag-daemon.get1big` 7.67 ms vs `fastsecrets.se-p256tag.get1big` 8.81 ms; `fnox.se-tag-daemon.get1big` 7.67 ms vs `fastsecrets.se-tagv2.get1big` 8.84 ms; and 20 more (expected-v0.5/SUMMARY.md).
+4. **Different key storage:** on 70 pair(s) (and 24 possibly) another entrant is faster than a fastsecrets row that keeps its key differently, for example a software-key row against a chip-key row. Listed in expected-v0.5/SUMMARY.md.
+5. **Unresolved:** 47 of 635 pairs have no paired verdict (for example rows that ran in different passes). They are never counted as a win, a loss or a tie.
+6. **Failures:** bypass.session.get1: not complete in every session: failed validation (0 of 5 pilot attempts met the contract); bypass.session.get5: not complete in every session: failed validation (0 of 5 pilot attempts met the contract); bypass.session.get1big: not complete in every session: failed validation (0 of 5 pilot attempts met the contract); bypass.session.run1: not complete in every session: failed validation (0 of 5 pilot attempts met the contract); bypass.session.run5: not complete in every session: failed validation (0 of 5 pilot attempts met the contract); bypass.session.par20: not complete in every session: failed validation (0 of 5 pilot attempts met the contract).
+7. **Modes.** mise 2026.12.2: default mode (env._.file with a sops+age file, built-in rops, key at ~/.config/mise/age.txt); dopbase 0.2.2: default mode (local server, runner token saved with `login --token`); kyvault 2.8.4: labeled non-default mode (KYVAULT_NO_TELEMETRY=1 (documented opt-out of the default usage telemetry)); envchain 1.1.0: labeled non-default mode (throwaway keychain made default under the sandbox HOME); envio 0.8.0: labeled non-default mode (passphrase cipher, key from ENVIO_KEY (documented automation env var), keyring declined); tene 1.0.16: labeled non-default mode (--no-keychain with TENE_MASTER_PASSWORD, TENE_ALLOW_STDOUT_SECRETS=1 (documented CI mode and stdout opt-in)); keypaste 1.0.0: default mode (default with stdin piped: master password on stdin, no app or approver (CI path)); kdbx 0.14.0: default mode (default with stdin piped: database password as one stdin line, stdout a pipe). keypaste and kdbx read their password on stdin, so every one of their rows is a composition and none is ranked. tene has no run rows (its run ignores --no-keychain). KeePassXC (macOS) was not run.
+
+**Result (get1 medians):** `fastsecrets.soft.get1` 3.07 ms (rank 1); `mise.sops-file.get1` 9.91 ms (not ranked: composition); `kyvault.file.get1` 9.86 ms (rank 11); `envchain.sandbox-keychain.get1` 42.91 ms (not ranked: composition); `envio.passphrase.get1` 81.24 ms (not ranked: composition); `tene.no-keychain.get1` 112.33 ms (rank 28); `keypaste.ci-stdin.get1` 43.65 ms (not ranked: composition); `kdbx.stdin-password.get1` 9.78 ms (not ranked: composition). **run1:** `fastsecrets.soft.run1` 4.39 ms (rank 1); `mise.sops-file.run1` 10.01 ms (rank 5); `dopbase.runner-token.run1` 16.14 ms (rank 12); `kyvault.file.run1` 11.19 ms (rank 11); `envchain.sandbox-keychain.run1` 10.40 ms (rank 10); `envio.passphrase.run1` 78.55 ms (rank 22); `keypaste.ci-stdin.run1` 48.40 ms (not ranked: composition). Paired verdicts: A faster 93, B faster 480, no paired comparison 47, tied 15.
+
+<p align="center">
+  <a href="https://secrets-index.abediaz.ai/#machine=m5&op=get1&mode=all&ed=v0.5">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/charts/added-m5-v05-dark.svg">
+      <img src=".github/assets/charts/added-m5-v05-light.svg" width="880" alt="Edition v0.5 on the Apple M5 Pro: every ranked row of the eight added entrants beside the fastest ranked fastsecrets row, for get1 and run1. get1: fastsecrets.soft.get1 3.07 ms; kyvault.file.get1 9.86 ms; tene.no-keychain.get1 112.33 ms.">
+    </picture>
+  </a>
+</p>
+
+Details, pins and modes: `editions/v0.5/README.md`. Every comparison: `expected-v0.5/SUMMARY.md`. Check it: `python3 editions/v0.5/verify_edition.py` re-derives `expected-v0.5/` from `data/v05/m5` and re-runs `verify.py` for v0.3.1.
 <!-- edition-v0.5:end -->
 
 ## Edition v0.4 (M5 only, 2026-12-03): Bypass joins
 
 Edition v0.4 adds the first outside entrant, [Bypass](https://github.com/yaroshevych/bypass) 0.5.0, and measures
 the fastsecrets 0.4.1 release build, on the Apple M5 Pro only. It is its own session set: its rows are never ranked
-or pooled with v0.3.1. The leaderboard opens on it for the M5 (the edition switcher shows v0.3.1). Everything under
+or pooled with v0.3.1. The edition switcher shows it (the leaderboard opens on the newest edition, v0.5). Everything under
 "Results" below is edition v0.3.1 and is unchanged.
 
 Read these with the result:

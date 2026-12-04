@@ -1,5 +1,5 @@
 {
- "edition": "v0.4 (M5), v0.3.1 (M5, Air, Linux)",
+ "edition": "v0.5 (M5), v0.4 (M5), v0.3.1 (M5, Air, Linux)",
  "protocol_file": "https://github.com/abe238/secrets-index/blob/main/PROTOCOL.md",
  "summary": [
   [
@@ -36,11 +36,15 @@
   ],
   [
    "Editions",
-   "Each edition is its own session set with its own harness hash; editions are never pooled or ranked together. v0.3.1 (data 2026-12-02) covers the M5, the Air and Linux. v0.4 (data 2026-12-03, M5 only) adds Bypass 0.5.0 and measures fastsecrets 0.4.1. The leaderboard opens on the newest edition of each machine; the edition switcher shows either one."
+   "Each edition is its own session set with its own harness hash; editions are never pooled or ranked together. v0.3.1 (data 2026-12-02) covers the M5, the Air and Linux. v0.4 (data 2026-12-03, M5 only) adds Bypass 0.5.0 and measures fastsecrets 0.4.1. v0.5 (data 2026-12-04, M5 only) adds eight entrants (mise, dopbase, kyvault, envchain, envio, tene, keypaste and kdbx) and measures fastsecrets 0.5.0. The leaderboard opens on the newest edition of each machine; the edition switcher shows the others."
   ],
   [
    "Edition v0.4 run",
    "The v0.4 sessions ran in the daytime with the owner using the Mac: the benchmark author overrode the driver's night-window and user-idle gates. The load gate and the load rule stayed on; 3 of 18 sessions were discarded by the load rule and replaced. Bypass runs with two per-entrant sandbox exceptions (PROTOCOL.md, v0.4 amendment), in its non-default \"approve for this session\" mode."
+  ],
+  [
+   "Edition v0.5 run",
+   "Ran from 2026-12-04 02:01 to 2026-12-04 05:34 PT, 15 sessions. Every session ran inside the protocol's 23:00 to 08:00 window. No session was discarded. Each added entrant runs in the mode named on its rows, with its default mode and the reason when that default cannot be timed. Every other entrant's row is compared with every fastsecrets row of the same operation and store shape (expected-v0.5/SUMMARY.md)."
   ],
   [
    "Author's entrant",
@@ -48,7 +52,7 @@
   ],
   [
    "Check it yourself",
-   "Every timed attempt is in the repository. python3 verify.py recomputes every table and verdict of v0.3.1 with Python 3 and checks them byte for byte; python3 editions/v0.4/verify_edition.py re-derives edition v0.4."
+   "Every timed attempt is in the repository. python3 verify.py recomputes every table and verdict of v0.3.1 with Python 3 and checks them byte for byte; python3 editions/v0.4/verify_edition.py re-derives edition v0.4; python3 editions/v0.5/verify_edition.py re-derives edition v0.5."
   ]
  ],
  "links": {
