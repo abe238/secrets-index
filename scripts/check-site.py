@@ -42,11 +42,13 @@ def f2(x):
     return "-" if x is None else "%.2f" % x
 
 
-def check_view(page, D, machine, op, tag):
-    page.evaluate("h => { location.hash = h }", "#machine=%s&op=%s&mode=all" % (machine, op))
-    page.wait_for_function("h => location.hash === h && document.querySelector('#f-op').value === %r" % op,
-                           arg="#machine=%s&op=%s&mode=all" % (machine, op))
-    want = [r for r in D["rows"] if r["machine"] == machine and r["op"] == op]
+def check_view(page, D, edition, machine, op, tag):
+    h = "#machine=%s&op=%s&mode=all&ed=%s" % (machine, op, edition)
+    page.evaluate("h => { location.hash = h }", h)
+    page.wait_for_function("h => location.hash === h && document.querySelector('#f-op').value === %r" % op, arg=h)
+    if not page.text_content("#machine-note").startswith("Edition %s " % edition):
+        bad("%s %s/%s/%s: machine note does not name the edition: %r" % (tag, edition, machine, op, page.text_content("#machine-note")[:60]))
+    want = [r for r in D["rows"] if r["machine"] == machine and r["op"] == op and r["edition"] == edition]
     byid = {r["id"]: r for r in want}
     # Table: measured rows in the main body, not-measured rows in their own group.
     got = page.evaluate("""() => Array.from(document.querySelectorAll('#board-main tr, #board-nm tr')).map(tr => ({
@@ -121,19 +123,19 @@ def check_view(page, D, machine, op, tag):
     for rid, val in page.evaluate("() => Array.from(document.querySelectorAll('#chart-modes .crow')).map(li => [li.dataset.row, li.querySelector('a.val').textContent])"):
         if rid not in byid or f2(byid[rid]["median_ms"]) != val:
             bad("%s modes %s: label %r" % (tag, rid, val))
-    lab = {m["label"]: m["id"] for m in D["machines"]}
-    for head, rid, val in page.evaluate("""() => Array.from(document.querySelectorAll('#chart-machines .mini')).flatMap(p =>
-            Array.from(p.querySelectorAll('.crow')).map(li => [p.querySelector('h4').textContent.replace(/\\s+\\(selected\\)$/, ''),
+    for mid, ed, head, rid, val in page.evaluate("""() => Array.from(document.querySelectorAll('#chart-machines .mini')).flatMap(p =>
+            Array.from(p.querySelectorAll('.crow')).map(li => [p.dataset.machine, p.dataset.edition, p.querySelector('h4').textContent,
             li.dataset.row, li.querySelector('a.val').textContent]))"""):
-        mid = lab.get(head)
-        if not any(x["id"] == rid and x["machine"] == mid and f2(x["median_ms"]) == val for x in D["rows"]):
-            bad("%s machines %s on %s: label %r" % (tag, rid, head, val))
+        if ed not in head:
+            bad("%s machines panel %r does not name its edition %s" % (tag, head, ed))
+        if not any(x["id"] == rid and x["machine"] == mid and x["edition"] == ed and f2(x["median_ms"]) == val for x in D["rows"]):
+            bad("%s machines %s on %s %s: label %r" % (tag, rid, mid, ed, val))
     for rid, val in page.evaluate("() => Array.from(document.querySelectorAll('#chart-tails .crow')).map(li => [li.dataset.row, li.querySelector('a.val').textContent])"):
         r = byid[rid]
         if val != "p99 %.2f×" % (r["p99_ms"] / r["median_ms"]):
             bad("%s tails %s: %r" % (tag, rid, val))
     # Paired comparisons, including the rows behind "Show all".
-    cs = [c for c in D["comparisons"] if c["machine"] == machine and c["op"] == op]
+    cs = [c for c in D["comparisons"] if c["machine"] == machine and c["op"] == op and c["edition"] == edition]
     got = page.evaluate("() => Array.from(document.querySelectorAll('#cmp tbody tr')).map(tr => Array.from(tr.children).map(td => td.textContent))")
     exp = []
     for c in cs:
@@ -173,7 +175,7 @@ def main():
     args = ap.parse_args()
     from playwright.sync_api import sync_playwright
     D = json.load(open(os.path.join(REPO, "site", "data", "index.json")))
-    pairs = sorted({(r["machine"], r["op"]) for r in D["rows"]})
+    pairs = sorted({(r["edition"], r["machine"], r["op"]) for r in D["rows"]})
     with tempfile.TemporaryDirectory() as tmp:
         site = os.path.join(tmp, "site")
         subprocess.run(["bash", os.path.join(REPO, "scripts", "build-site.sh"), site], check=True, stdout=subprocess.DEVNULL)
@@ -194,13 +196,15 @@ def main():
                             page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
                             page.goto(url + "#machine=m5&op=get1&mode=all")
                             page.wait_for_selector("html[data-ready]", timeout=15000)
-                            views = pairs if (w == 1440 and scheme == "light") else [("m5", "get1"), ("vps", "get1"), ("air", "par20"), ("vps-strict", "dump")]
-                            for m, o in views:
-                                check_view(page, D, m, o, tag)
-                                layout(page, w, "%s %s/%s" % (tag, m, o))
+                            views = pairs if (w == 1440 and scheme == "light") else [
+                                ("v0.4", "m5", "get1"), ("v0.4", "m5", "run1"), ("v0.3.1", "m5", "get1"), ("v0.3.1", "vps", "get1"),
+                                ("v0.3.1", "air", "par20"), ("v0.3.1", "vps-strict", "dump")]
+                            for e, m, o in views:
+                                check_view(page, D, e, m, o, tag)
+                                layout(page, w, "%s %s/%s/%s" % (tag, e, m, o))
                                 sw = page.evaluate("document.documentElement.scrollWidth")
                                 if sw > w:
-                                    bad("%s %s/%s: page scrolls sideways (%d > %d)" % (tag, m, o, sw, w))
+                                    bad("%s %s/%s/%s: page scrolls sideways (%d > %d)" % (tag, e, m, o, sw, w))
                             if errs:
                                 bad("%s: console errors %s" % (tag, errs))
                             ctx.close()
@@ -208,7 +212,7 @@ def main():
                     browser.close()
         finally:
             srv.shutdown()
-    print("checked %d machine/operation pairs, %d rows" % (len(pairs), len(D["rows"])))
+    print("checked %d edition/machine/operation views, %d rows" % (len(pairs), len(D["rows"])))
     if FAIL:
         sys.exit("%d failures" % len(FAIL))
     print("all checks passed")
@@ -274,7 +278,9 @@ def interactions(browser, url, D, bname):
     if foot != 'Made by <a href="https://abediaz.com">abe238</a>.':
         bad("%s: footer %r" % (tag, foot))
     more_interactions(page, D, tag)
+    editions(page, D, tag)
     ctx.close()
+    anchors(browser, url, tag)
     # A shared link with &tool= opens that entrant's drawer on load.
     ctx = browser.new_context(viewport={"width": 1280, "height": 900})
     page = ctx.new_page()
@@ -313,7 +319,7 @@ def more_interactions(page, D, tag):
     nm = [r for r in D["rows"] if r["median_ms"] is None]
     if nm:
         r = nm[0]
-        page.evaluate("h => { location.hash = h }", "#machine=%s&op=%s&mode=all" % (r["machine"], r["op"]))
+        page.evaluate("h => { location.hash = h }", "#machine=%s&op=%s&mode=all&ed=%s" % (r["machine"], r["op"], r["edition"]))
         page.wait_for_function("op => document.querySelector('#f-op').value === op", arg=r["op"])
         if page.is_visible("#board-nm tr"):
             bad("%s: not-measured group open by default" % tag)
@@ -322,9 +328,9 @@ def more_interactions(page, D, tag):
             bad("%s: not-measured group did not open" % tag)
         page.click("#board-nm-head button")
     # Show all comparisons.
-    page.evaluate("h => { location.hash = h }", "#machine=m5&op=get1&mode=all")
-    page.wait_for_function("document.querySelector('#f-op').value === 'get1' && document.querySelector('#f-machine').value === 'm5'")
-    n = len([c for c in D["comparisons"] if c["machine"] == "m5" and c["op"] == "get1"])
+    page.evaluate("h => { location.hash = h }", "#machine=m5&op=get1&mode=all&ed=v0.3.1")
+    page.wait_for_function("document.querySelector('#f-op').value === 'get1' && document.querySelector('#f-machine').value === 'm5' && location.hash.indexOf('ed=v0.3.1') > 0")
+    n = len([c for c in D["comparisons"] if c["machine"] == "m5" and c["op"] == "get1" and c["edition"] == "v0.3.1"])
     if n > 8:
         page.click("#cmp-more button")
         if page.locator("#cmp tbody tr:visible").count() != n:
@@ -346,6 +352,65 @@ def more_interactions(page, D, tag):
             bad("%s: drawer machine switch" % tag)
     page.mouse.click(5, 5)  # the backdrop: outside the dialog box
     page.wait_for_function("!document.querySelector('#drawer').open", timeout=3000)
+
+
+
+def editions(page, D, tag):
+    """The default view is the newest edition of each machine; the switcher changes it and fires a filter event."""
+    newest = {}
+    for m in D["machines"]:
+        newest.setdefault(m["id"], m["edition"])
+    page.evaluate("h => { location.hash = h }", "#machine=m5&op=get1&mode=all")
+    page.wait_for_function("document.querySelector('#f-machine').value === 'm5' && document.querySelector('#f-op').value === 'get1'")
+    if page.input_value("#f-edition") != "latest" or not page.text_content("#machine-note").startswith("Edition %s " % newest["m5"]):
+        bad("%s: default m5 view is not the newest edition %s" % (tag, newest["m5"]))
+    ids = page.evaluate("Array.from(document.querySelectorAll('#board-main .rid')).map(e => e.textContent)")
+    want = sorted(r["id"] for r in D["rows"] if r["machine"] == "m5" and r["op"] == "get1" and r["edition"] == newest["m5"]
+                  and r["median_ms"] is not None)
+    if sorted(ids) != want:
+        bad("%s: default m5/get1 rows are not edition %s" % (tag, newest["m5"]))
+    notes = page.evaluate("Array.from(document.querySelectorAll('#board-main tr')).filter(tr => tr.querySelector('.tag-note')).map(tr => tr.querySelector('.rid').textContent)")
+    if sorted(notes) != sorted(i for i in want if i.split(".")[0] in D.get("entrant_notes", {})):
+        bad("%s: entrant-note tags on %s" % (tag, notes))
+    page.evaluate("() => { window.__ev = [] }")
+    page.select_option("#f-edition", "v0.3.1")
+    page.wait_for_function("location.hash.indexOf('&ed=v0.3.1') > 0")
+    if page.evaluate("window.__ev") != [["edition", "v0.3.1"]]:
+        bad("%s: edition filter event %s" % (tag, page.evaluate("window.__ev")))
+    if not page.text_content("#machine-note").startswith("Edition v0.3.1 "):
+        bad("%s: v0.3.1 view note %r" % (tag, page.text_content("#machine-note")[:40]))
+    opts = page.evaluate("Array.from(document.querySelectorAll('#f-machine option')).map(o => o.value)")
+    if opts != ["m5", "air", "vps", "vps-strict"]:
+        bad("%s: v0.3.1 machine options %s" % (tag, opts))
+    page.select_option("#f-edition", "v0.4")
+    page.wait_for_function("location.hash.indexOf('&ed=v0.4') > 0")
+    opts = page.evaluate("Array.from(document.querySelectorAll('#f-machine option')).map(o => o.value)")
+    if opts != [m for m, e in newest.items() if e == "v0.4"]:
+        bad("%s: v0.4 machine options %s" % (tag, opts))
+    page.select_option("#f-edition", "latest")
+    page.wait_for_function("location.hash.indexOf('&ed=') < 0")
+
+
+def anchors(browser, url, tag):
+    """Section links survive the app: a deep link and a subnav click both keep #methodology and show the section."""
+    ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = ctx.new_page()
+    page.goto(url + "#methodology")
+    page.wait_for_selector("html[data-ready]")
+    page.wait_for_timeout(300)
+    top = page.evaluate("document.querySelector('#methodology').getBoundingClientRect().top")
+    if page.evaluate("location.hash") != "#methodology" or not (-5 <= top <= 120):
+        bad("%s: #methodology deep link: hash %s, section top %.0f" % (tag, page.evaluate("location.hash"), top))
+    page.evaluate("() => window.scrollTo(0, 0)")
+    page.click(".subnav a[href='#entrants']")
+    page.wait_for_timeout(500)
+    top = page.evaluate("document.querySelector('#entrants').getBoundingClientRect().top")
+    if page.evaluate("location.hash") != "#entrants" or not (-5 <= top <= 120):
+        bad("%s: subnav #entrants: hash %s, section top %.0f" % (tag, page.evaluate("location.hash"), top))
+    # A filter change after a section link takes the address bar back for the view.
+    page.select_option("#f-op", "get5")
+    page.wait_for_function("location.hash.indexOf('op=get5') > 0")
+    ctx.close()
 
 
 if __name__ == "__main__":

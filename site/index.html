@@ -27,7 +27,7 @@
 
 <div class="hero" id="top" data-ga-place="header">
   <div class="wrap">
-    <p class="kicker"><span class="pill">Benchmark <span id="edition-label">v0.3.1</span></span> <span id="hero-date" class="mono"></span></p>
+    <p class="kicker"><span class="pill">Benchmark <span id="edition-label">v0.4 · v0.3.1</span></span> <span id="hero-date" class="mono"></span></p>
     <h1>secrets-<mark>index</mark></h1>
     <p class="lede">How fast can a command-line agent read a secret when the key stays on the same machine?
       One table per operation and machine, no blended score. Every timed attempt is published, and
@@ -50,10 +50,14 @@
   <section id="leaderboard" aria-labelledby="lb-title">
     <div class="head">
       <h2 id="lb-title">Leaderboard</h2>
-      <p>Pick a machine and an operation. Every chart and table below follows these filters.</p>
+      <p>Pick a machine and an operation. Every chart and table below follows these filters. Each machine opens on its
+        newest edition; editions are separate session sets and are never ranked together.</p>
     </div>
     <div class="panel controls-panel">
       <form class="controls" onsubmit="return false">
+        <label class="field" data-filter="edition"><span class="lbl">Edition</span>
+          <select id="f-edition" name="edition"></select>
+        </label>
         <label class="field" data-filter="machine"><span class="lbl">Machine</span>
           <select id="f-machine" name="machine"></select>
         </label>
@@ -123,7 +127,7 @@
       operation, over ranked rows of every key mode; filtering a mode leaves the ranks as they are.</p>
 
     <h3 class="h3" id="cmp-title">Paired comparisons for this operation</h3>
-    <p class="note small">The benchmark's verdicts, as published. Row A is the author's entrant in each pair, because those
+    <p class="note small" id="cmp-note">The benchmark's verdicts, as published. Row A is the author's entrant in each pair, because those
       are the comparisons the claim set makes. "A faster" or "B faster" needs the 95% interval to exclude zero and the
       difference to exceed both 0.5 ms and 5% of the faster row.</p>
     <div class="table-scroll" tabindex="0" role="region" aria-labelledby="cmp-title">
@@ -231,16 +235,17 @@
   <section id="data" aria-labelledby="d-title">
     <div class="head">
       <h2 id="d-title">Data</h2>
-      <p>Generated from the published outputs in <code>expected/</code> by <code>scripts/build-index-data.py</code>,
+      <p>Generated from the published outputs in <code>expected/</code> and <code>expected-v0.4/</code> by <code>scripts/build-index-data.py</code>,
         which checks every number against a second published source before writing.</p>
     </div>
     <ul class="downloads">
       <li><a data-file="index.json" href="data/index.json" download><span class="mono">index.json</span><span>every row and paired verdict, all machines</span></a></li>
       <li><a data-file="methodology.json" href="data/methodology.json" download><span class="mono">methodology.json</span><span>the rules summary above</span></a></li>
-      <li><a data-file="editions/v0.3.1.json" href="data/editions/v0.3.1.json" download><span class="mono">editions/v0.3.1.json</span><span>this edition, frozen</span></a></li>
+      <li><a data-file="editions/v0.4.json" href="data/editions/v0.4.json" download><span class="mono">editions/v0.4.json</span><span>edition v0.4 (M5), frozen</span></a></li>
+      <li><a data-file="editions/v0.3.1.json" href="data/editions/v0.3.1.json" download><span class="mono">editions/v0.3.1.json</span><span>edition v0.3.1 (M5, Air, Linux), frozen</span></a></li>
     </ul>
     <p class="small">Raw attempts, one line per timed run: <a href="https://github.com/abe238/secrets-index/tree/main/data/v03">data/v03</a>
-      in the repository. Apache-2.0.</p>
+      (v0.3.1) and <a href="https://github.com/abe238/secrets-index/tree/main/data/v04">data/v04</a> (v0.4) in the repository. Apache-2.0.</p>
   </section>
 </main>
 

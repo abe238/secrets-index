@@ -1,5 +1,5 @@
 {
- "edition": "v0.3.1",
+ "edition": "v0.4 (M5), v0.3.1 (M5, Air, Linux)",
  "protocol_file": "https://github.com/abe238/secrets-index/blob/main/PROTOCOL.md",
  "summary": [
   [
@@ -35,12 +35,20 @@
    "On the shared Linux server, 9 of 11 main sessions broke the load rule because of CPU steal from other tenants. The protocol requires both views: as published (rule waived) and strict (rule applied, so main-session rows cannot be ranked)."
   ],
   [
+   "Editions",
+   "Each edition is its own session set with its own harness hash; editions are never pooled or ranked together. v0.3.1 (data 2026-12-02) covers the M5, the Air and Linux. v0.4 (data 2026-12-03, M5 only) adds Bypass 0.5.0 and measures fastsecrets 0.4.1. The leaderboard opens on the newest edition of each machine; the edition switcher shows either one."
+  ],
+  [
+   "Edition v0.4 run",
+   "The v0.4 sessions ran in the daytime with the owner using the Mac: the benchmark author overrode the driver's night-window and user-idle gates. The load gate and the load rule stayed on; 3 of 18 sessions were discarded by the load rule and replaced. Bypass runs with two per-entrant sandbox exceptions (PROTOCOL.md, v0.4 amendment), in its non-default \"approve for this session\" mode."
+  ],
+  [
    "Author's entrant",
    "The benchmark's author also wrote fastsecrets and the bash tool in the secrets-bash rows. Both are tagged author everywhere and measured by the same harness and rules as every other row."
   ],
   [
    "Check it yourself",
-   "Every timed attempt is in the repository. python3 verify.py recomputes every table and verdict with Python 3 and checks them byte for byte."
+   "Every timed attempt is in the repository. python3 verify.py recomputes every table and verdict of v0.3.1 with Python 3 and checks them byte for byte; python3 editions/v0.4/verify_edition.py re-derives edition v0.4."
   ]
  ],
  "links": {

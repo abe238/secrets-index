@@ -70,7 +70,8 @@ appended v0.4 amendment (below), approved by the benchmark author on 2026-12-03.
   Result: 179 rows. The fastsecrets rows keep their argv and stores. Only the binary staged at
   `{tools}/fastsecrets/fastsecrets` changes, to the 0.4.1 release binary.
 - **Results.** They go to `data/v04/m5/` (sessions) and to `expected-v0.4/`, a sibling of `expected/`.
-  - The site leaderboard (`scripts/build-index-data.py`) reads only `expected/`.
+  - The site leaderboard (`scripts/build-index-data.py`) reads `expected/` for v0.3.1 and `expected-v0.4/` for v0.4,
+    and keeps them apart as two editions (an edition switcher; each machine opens on its newest edition).
   - The fastsecrets site check (`check.mjs`) treats every entry of `expected/` as a file.
   - So the new edition never goes inside `expected/`.
 - **Session set.** The same structure as v0.3.1 on the M5: `drive-idle.sh m5 5 8 20`. That means main, par20 and

@@ -99,6 +99,7 @@ h1 mark { background: var(--mark); color: var(--mark-ink); padding: 0 0.12em; bo
 @media (prefers-color-scheme: dark) { .btn.primary { border-color: var(--mark); } }
 .coi { max-width: 720px; margin: 0 auto; color: var(--soft); font-size: 14.5px; }
 .tag { display: inline-block; padding: 0 6px; border-radius: 4px; background: var(--tag-bg); color: var(--tag-text); font-family: var(--mono); font-size: 11px; font-weight: 600; line-height: 1.7; vertical-align: 1px; letter-spacing: 0.02em; }
+.tag-note { background: var(--surface-2); color: var(--soft); box-shadow: inset 0 0 0 1px var(--line); font-weight: 500; }
 
 /* Section nav */
 .subnav { position: sticky; top: 0; z-index: 30; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 24px; padding: 10px 12px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -348,6 +349,7 @@ td.rk { font-family: var(--display); font-weight: 800; font-size: 16px; }
 .dr-head > div { flex: 1; min-width: 0; }
 .dr-head h2 { font-size: 28px; overflow-wrap: anywhere; }
 .dr-links { margin: 4px 0 0; font-size: 14px; display: flex; gap: 6px 14px; flex-wrap: wrap; }
+.dr-note { flex-basis: 100%; font-size: 13px; line-height: 1.5; color: var(--soft); }
 .dr-close { font: inherit; font-family: var(--mono); font-size: 12px; border: 2px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); padding: 4px 12px; cursor: pointer; box-shadow: 2px 2px 0 var(--shadow); }
 .dr-machines { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 6px; }
 .dr-machines button { font: inherit; font-family: var(--mono); font-size: 12px; border: 2px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--soft); padding: 3px 12px; cursor: pointer; }

@@ -37,7 +37,8 @@
       if (!a) return;
       var href = a.getAttribute("href");
       if (a.hasAttribute("data-request-tool")) send("request_tool", { location: place(a) });
-      else if (a.hasAttribute("data-fastsecrets")) send("fastsecrets_click", { location: place(a) });
+      /* fastsecrets links count as repo_click (a key event), told apart by location: "fastsecrets-<place>". */
+      else if (a.hasAttribute("data-fastsecrets")) send("repo_click", { location: "fastsecrets-" + place(a) });
       else if (a.hasAttribute("data-file")) send("data_download", { file: a.getAttribute("data-file") });
       else if (href === REPO) send("repo_click", { location: place(a) });
     });

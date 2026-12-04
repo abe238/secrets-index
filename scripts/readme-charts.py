@@ -2,8 +2,9 @@
 """Chart images for README.md, drawn only from the site data (never typed by hand).
 
 Usage: python3 -I -B scripts/readme-charts.py [OUT_DIR]   (default: .github/assets/charts)
-Reads site/data/index.json and the edition file it points to (site/data/editions/<edition>.json),
-writes one light and one dark SVG per chart. Standard library only. Rerun it after
+Reads the frozen edition files site/data/editions/v0.3.1.json and v0.4.json (and checks that
+site/data/index.json carries the same records), writes one light and one dark SVG per chart.
+Every chart draws one edition only, named in its footer. Standard library only. Rerun it after
 scripts/build-index-data.py whenever a new edition is published.
 
 Selection rules (stated in each chart, so the picture never hides a row by hand):
@@ -22,9 +23,13 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, ".github", "assets", "charts")
 SITE = "https://secrets-index.abediaz.ai/"
 
-ed = json.load(open(os.path.join(HERE, "site", "data", "index.json")))
-_edfile = json.load(open(os.path.join(HERE, "site", "data", "editions", ed["edition"] + ".json")))
-assert _edfile["rows"] == ed["rows"], "site/data/index.json and its edition file disagree; rebuild the site data"
+_index = json.load(open(os.path.join(HERE, "site", "data", "index.json")))
+EDS = {e: json.load(open(os.path.join(HERE, "site", "data", "editions", e + ".json"))) for e in ("v0.3.1", "v0.4")}
+for _e, _f in EDS.items():
+    assert [dict(r, edition=_e) for r in _f["rows"]] == [r for r in _index["rows"] if r["edition"] == _e], \
+        "site/data/index.json and editions/%s.json disagree; rebuild the site data" % _e
+ed = EDS["v0.3.1"]  # every chart except the v0.4 one draws edition v0.3.1
+ed4 = EDS["v0.4"]
 ROWS = ed["rows"]
 MACHINES = {m["id"]: m for m in ed["machines"]}
 
@@ -240,8 +245,9 @@ def footer(s, y, text):
     return y + 26
 
 
-def src_line(machines):
-    return (f"secrets-index {ed['edition']} ({ed['data_date']}). Median of session medians; p90 pooled. "
+def src_line(machines, e=None):
+    e = e or ed
+    return (f"secrets-index, edition {e['edition']} (data {e['data_date']}). Median of session medians; p90 pooled. "
             f"Interactive: {SITE.replace('https://', '').rstrip('/')}")
 
 
@@ -341,13 +347,45 @@ def chart_scale(theme, machines=("m5", "air", "vps"), ops=("get1", "get1.s500", 
     return s.doc(y, "secrets-index: store size")
 
 
+def chart_bypass(theme, machine="m5", ops=("get1", "get5", "get1big", "run1", "run5", "par20")):
+    """Edition v0.4: every Bypass row beside every fastsecrets row of the same op it was compared with."""
+    s = Svg(THEMES[theme])
+    rows4 = {r["id"]: r for r in ed4["rows"] if r["machine"] == machine}
+    m = next(x for x in ed4["machines"] if x["id"] == machine)
+    y = header(s, f"Edition v0.4: Bypass 0.5.0 and fastsecrets 0.4.1, {mname(m)}",
+               ["Every Bypass row, and every fastsecrets row of the same operation that it was compared with in "
+                "expected-v0.4/SUMMARY.md (store-size variants left out). Bypass runs in its non-default session-approval "
+                "mode, with a resident daemon, a passphrase-wrapped vault and two sandbox exceptions (PROTOCOL.md v0.4).",
+                "Bypass get1, get5, get1big and par20 are compositions (a second program prints the value), so they are "
+                "not ranked; they are drawn and labeled. Milliseconds; shorter is faster. Each panel has its own scale.",
+                "Ran in the daytime with the owner using the Mac (load gate and load rule on; see editions/v0.4/README.md)."])
+    def nm(r):
+        return label(r) + ("" if r["ranked"] else " (not ranked)")
+    for op in ops:
+        pairs = [c for c in ed4["comparisons"] if c["machine"] == machine and c["op"] == op]
+        ids = [pairs[0]["a"]] + [c["b"] for c in pairs if rows4[c["b"]]["op"] == op and c["diff_ms"] is not None]
+        rows = sorted((rows4[i] for i in ids), key=lambda r: r["median_ms"])
+        y = panel(s, PAD, y + 4, W - 2 * PAD, op, rows, desc=OPS[op], name_fn=nm) + 16
+    unpaired = [c for c in ed4["comparisons"] if c["machine"] == machine and c["diff_ms"] is None]
+    for c in unpaired:
+        rows = sorted((rows4[c["a"]], rows4[c["b"]]), key=lambda r: r["median_ms"])
+        y = panel(s, PAD, y + 4, W - 2 * PAD, f"{rows4[c['a']]['op']}: no paired verdict", rows, name_fn=nm,
+                  desc=f"{c['a']} and {c['b']} ran in different passes (rows over 250 ms run in a slow pass), so "
+                       f"there is no paired comparison. On the median, {'Bypass' if c['a_median_ms'] < c['b_median_ms'] else 'fastsecrets'} "
+                       f"is faster here.") + 16
+    y = legend(s, y + 4, [("author", "fastsecrets [author]"), ("other", "Bypass")])
+    y = footer(s, y, src_line([machine], ed4))
+    return s.doc(y, f"secrets-index edition v0.4: Bypass and fastsecrets, {m['label']}")
+
+
 def banner(theme):
     t = THEMES[theme]
     s = Svg(t)
     h = 230
-    tools = sorted({r["tool"] for r in ROWS if r["bucket"] != "floor"})
-    ops = [o for o in ed["ops"] if o["id"] != "floor"]
-    nmach = len([m for m in ed["machines"] if not m["id"].endswith("-strict")])
+    eds = [ed4, ed]
+    tools = sorted({r["tool"] for e in eds for r in e["rows"] if r["bucket"] != "floor"})
+    ops = sorted({o["id"] for e in eds for o in e["ops"] if o["id"] != "floor"})
+    nmach = len({m["id"] for e in eds for m in e["machines"] if not m["id"].endswith("-strict")})
     ix, iy, sz = W / 2 - 24, 30, 48
     s.rect(ix, iy, sz, sz, t["author"], rx=10.5)
     ink = t["bg"]
@@ -355,7 +393,7 @@ def banner(theme):
         s.rect(ix + bx * 1.5, iy + by * 1.5, 6, bh * 1.5, ink)
     s.text(W / 2, 124, "secrets-index", size=38, weight=750, anchor="middle")
     s.text(W / 2, 158, "How fast can an agent read a secret?", size=19, weight=500, anchor="middle", fill=t["muted"])
-    s.text(W / 2, 192, f"{len(tools)} tools \u00b7 {len(ops)} operations \u00b7 {nmach} machines \u00b7 edition {ed['edition']} \u00b7 every attempt published",
+    s.text(W / 2, 192, f"{len(tools)} tools \u00b7 {len(ops)} operations \u00b7 {nmach} machines \u00b7 editions {ed4['edition']} (M5) and {ed['edition']} \u00b7 every attempt published",
            size=12.5, anchor="middle", mono=True, fill=t["muted"])
     return s.doc(h, "secrets-index: how fast can an agent read a secret?")
 
@@ -364,6 +402,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     charts = {
         "banner": banner,
+        "bypass-m5-v04": chart_bypass,
         "reads-m5": lambda t: chart_ops(t, "m5", ("get1", "get5", "get1big", "miss"), "Reading secrets"),
         "runs-m5": lambda t: chart_ops(t, "m5", ("run1", "run5", "par20", "cold"), "Starting programs, parallel and cold reads"),
         "key-modes-m5": chart_modes,
