@@ -1,0 +1,228 @@
+{
+ "format": "sik-entrant/1",
+ "name": "envio",
+ "status": "validated",
+ "source": "Rows written 2026-12-03 from envio v0.8.0 source (src/bin/envio) and docs/usage.md, run through sik check/setup/validate (5/5 every row) and a quick run. Archive sha256 = GitHub release asset digest = own download.",
+ "blockers": [],
+ "meta": {
+  "tool": "envio",
+  "version": "0.8.0",
+  "homepage": "https://github.com/humblepenguinn/envio",
+  "license": "MIT/Apache-2.0",
+  "default_mode": {
+   "timeable": false,
+   "doc": "https://github.com/humblepenguinn/envio/blob/v0.8.0/docs/usage.md",
+   "what": "interactive `envio create` asks for a cipher and then offers to store the profile key in the OS keyring (default yes); later reads take the key from the login keychain. Not timeable here (login keychain)."
+  },
+  "key_at_rest": "passphrase-wrapped",
+  "resident": "none",
+  "caches_plaintext_values": false,
+  "notes": "Rows use envio's documented automation path: passphrase cipher (Argon2id + ChaCha20-Poly1305), key from ENVIO_KEY (docs/usage.md 'Environment Variables'), keyring declined at create. Profiles live in <cwd>/.envio/profiles. Every envio call runs an update check: it reads {home}/Library/Caches/envio/cache.bin and, when that is older than 7 days, asks the GitHub API (denied by the sandbox; envio then prints 'Error: Failed to get latest version' on STDOUT and writes a fresh cache). Setup writes the cache, so timed rows never reach the network. Errors print on stdout, so miss and wrongkey cannot meet the empty-stdout contract."
+ },
+ "artifacts": {
+  "darwin-arm64": [
+   {
+    "name": "envio",
+    "version": "0.8.0",
+    "url": "https://github.com/humblepenguinn/envio/releases/download/v0.8.0/envio-v0.8.0-aarch64-apple-darwin.tar.gz",
+    "file": "envio-v0.8.0-aarch64-apple-darwin.tar.gz",
+    "kind": "tar.gz",
+    "sha256": "14fd96e7fc188077ff9ced8609431ec72fc05b6fa5906457f99cd9babfc1bb39",
+    "checksum_file": null,
+    "stage": {
+     "envio/envio": {
+      "from": "envio-v0.8.0-aarch64-apple-darwin/envio",
+      "sha256": "41a1de15cc16e1a59a7639b6625c744d2961c2c5db1eb9077db9a8d6a827728a"
+     }
+    }
+   }
+  ]
+ },
+ "extra_tools": [],
+ "requires": [],
+ "entrant": {
+  "setup": [
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "cd {entrant} && {tools}/envio/envio init >/dev/null && /usr/bin/grep -E '^BENCH_TOKEN_01=' | /usr/bin/sed 's/^[^=]*=//' | { /bin/sleep 1; while IFS= read -r v; do printf '%s\\r' \"$v\"; /bin/sleep 0.2; done; printf 'n\\r'; /bin/sleep 1; } | /usr/bin/script -q /dev/null {tools}/envio/envio create bench1 -k passphrase -e BENCH_TOKEN_01 2>&1 | /usr/bin/grep -c 'keyring?.*No' | /usr/bin/grep -qx 1 && test -f .envio/profiles/bench1.envio"
+    ],
+    "env": {
+     "ENVIO_KEY": "bench-dummy-passphrase",
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "fixture:main",
+    "label": "init + one-value profile"
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "cd {entrant} && /usr/bin/grep -E '^BENCH_TOKEN_0[1-5]=' | /usr/bin/sed 's/^[^=]*=//' | { /bin/sleep 1; while IFS= read -r v; do printf '%s\\r' \"$v\"; /bin/sleep 0.2; done; printf 'n\\r'; /bin/sleep 1; } | /usr/bin/script -q /dev/null {tools}/envio/envio create bench5 -k passphrase -e BENCH_TOKEN_01 -e BENCH_TOKEN_02 -e BENCH_TOKEN_03 -e BENCH_TOKEN_04 -e BENCH_TOKEN_05 2>&1 | /usr/bin/grep -c 'keyring?.*No' | /usr/bin/grep -qx 1 && test -f .envio/profiles/bench5.envio"
+    ],
+    "env": {
+     "ENVIO_KEY": "bench-dummy-passphrase",
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "fixture:main",
+    "label": "five-value profile"
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "cd {entrant} && /usr/bin/grep -E '^BENCH_TOKEN_' | /usr/bin/sed 's/^[^=]*=//' | { /bin/sleep 1; while IFS= read -r v; do printf '%s\\r' \"$v\"; /bin/sleep 0.2; done; printf 'n\\r'; /bin/sleep 1; } | /usr/bin/script -q /dev/null {tools}/envio/envio create benchall -k passphrase -e BENCH_TOKEN_01 -e BENCH_TOKEN_02 -e BENCH_TOKEN_03 -e BENCH_TOKEN_04 -e BENCH_TOKEN_05 -e BENCH_TOKEN_06 -e BENCH_TOKEN_07 -e BENCH_TOKEN_08 -e BENCH_TOKEN_09 -e BENCH_TOKEN_10 -e BENCH_TOKEN_11 -e BENCH_TOKEN_12 -e BENCH_TOKEN_13 -e BENCH_TOKEN_14 -e BENCH_TOKEN_15 -e BENCH_TOKEN_16 -e BENCH_TOKEN_17 -e BENCH_TOKEN_18 -e BENCH_TOKEN_19 -e BENCH_TOKEN_20 -e BENCH_TOKEN_21 -e BENCH_TOKEN_22 -e BENCH_TOKEN_23 -e BENCH_TOKEN_24 -e BENCH_TOKEN_25 -e BENCH_TOKEN_26 -e BENCH_TOKEN_27 -e BENCH_TOKEN_28 -e BENCH_TOKEN_29 -e BENCH_TOKEN_30 -e BENCH_TOKEN_31 -e BENCH_TOKEN_32 -e BENCH_TOKEN_33 -e BENCH_TOKEN_34 -e BENCH_TOKEN_35 -e BENCH_TOKEN_36 -e BENCH_TOKEN_37 -e BENCH_TOKEN_38 -e BENCH_TOKEN_39 -e BENCH_TOKEN_40 -e BENCH_TOKEN_41 -e BENCH_TOKEN_42 -e BENCH_TOKEN_43 -e BENCH_TOKEN_44 -e BENCH_TOKEN_45 -e BENCH_TOKEN_46 -e BENCH_TOKEN_47 -e BENCH_TOKEN_48 -e BENCH_TOKEN_49 -e BENCH_TOKEN_50 2>&1 | /usr/bin/grep -c 'keyring?.*No' | /usr/bin/grep -qx 1 && test -f .envio/profiles/benchall.envio"
+    ],
+    "env": {
+     "ENVIO_KEY": "bench-dummy-passphrase",
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "fixture:main",
+    "label": "whole-fixture profile (50 tokens)"
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "cd {entrant} && /usr/bin/grep '^BENCH_BIG_4K=' | /usr/bin/sed 's/^[^=]*=//' | { /bin/sleep 1; /usr/bin/tr -d '\\n'; printf '\\r'; /bin/sleep 1; } | /usr/bin/script -q /dev/null {tools}/envio/envio set benchall BENCH_BIG_4K >/dev/null 2>&1; {tools}/envio/envio show benchall --no-pretty-print | /usr/bin/grep -c '^BENCH_' | /usr/bin/grep -qx 51"
+    ],
+    "env": {
+     "ENVIO_KEY": "bench-dummy-passphrase",
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "fixture:main",
+    "label": "whole-fixture profile: add the 4K value (slow pty feed: a 4 KB line sent before the prompt is up stalls the pty)"
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "cd {entrant} && /usr/bin/grep '^BENCH_BIG_4K=' | /usr/bin/sed 's/^[^=]*=//' | { /bin/sleep 1; /usr/bin/tr -d '\\n'; printf '\\r'; /bin/sleep 1; printf 'n\\r'; /bin/sleep 1; } | /usr/bin/script -q /dev/null {tools}/envio/envio create benchbig -k passphrase -e BENCH_BIG_4K 2>&1 | /usr/bin/grep -c 'keyring?.*No' | /usr/bin/grep -qx 1 && test -f .envio/profiles/benchbig.envio"
+    ],
+    "env": {
+     "ENVIO_KEY": "bench-dummy-passphrase",
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "fixture:main",
+    "label": "one-value profile for the 4K value"
+   }
+  ],
+  "daemons": []
+ },
+ "defaults": {
+  "config": "passphrase",
+  "mode": "non-default: passphrase cipher, key from ENVIO_KEY (documented automation env var), keyring declined",
+  "artifact": "{tools}/envio/envio",
+  "env": {
+   "ENVIO_KEY": "bench-dummy-passphrase",
+   "HOME": "{home}",
+   "TMPDIR": "{tmp}",
+   "PATH": "/usr/bin:/bin"
+  },
+  "cwd": "{entrant}",
+  "provenance": "kit entrant, validated 2026-12-03"
+ },
+ "rows": [
+  {
+   "op": "get1",
+   "argv": [
+    "/bin/sh",
+    "-c",
+    "{tools}/envio/envio show bench1 --no-pretty-print | /usr/bin/sed -n 's/^BENCH_TOKEN_01=//p'"
+   ],
+   "composition": true,
+   "notes": "COMPOSITION: envio has no single-value read; show prints KEY=VALUE lines of a one-value profile and sed keeps the value"
+  },
+  {
+   "op": "get1big",
+   "argv": [
+    "/bin/sh",
+    "-c",
+    "{tools}/envio/envio show benchbig --no-pretty-print | /usr/bin/sed -n 's/^BENCH_BIG_4K=//p'"
+   ],
+   "composition": true,
+   "notes": "COMPOSITION: as get1, on a one-value profile holding the 4K value"
+  },
+  {
+   "op": "dump",
+   "argv": [
+    "{tools}/envio/envio",
+    "show",
+    "benchall",
+    "--no-pretty-print"
+   ],
+   "notes": "whole 51-value profile as KEY=VALUE lines"
+  },
+  {
+   "op": "run1",
+   "argv": [
+    "{tools}/envio/envio",
+    "run",
+    "bench1",
+    "--",
+    "{child}",
+    "{nonce}",
+    "BENCH_TOKEN_01"
+   ],
+   "notes": "one-value profile (run injects every value of the profile); the child also inherits ENVIO_KEY (not a fixture variable)"
+  },
+  {
+   "op": "run5",
+   "argv": [
+    "{tools}/envio/envio",
+    "run",
+    "bench5",
+    "--",
+    "{child}",
+    "{nonce}",
+    "BENCH_TOKEN_01",
+    "BENCH_TOKEN_02",
+    "BENCH_TOKEN_03",
+    "BENCH_TOKEN_04",
+    "BENCH_TOKEN_05"
+   ],
+   "notes": "five-value profile"
+  }
+ ],
+ "skipped": [
+  {
+   "tool": "envio default (key in the OS keyring)",
+   "why": "the default create stores the profile key in the login keychain (confirm prompt, default yes); the kit never touches the login keychain"
+  },
+  {
+   "tool": "envio get5",
+   "why": "no multi-value read; only a composition over show would do it"
+  },
+  {
+   "tool": "envio miss",
+   "why": "envio prints 'Error: ...' on stdout, so a missing name or profile cannot meet the empty-stdout contract (show of a profile without the name exits 0 anyway)"
+  },
+  {
+   "tool": "envio wrongkey",
+   "why": "a wrong ENVIO_KEY exits 1 but prints 'Error: aead::Error' on stdout (contract needs empty stdout)"
+  },
+  {
+   "tool": "envio cold",
+   "why": "cold deletes {home}, which holds the update-check cache; every cold call would then try the network (denied) and print an error on stdout"
+  },
+  {
+   "tool": "envio par20",
+   "why": "get1 is a composition (never ranked); not worth a par20 session"
+  },
+  {
+   "tool": "envio run1-masked",
+   "why": "no masking feature"
+  }
+ ]
+}

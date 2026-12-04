@@ -1,0 +1,154 @@
+{
+ "format": "sik-entrant/1",
+ "name": "kdbx",
+ "status": "validated",
+ "source": "Rows written 2026-12-03 from kdbx 0.14.0 source (src/commands, src/stdin.rs, src/keepass.rs) and README, run through sik check/setup/validate and a quick run. Archive sha256 = GitHub asset digest = the published .sha256 (hash only, no file name, so not used as checksum_file) = own download.",
+ "blockers": [],
+ "meta": {
+  "tool": "kdbx",
+  "version": "0.14.0",
+  "homepage": "https://github.com/daxartio/kdbx",
+  "license": "MIT",
+  "default_mode": {
+   "timeable": true,
+   "doc": "https://github.com/daxartio/kdbx#readme",
+   "what": "with stdin piped, `kdbx pwd` reads the database password as one stdin line and prints the entry's password when stdout is a pipe (README: 'Read password from STDIN', 'Print password/totp to STDOUT')"
+  },
+  "key_at_rest": "passphrase-wrapped",
+  "resident": "none",
+  "caches_plaintext_values": false,
+  "notes": "Every row is a COMPOSITION: timed rows get no stdin, so sh pipes the dummy password from KDBX_PW. The vault is the Bypass entrant's fixture builder (editions/v0.4/bypass/mkvault, gokeepasslib v3.6.0 default KDBX 4 header; built with Go into the run root): kdbx's own `add` cannot be seeded from a pipe (with stdin not a TTY, read_text reads ALL of stdin into the Title, so the value would land in the unprotected title), and through a pty its canonical-mode password read is expected to cut the 4 KB value at the 1024-byte line limit (inferred, not run). Entry lookup is exact (title or full path), checked with a prefix query. Never pass -p (--use-keyring = OS keychain)."
+ },
+ "artifacts": {
+  "darwin-arm64": [
+   {
+    "name": "kdbx",
+    "version": "0.14.0",
+    "url": "https://github.com/daxartio/kdbx/releases/download/0.14.0/kdbx-0.14.0-aarch64-apple-darwin.tar.gz",
+    "file": "kdbx-0.14.0-aarch64-apple-darwin.tar.gz",
+    "kind": "tar.gz",
+    "sha256": "710452c17ad3b01a63cfe174918bfc00795b1fd1e5ea1294c7f8ad58db6ca7c3",
+    "checksum_file": null,
+    "stage": {
+     "kdbx/kdbx": {
+      "from": "kdbx-0.14.0-aarch64-apple-darwin/kdbx",
+      "sha256": "412e62daad4e31c129bfccbbbc08823a87b3c0f6c2554b491132697613b1a91b"
+     }
+    }
+   }
+  ]
+ },
+ "extra_tools": [
+  {
+   "stage": "kdbx/mkvault",
+   "build_go": "editions/v0.4/bypass/mkvault",
+   "sha256": "072a8218ca4f953f9e5dd63ae41686874483a35463b328223c3774475e7d056d",
+   "what": "the Bypass entrant's KDBX fixture builder (KEY=VALUE on stdin, password from BYPASS_BENCH_PASSWORD); same build as bypass.json"
+  }
+ ],
+ "requires": [],
+ "entrant": {
+  "setup": [
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "/bin/rm -f {entrant}/bench.kdbx && BYPASS_BENCH_PASSWORD=\"$KDBX_PW\" {tools}/kdbx/mkvault {entrant}/bench.kdbx >/dev/null"
+    ],
+    "env": {
+     "KDBX_PW": "bench-dummy-passphrase",
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "fixture:main",
+    "label": "vault (mkvault, 51 entries, password only)"
+   }
+  ],
+  "daemons": []
+ },
+ "defaults": {
+  "config": "stdin-password",
+  "mode": "default with stdin piped: database password as one stdin line, stdout a pipe",
+  "artifact": "{tools}/kdbx/kdbx",
+  "env": {
+   "KDBX_PW": "bench-dummy-passphrase",
+   "HOME": "{home}",
+   "TMPDIR": "{tmp}",
+   "PATH": "/usr/bin:/bin"
+  },
+  "cwd": "{entrant}",
+  "composition": true,
+  "provenance": "kit entrant, validated 2026-12-03"
+ },
+ "rows": [
+  {
+   "op": "get1",
+   "argv": [
+    "/bin/sh",
+    "-c",
+    "printf '%s\\n' \"$KDBX_PW\" | exec {tools}/kdbx/kdbx pwd -n -d {entrant}/bench.kdbx BENCH_TOKEN_01"
+   ],
+   "notes": "COMPOSITION: sh pipes the database password (timed rows get no stdin); prints without a trailing newline"
+  },
+  {
+   "op": "get1big",
+   "argv": [
+    "/bin/sh",
+    "-c",
+    "printf '%s\\n' \"$KDBX_PW\" | exec {tools}/kdbx/kdbx pwd -n -d {entrant}/bench.kdbx BENCH_BIG_4K"
+   ],
+   "notes": "COMPOSITION: sh pipes the database password (timed rows get no stdin)"
+  },
+  {
+   "op": "miss",
+   "argv": [
+    "/bin/sh",
+    "-c",
+    "printf '%s\\n' \"$KDBX_PW\" | exec {tools}/kdbx/kdbx pwd -n -d {entrant}/bench.kdbx BENCH_MISSING_99"
+   ],
+   "notes": "COMPOSITION: sh pipes the database password (timed rows get no stdin); 'Not found' on stderr, exit 1"
+  },
+  {
+   "op": "wrongkey",
+   "argv": [
+    "/bin/sh",
+    "-c",
+    "printf '%s\\n' \"$KDBX_PW\" | exec {tools}/kdbx/kdbx pwd -n -d {entrant}/bench.kdbx BENCH_TOKEN_01"
+   ],
+   "env": {
+    "KDBX_PW": "wrong-dummy-passphrase",
+    "HOME": "{home}",
+    "TMPDIR": "{tmp}",
+    "PATH": "/usr/bin:/bin"
+   },
+   "notes": "COMPOSITION: sh pipes the database password (timed rows get no stdin); 'Invalid password or key', exit 1"
+  }
+ ],
+ "skipped": [
+  {
+   "tool": "kdbx on a terminal",
+   "why": "prompts for the password and copies to the clipboard"
+  },
+  {
+   "tool": "kdbx -p (keyring)",
+   "why": "OS keychain"
+  },
+  {
+   "tool": "kdbx get5, dump",
+   "why": "pwd and show read one entry; list prints titles"
+  },
+  {
+   "tool": "kdbx run1, run5",
+   "why": "no injection command"
+  },
+  {
+   "tool": "kdbx par20, cold",
+   "why": "every row is a composition (never ranked)"
+  },
+  {
+   "tool": "kdbx on the keepassxc-cli key-file database",
+   "why": "kdbx always adds a password to the composite key (with_password even when empty), so it should not open a key-file-only database (read from source, not run); and the keepassxc-cli entrant is not unpacked yet"
+  }
+ ]
+}

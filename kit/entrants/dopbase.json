@@ -1,0 +1,221 @@
+{
+ "format": "sik-entrant/1",
+ "name": "dopbase",
+ "status": "validated",
+ "source": "Rows written 2026-12-03 from dopbase 0.2.2 --help text and source (app/src/cli), run through sik check/setup/validate and a quick run. Archive sha256 = GitHub asset digest = own download = publisher checksums.txt.",
+ "blockers": [],
+ "meta": {
+  "tool": "dopbase",
+  "version": "0.2.2",
+  "homepage": "https://github.com/dophq/dopbase",
+  "license": "Apache-2.0",
+  "default_mode": {
+   "timeable": true,
+   "doc": "https://github.com/dophq/dopbase#readme",
+   "what": "self-hosted server on 127.0.0.1 (SQLite, file master key) and a CLI client; automation authenticates with a runner token (`dopbase login --token`, token read from stdin)"
+  },
+  "key_at_rest": "server",
+  "resident": "server",
+  "caches_plaintext_values": false,
+  "notes": "Server on 127.0.0.1:28840 (a fixed port: setup fails if something else listens there). Login for setup goes through a pty (/usr/bin/script): `dopbase login` refuses without a terminal. FAILURE THAT EXITS 0: when the server is down, `run` injects the last encrypted runtime cache and exits 0 (reproduced 2026-12-03: 'Using encrypted cache ... source=cache'), so every run row deletes the runner's run-cache in an untimed pre step; a down server then fails the row. The server writes an audit record per read. The update check is off by default (server.toml update_check = false). The CLI warns on stderr that plain HTTP is unencrypted."
+ },
+ "artifacts": {
+  "darwin-arm64": [
+   {
+    "name": "dopbase",
+    "version": "0.2.2",
+    "url": "https://github.com/dophq/dopbase/releases/download/0.2.2/dopbase_0.2.2_darwin_arm64.tar.gz",
+    "file": "dopbase_0.2.2_darwin_arm64.tar.gz",
+    "kind": "tar.gz",
+    "sha256": "60e512f8ca966c68be81fad98036822d22ab31633892b5dce6fa1e71fe6870e2",
+    "checksum_file": "https://github.com/dophq/dopbase/releases/download/0.2.2/checksums.txt",
+    "stage": {
+     "dopbase/dopbase": {
+      "from": "dopbase",
+      "sha256": "1270f039e8d6412e07dc1fc6ebfa9aab8d5a767e389b659bfc323a17f3b1bdd3"
+     }
+    }
+   }
+  ]
+ },
+ "extra_tools": [],
+ "requires": [],
+ "entrant": {
+  "setup": [
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "set -e\nD={entrant}/db; C={entrant}/client; R={entrant}/runner; X={entrant}/revoked\n/bin/rm -rf $D $C $R $X; mkdir -p $C $R $X\numask 077\n{tools}/dopbase/dopbase --data-dir $D server setup --email bench@example.invalid </dev/null > {entrant}/root-setup.txt\nPW=$(/usr/bin/sed -n 's/^Password (shown once): //p' {entrant}/root-setup.txt); [ -n \"$PW\" ]\n{tools}/dopbase/dopbase --data-dir $D server start --port 28840 --no-web-ui </dev/null > {tmp}/setup-server.log 2>&1 &\nSP=$!; trap 'kill $SP 2>/dev/null; wait $SP 2>/dev/null' EXIT\ni=0; until /usr/bin/curl -fsS http://127.0.0.1:28840/api/v1/health >/dev/null 2>&1; do i=$((i+1)); [ $i -lt 100 ]; /bin/sleep 0.1; done\n{ /bin/sleep 1; printf 'bench@example.invalid\\r'; /bin/sleep 1; printf '%s\\r' \"$PW\"; /bin/sleep 2; } | /usr/bin/script -q /dev/null {tools}/dopbase/dopbase --data-dir $C login --password 2>&1 | /usr/bin/grep -q 'Logged in to'\n{tools}/dopbase/dopbase --data-dir $C project create bench </dev/null >/dev/null\n{tools}/dopbase/dopbase --data-dir $C env create bench/dev </dev/null >/dev/null\n{tools}/dopbase/dopbase --data-dir $C import bench/dev - --format dotenv --yes | /usr/bin/grep -q 'Added: *51'\n{tools}/dopbase/dopbase --data-dir $C --json token create bench/dev --name bench-runner </dev/null | /usr/bin/sed -n 's/.*\"plaintextToken\": *\"\\(dbs_[^\"]*\\)\".*/\\1/p' | {tools}/dopbase/dopbase --data-dir $R login --token >/dev/null\n{tools}/dopbase/dopbase --data-dir $C --json token create bench/dev --name bench-revoked </dev/null > {tmp}/rv.json\n/usr/bin/sed -n 's/.*\"plaintextToken\": *\"\\(dbs_[^\"]*\\)\".*/\\1/p' {tmp}/rv.json | {tools}/dopbase/dopbase --data-dir $X login --token >/dev/null\nRID=$(/usr/bin/sed -n 's/.*\"id\": *\"\\(tok_[^\"]*\\)\".*/\\1/p' {tmp}/rv.json | /usr/bin/head -1); [ -n \"$RID\" ]\n{tools}/dopbase/dopbase --data-dir $C token revoke \"$RID\" </dev/null >/dev/null\n/bin/rm -f {tmp}/rv.json\n{tools}/dopbase/dopbase --data-dir $R export bench/dev --stdout </dev/null | /usr/bin/grep -c '^BENCH_' | /usr/bin/grep -qx 51\n"
+    ],
+    "env": {
+     "DOPBASE_URL": "http://127.0.0.1:28840",
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "fixture:main",
+    "label": "server setup, login (pty), import 51 values from stdin, runner and revoked tokens",
+    "deadline_ms": 120000
+   }
+  ],
+  "daemons": [
+   {
+    "argv": [
+     "{tools}/dopbase/dopbase",
+     "--data-dir",
+     "{entrant}/db",
+     "server",
+     "start",
+     "--port",
+     "28840",
+     "--no-web-ui"
+    ],
+    "env": {
+     "DOPBASE_URL": "http://127.0.0.1:28840",
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "ready": [
+     "/bin/sh",
+     "-c",
+     "{tools}/dopbase/dopbase --data-dir {entrant}/runner export bench/dev --stdout >/dev/null"
+    ]
+   }
+  ]
+ },
+ "defaults": {
+  "config": "runner-token",
+  "mode": "default: local server, runner token saved with `login --token`",
+  "artifact": "{tools}/dopbase/dopbase",
+  "env": {
+   "DOPBASE_URL": "http://127.0.0.1:28840",
+   "HOME": "{home}",
+   "TMPDIR": "{tmp}",
+   "PATH": "/usr/bin:/bin"
+  },
+  "cwd": "{entrant}",
+  "provenance": "kit entrant, validated 2026-12-03"
+ },
+ "rows": [
+  {
+   "op": "dump",
+   "argv": [
+    "{tools}/dopbase/dopbase",
+    "--data-dir",
+    "{entrant}/runner",
+    "export",
+    "bench/dev",
+    "--stdout"
+   ],
+   "notes": "runner token exports its own environment as dotenv (no prompt)"
+  },
+  {
+   "op": "run1",
+   "argv": [
+    "{tools}/dopbase/dopbase",
+    "--data-dir",
+    "{entrant}/runner",
+    "run",
+    "bench/dev",
+    "--only",
+    "BENCH_TOKEN_01",
+    "--",
+    "{child}",
+    "{nonce}",
+    "BENCH_TOKEN_01"
+   ],
+   "pre": [
+    [
+     "/bin/rm",
+     "-rf",
+     "{entrant}/runner/run-cache"
+    ]
+   ],
+   "notes": "pre deletes the runtime cache so a down server cannot pass from cache (exit-0 failure mode)"
+  },
+  {
+   "op": "run5",
+   "argv": [
+    "{tools}/dopbase/dopbase",
+    "--data-dir",
+    "{entrant}/runner",
+    "run",
+    "bench/dev",
+    "--only",
+    "BENCH_TOKEN_01,BENCH_TOKEN_02,BENCH_TOKEN_03,BENCH_TOKEN_04,BENCH_TOKEN_05",
+    "--",
+    "{child}",
+    "{nonce}",
+    "BENCH_TOKEN_01",
+    "BENCH_TOKEN_02",
+    "BENCH_TOKEN_03",
+    "BENCH_TOKEN_04",
+    "BENCH_TOKEN_05"
+   ],
+   "pre": [
+    [
+     "/bin/rm",
+     "-rf",
+     "{entrant}/runner/run-cache"
+    ]
+   ],
+   "notes": "as run1"
+  },
+  {
+   "op": "wrongkey",
+   "argv": [
+    "{tools}/dopbase/dopbase",
+    "--data-dir",
+    "{entrant}/revoked",
+    "export",
+    "bench/dev",
+    "--stdout"
+   ],
+   "notes": "a runner token that setup revoked; the server refuses it"
+  },
+  {
+   "op": "miss",
+   "argv": [
+    "{tools}/dopbase/dopbase",
+    "--data-dir",
+    "{entrant}/runner",
+    "run",
+    "bench/dev",
+    "--only",
+    "BENCH_MISSING_99",
+    "--",
+    "{child}",
+    "{nonce}",
+    "BENCH_MISSING_99"
+   ],
+   "pre": [
+    [
+     "/bin/rm",
+     "-rf",
+     "{entrant}/runner/run-cache"
+    ]
+   ],
+   "notes": "run --only a key that is not stored stops before the child starts (non-zero exit, empty stdout)"
+  }
+ ],
+ "skipped": [
+  {
+   "tool": "dopbase get1, get1big",
+   "why": "secret get --reveal prints without a prompt only for a personal token of a non-root account (root has no personal tokens: ROOT_PROTECTED; AI-agent accounts are made in the Admin UI). A runner token, saved or in DOPBASE_TOKEN, gets 'interactive password confirmation is required'"
+  },
+  {
+   "tool": "dopbase get5",
+   "why": "secret get takes one key"
+  },
+  {
+   "tool": "dopbase par20, cold",
+   "why": "no prompt-free single-value read (see get1); cold would need a server restart per sample"
+  },
+  {
+   "tool": "dopbase run1-masked",
+   "why": "no masking feature"
+  }
+ ]
+}

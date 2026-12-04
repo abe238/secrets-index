@@ -1,0 +1,166 @@
+{
+ "format": "sik-entrant/1",
+ "name": "tene",
+ "status": "validated",
+ "source": "Rows written 2026-12-03 from tene v1.0.16 README (flag table, CI/CD section) and source (internal/cli), run through sik check/setup/validate and a quick run. Archive sha256 = GitHub asset digest = own download = checksums.txt.",
+ "blockers": [],
+ "meta": {
+  "tool": "tene",
+  "version": "1.0.16",
+  "homepage": "https://github.com/tene-ai/tene",
+  "license": "MIT",
+  "default_mode": {
+   "timeable": false,
+   "doc": "https://github.com/tene-ai/tene#cicd-usage",
+   "what": "master key derived with Argon2id and cached in the OS keychain; get refuses to print to a non-TTY stdout"
+  },
+  "key_at_rest": "passphrase-wrapped",
+  "resident": "none",
+  "caches_plaintext_values": false,
+  "notes": "Rows use the documented CI/CD mode: --no-keychain with TENE_MASTER_PASSWORD (Argon2id per call), plus the documented stdout opt-in TENE_ALLOW_STDOUT_SECRETS=1 for get/export. tene init writes CLAUDE.md, AGENTS.md, GEMINI.md, .windsurfrules and .cursor/ into its cwd ({entrant}/proj). Every read appends an audit record to the SQLite vault. BUG FOUND (v1.0.16): `tene run` ignores --no-keychain, before or after the subcommand (run uses DisableFlagParsing and parseFlagsBeforeDash reads only --env/--json/--quiet), so it opens the OS keychain through go-keyring (`/usr/bin/security -i`, seen in ps); with keychain access denied it hangs. So no run rows."
+ },
+ "artifacts": {
+  "darwin-arm64": [
+   {
+    "name": "tene",
+    "version": "1.0.16",
+    "url": "https://github.com/tene-ai/tene/releases/download/v1.0.16/tene_1.0.16_darwin_arm64.tar.gz",
+    "file": "tene_1.0.16_darwin_arm64.tar.gz",
+    "kind": "tar.gz",
+    "sha256": "6aaf3ddaa7d3d6c1d8e6834b567660d881250534331f393a14ecb8f54a094eb1",
+    "checksum_file": "https://github.com/tene-ai/tene/releases/download/v1.0.16/checksums.txt",
+    "stage": {
+     "tene/tene": {
+      "from": "tene",
+      "sha256": "c5a6582e3208f18d32f0f03ac83054a11e0b911c401861c9654cf2c8de171f8f"
+     }
+    }
+   }
+  ]
+ },
+ "extra_tools": [],
+ "requires": [],
+ "entrant": {
+  "setup": [
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "mkdir -p {entrant}/proj && cd {entrant}/proj && {tools}/tene/tene init --no-keychain --quiet >/dev/null 2>&1 && while IFS='=' read -r n v; do printf '%s' \"$v\" | {tools}/tene/tene set \"$n\" --stdin --no-keychain --quiet >/dev/null || exit 1; done && test \"$({tools}/tene/tene list --no-keychain 2>/dev/null | /usr/bin/grep -c BENCH_)\" = 51"
+    ],
+    "env": {
+     "TENE_MASTER_PASSWORD": "bench-dummy-passphrase",
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "fixture:main",
+    "label": "init --no-keychain, 51 values via set --stdin"
+   }
+  ],
+  "daemons": []
+ },
+ "defaults": {
+  "config": "no-keychain",
+  "mode": "non-default: --no-keychain with TENE_MASTER_PASSWORD, TENE_ALLOW_STDOUT_SECRETS=1 (documented CI mode and stdout opt-in)",
+  "artifact": "{tools}/tene/tene",
+  "env": {
+   "TENE_MASTER_PASSWORD": "bench-dummy-passphrase",
+   "TENE_ALLOW_STDOUT_SECRETS": "1",
+   "HOME": "{home}",
+   "TMPDIR": "{tmp}",
+   "PATH": "/usr/bin:/bin"
+  },
+  "cwd": "{entrant}/proj",
+  "provenance": "kit entrant, validated 2026-12-03"
+ },
+ "rows": [
+  {
+   "op": "get1",
+   "argv": [
+    "{tools}/tene/tene",
+    "get",
+    "BENCH_TOKEN_01",
+    "--no-keychain",
+    "--quiet"
+   ],
+   "notes": "prints the value without a trailing newline"
+  },
+  {
+   "op": "get1big",
+   "argv": [
+    "{tools}/tene/tene",
+    "get",
+    "BENCH_BIG_4K",
+    "--no-keychain",
+    "--quiet"
+   ]
+  },
+  {
+   "op": "dump",
+   "argv": [
+    "{tools}/tene/tene",
+    "export",
+    "--no-keychain",
+    "--quiet"
+   ],
+   "notes": "export prints the active environment as .env to stdout"
+  },
+  {
+   "op": "miss",
+   "argv": [
+    "{tools}/tene/tene",
+    "get",
+    "BENCH_MISSING_99",
+    "--no-keychain",
+    "--quiet"
+   ]
+  },
+  {
+   "op": "wrongkey",
+   "argv": [
+    "{tools}/tene/tene",
+    "get",
+    "BENCH_TOKEN_01",
+    "--no-keychain",
+    "--quiet"
+   ],
+   "env": {
+    "TENE_MASTER_PASSWORD": "wrong-dummy-passphrase",
+    "TENE_ALLOW_STDOUT_SECRETS": "1",
+    "HOME": "{home}",
+    "TMPDIR": "{tmp}",
+    "PATH": "/usr/bin:/bin"
+   },
+   "notes": "exit 2, 'Failed to decrypt secret'"
+  },
+  {
+   "op": "par20",
+   "argv": [
+    "{tools}/tene/tene",
+    "get",
+    "BENCH_TOKEN_01",
+    "--no-keychain",
+    "--quiet"
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "tool": "tene default (master key in the OS keychain)",
+   "why": "login keychain"
+  },
+  {
+   "tool": "tene run1, run5",
+   "why": "v1.0.16 `tene run` ignores --no-keychain (before or after the subcommand) and spawns /usr/bin/security -i (go-keyring, seen in ps); with securityd access denied it hung. The kit does not run it against any keychain"
+  },
+  {
+   "tool": "tene get5",
+   "why": "get takes one key"
+  },
+  {
+   "tool": "tene cold",
+   "why": "nothing cached between calls in --no-keychain mode; cold would equal get1"
+  }
+ ]
+}

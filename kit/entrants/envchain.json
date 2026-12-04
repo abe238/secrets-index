@@ -1,0 +1,212 @@
+{
+ "format": "sik-entrant/1",
+ "name": "envchain",
+ "status": "validated",
+ "source": "Rows written 2026-12-03 from envchain 1.1.0 source (envchain.c, envchain_osx.c) and README, built from the pinned tag tarball inside the sandbox, run through sik check/setup/validate and a quick run.",
+ "blockers": [],
+ "meta": {
+  "tool": "envchain",
+  "version": "1.1.0",
+  "homepage": "https://github.com/sorah/envchain",
+  "license": "MIT",
+  "default_mode": {
+   "timeable": false,
+   "doc": "https://github.com/sorah/envchain#readme",
+   "what": "values in the user's macOS keychain (envchain --set writes to the default keychain, reads search the user's search list): the login keychain"
+  },
+  "key_at_rest": "OS keychain",
+  "resident": "daemon",
+  "caches_plaintext_values": false,
+  "notes": "Non-default store: a throwaway keychain at {home}/Library/Keychains/bench.keychain-db, made the default and the only search-list entry under HOME={home} (Security reads the user search list from $HOME/Library/Preferences/com.apple.security.plist; checked 2026-12-03: with a temp HOME `security list-keychains -d user` is empty and edits land in that HOME). The keychain has no lock timeout. sik records it before setup, checks your own search list, default keychain and com.apple.security.plist before and after setup and at teardown, and deletes it with HOME set to the sandbox home. securityd serves every read (resident: daemon). Items are created by the built binary, so its ACL trusts that binary; a different binary reading them would raise an 'allow' prompt (the row would hang and time out). Built from source with /usr/bin/make and /usr/bin/cc (Xcode command line tools, used in place)."
+ },
+ "artifacts": {
+  "darwin-arm64": [
+   {
+    "name": "envchain",
+    "version": "1.1.0",
+    "url": "https://github.com/sorah/envchain/archive/refs/tags/v1.1.0.tar.gz",
+    "file": "envchain-1.1.0.tar.gz",
+    "kind": "tar.gz",
+    "sha256": "832bcf58037db6187f7327282e347e45627ea617c2e09a9e6d18629e7310fff9",
+    "checksum_file": null,
+    "note": "source tarball of tag v1.1.0 (no release binaries); sha256 from own download; built in the setup step",
+    "stage": {
+     "envchain/src": {
+      "from": "envchain-1.1.0",
+      "tree": true,
+      "main": "envchain.c",
+      "sha256": "60154f97fdf0ea8de3b64b534a52aac80dff77a974f4adc9500a4ccd9102ecf2"
+     }
+    }
+   }
+  ]
+ },
+ "extra_tools": [],
+ "requires": [
+  "/usr/bin/make",
+  "/usr/bin/cc"
+ ],
+ "entrant": {
+  "setup": [
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "/bin/rm -rf {entrant}/build && mkdir -p {entrant}/build && cp {tools}/envchain/src/Makefile {tools}/envchain/src/*.c {tools}/envchain/src/*.h {entrant}/build/ && cd {entrant}/build && /usr/bin/make CC=/usr/bin/cc >/dev/null 2>&1 && test -x envchain"
+    ],
+    "env": {
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "",
+    "label": "build envchain from the pinned source"
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "set -e; mkdir -p {home}/Library/Keychains {home}/Library/Preferences; /usr/bin/security create-keychain -p \"$KC_PW\" {home}/Library/Keychains/bench.keychain-db; /usr/bin/security set-keychain-settings {home}/Library/Keychains/bench.keychain-db; /usr/bin/security list-keychains -d user -s {home}/Library/Keychains/bench.keychain-db; /usr/bin/security default-keychain -d user -s {home}/Library/Keychains/bench.keychain-db; /usr/bin/security unlock-keychain -p \"$KC_PW\" {home}/Library/Keychains/bench.keychain-db; /usr/bin/security default-keychain -d user | /usr/bin/grep -q '{home}/Library/Keychains/bench.keychain-db'; test \"$(/usr/bin/security list-keychains -d user | /usr/bin/wc -l | /usr/bin/tr -d ' ')\" = 1"
+    ],
+    "env": {
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin",
+     "KC_PW": "bench-dummy-keychain-pass"
+    },
+    "stdin": "",
+    "label": "throwaway keychain: default and only search-list entry under the sandbox HOME"
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "/usr/bin/grep -E '^BENCH_' | /usr/bin/sed 's/^[^=]*=//' | {entrant}/build/envchain --set benchall BENCH_TOKEN_01 BENCH_TOKEN_02 BENCH_TOKEN_03 BENCH_TOKEN_04 BENCH_TOKEN_05 BENCH_TOKEN_06 BENCH_TOKEN_07 BENCH_TOKEN_08 BENCH_TOKEN_09 BENCH_TOKEN_10 BENCH_TOKEN_11 BENCH_TOKEN_12 BENCH_TOKEN_13 BENCH_TOKEN_14 BENCH_TOKEN_15 BENCH_TOKEN_16 BENCH_TOKEN_17 BENCH_TOKEN_18 BENCH_TOKEN_19 BENCH_TOKEN_20 BENCH_TOKEN_21 BENCH_TOKEN_22 BENCH_TOKEN_23 BENCH_TOKEN_24 BENCH_TOKEN_25 BENCH_TOKEN_26 BENCH_TOKEN_27 BENCH_TOKEN_28 BENCH_TOKEN_29 BENCH_TOKEN_30 BENCH_TOKEN_31 BENCH_TOKEN_32 BENCH_TOKEN_33 BENCH_TOKEN_34 BENCH_TOKEN_35 BENCH_TOKEN_36 BENCH_TOKEN_37 BENCH_TOKEN_38 BENCH_TOKEN_39 BENCH_TOKEN_40 BENCH_TOKEN_41 BENCH_TOKEN_42 BENCH_TOKEN_43 BENCH_TOKEN_44 BENCH_TOKEN_45 BENCH_TOKEN_46 BENCH_TOKEN_47 BENCH_TOKEN_48 BENCH_TOKEN_49 BENCH_TOKEN_50 BENCH_BIG_4K >/dev/null && test \"$({entrant}/build/envchain benchall /usr/bin/env | /usr/bin/grep -c '^BENCH_')\" = 51"
+    ],
+    "env": {
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "fixture:main",
+    "label": "benchall: 51 values"
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "/usr/bin/grep -E '^BENCH_TOKEN_01=' | /usr/bin/sed 's/^[^=]*=//' | {entrant}/build/envchain --set bench1 BENCH_TOKEN_01 >/dev/null && test \"$({entrant}/build/envchain bench1 /usr/bin/env | /usr/bin/grep -c '^BENCH_')\" = 1"
+    ],
+    "env": {
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "fixture:main",
+    "label": "bench1"
+   },
+   {
+    "argv": [
+     "/bin/sh",
+     "-c",
+     "/usr/bin/grep -E '^BENCH_TOKEN_0[1-5]=' | /usr/bin/sed 's/^[^=]*=//' | {entrant}/build/envchain --set bench5 BENCH_TOKEN_01 BENCH_TOKEN_02 BENCH_TOKEN_03 BENCH_TOKEN_04 BENCH_TOKEN_05 >/dev/null && test \"$({entrant}/build/envchain bench5 /usr/bin/env | /usr/bin/grep -c '^BENCH_')\" = 5"
+    ],
+    "env": {
+     "HOME": "{home}",
+     "TMPDIR": "{tmp}",
+     "PATH": "/usr/bin:/bin"
+    },
+    "stdin": "fixture:main",
+    "label": "bench5"
+   }
+  ],
+  "daemons": []
+ },
+ "defaults": {
+  "config": "sandbox-keychain",
+  "mode": "non-default: throwaway keychain made default under the sandbox HOME",
+  "artifact": "{entrant}/build/envchain",
+  "env": {
+   "HOME": "{home}",
+   "TMPDIR": "{tmp}",
+   "PATH": "/usr/bin:/bin"
+  },
+  "cwd": "{entrant}",
+  "provenance": "kit entrant, validated 2026-12-03"
+ },
+ "rows": [
+  {
+   "op": "get1",
+   "argv": [
+    "{entrant}/build/envchain",
+    "benchall",
+    "/usr/bin/printenv",
+    "BENCH_TOKEN_01"
+   ],
+   "composition": true,
+   "notes": "COMPOSITION: envchain has no print command; it loads every value of the namespace and execs printenv"
+  },
+  {
+   "op": "get1big",
+   "argv": [
+    "{entrant}/build/envchain",
+    "benchall",
+    "/usr/bin/printenv",
+    "BENCH_BIG_4K"
+   ],
+   "composition": true,
+   "notes": "COMPOSITION, as get1"
+  },
+  {
+   "op": "run1",
+   "argv": [
+    "{entrant}/build/envchain",
+    "bench1",
+    "{child}",
+    "{nonce}",
+    "BENCH_TOKEN_01"
+   ],
+   "notes": "one-value namespace (envchain injects the whole namespace)"
+  },
+  {
+   "op": "run5",
+   "argv": [
+    "{entrant}/build/envchain",
+    "bench5",
+    "{child}",
+    "{nonce}",
+    "BENCH_TOKEN_01",
+    "BENCH_TOKEN_02",
+    "BENCH_TOKEN_03",
+    "BENCH_TOKEN_04",
+    "BENCH_TOKEN_05"
+   ],
+   "notes": "five-value namespace"
+  }
+ ],
+ "skipped": [
+  {
+   "tool": "envchain default (login keychain)",
+   "why": "the kit never touches the login keychain"
+  },
+  {
+   "tool": "envchain get5, dump, miss",
+   "why": "no print command; only compositions over printenv/env"
+  },
+  {
+   "tool": "envchain cold",
+   "why": "cold deletes {home}, which holds the keychain and its search list"
+  },
+  {
+   "tool": "envchain par20",
+   "why": "get1 is a composition (never ranked)"
+  },
+  {
+   "tool": "envchain on Linux",
+   "why": "needs gnome-keyring (dropped by the owner)"
+  }
+ ],
+ "keychains": [
+  "{home}/Library/Keychains/bench.keychain-db"
+ ]
+}
